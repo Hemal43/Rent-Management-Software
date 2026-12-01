@@ -809,13 +809,13 @@
       if (ownerBox) {
         ownerBox.innerHTML = `
           <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 rounded-2xl p-4 text-white shadow-lg border border-indigo-900/40 space-y-3">
-            <div class="flex items-start justify-between">
+            <div class="flex max-md:block items-start justify-between">
               <div class="flex items-center space-x-3">
-                <div class="w-12 h-12 rounded-full bg-amber-400/20 border-2 border-amber-400 flex items-center justify-center text-2xl shadow-inner">
+                <div class="w-12 h-12 max-md:min-w-[32px] rounded-full bg-amber-400/20 border-2 border-amber-400 flex items-center justify-center text-2xl shadow-inner">
                   👑
                 </div>
                 <div>
-                  <div class="flex items-center gap-1.5">
+                  <div class="flex items-center gap-1.5 max-md:block">
                     <h3 class="font-bold text-white text-base">${ownerName}</h3>
                     <span class="text-[10px] bg-amber-400/20 text-amber-300 font-semibold px-2 py-0.5 rounded-full border border-amber-400/30">Primary Owner (100% + Partnership)</span>
                   </div>
@@ -828,7 +828,7 @@
             </div>
 
             <!-- Grand Total Combined Earnings (100% + Partnership) -->
-            <div class="bg-gradient-to-r from-amber-500/20 to-emerald-500/20 rounded-xl p-3 border border-amber-400/30 flex items-center justify-between">
+            <div class="bg-gradient-to-r from-amber-500/20 to-emerald-500/20 rounded-xl p-3 border border-amber-400/30 flex items-center justify-between max-md:block">
               <div>
                 <span class="text-[11px] text-amber-200 font-semibold block">Total Combined Earnings (100% Self + Partnership Share)</span>
                 <span class="text-2xl font-extrabold text-amber-300">${fmt(ownerBreakdown.totalNet)}</span>
@@ -952,7 +952,7 @@
             </div>
 
             <!-- Actions -->
-            <div class="grid grid-cols-4 gap-2 pt-2 border-t border-slate-100 text-xs">
+            <div class="grid grid-cols-4 gap-2 pt-2 border-t border-slate-100 text-xs max-md:grid-cols-2">
               ${p.mobile ? `
                 <a href="tel:${p.mobile}" class="py-1.5 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold rounded-lg text-center transition">
                   📞 Call
@@ -1131,24 +1131,24 @@
         const propName = prop ? prop.name : 'Property';
         const isInc = t.type === 'income';
         return `
-          <div class="py-2.5 flex items-center justify-between text-xs">
+          <div class="py-2.5 flex max-md:block items-center justify-between text-xs">
             <div class="flex items-center space-x-2.5">
-              <div class="w-8 h-8 rounded-full ${isInc ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'} flex items-center justify-center font-bold text-sm">
+              <div class="w-8 h-8 max-md:min-w-[32px] rounded-full ${isInc ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'} flex items-center justify-center font-bold text-sm">
                 ${isInc ? '₹' : '🧾'}
               </div>
               <div>
-                <p class="font-bold text-slate-800">${isInc ? 'Rent Received' : (t.category || 'Expense')} <span class="text-[11px] font-normal text-slate-500">(${propName})</span></p>
+                <p class="font-bold text-slate-800">${isInc ? 'Rent Received' : (t.category || 'Expense')} <span class="text-[11px] max-md:block font-normal text-slate-500">(${propName})</span></p>
                 <p class="text-[11px] text-slate-400">${t.date} • ${t.paymentMode}</p>
               </div>
             </div>
-            <div class="text-right flex items-center space-x-2">
+            <div class="text-right max-md:justify-between max-md:ml-[40px] max-md:text-left flex items-center space-x-2">
               <div>
                 <p class="font-bold text-sm ${isInc ? 'text-emerald-600' : 'text-rose-600'}">
                   ${isInc ? '+' : '-'}${fmt(t.amount)}
                 </p>
                 <p class="text-[10px] text-slate-400">P1: ${fmt(t.p1Share)} | P2: ${fmt(t.p2Share)}</p>
               </div>
-              ${isInc ? `<button onclick="openReceiptModal('${t.id}')" title="View Receipt" class="p-1.5 bg-indigo-50 text-indigo-600 hover:bg-indigo-100 rounded-lg text-xs font-bold transition">🧾</button>` : ''}
+              ${isInc ? `<button onclick="openReceiptModal('${t.id}')" title="View Receipt" class="p-1.5 max-md:!ml-auto bg-indigo-50 text-indigo-600 hover:bg-indigo-100 rounded-lg text-xs font-bold transition">🧾</button>` : ''}
               <button onclick="deleteTransaction('${t.id}')" title="Delete" class="p-1.5 bg-rose-50 text-rose-600 hover:bg-rose-100 rounded-lg text-xs font-bold transition">🗑️</button>
             </div>
           </div>
@@ -1194,9 +1194,9 @@
         const tenant = appData.tenants.find(t => t.propertyId === p.id);
         return `
           <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
-            <div class="flex items-start justify-between">
+            <div class="flex items-start justify-between max-md:block">
               <div>
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2 max-md:block">
                   <h3 class="font-bold text-slate-800 text-sm">${p.name}</h3>
                   <span class="text-[10px] font-semibold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full">${p.type}</span>
                 </div>
@@ -1234,8 +1234,8 @@
             `}
 
             <!-- Partnership ratio & actions (v5.0 with Owner Name) -->
-            <div class="flex items-center justify-between text-xs pt-2 border-t border-slate-100">
-              <span class="text-slate-500">${p.isPartnership ? `Partnership: <strong class="text-indigo-700">${p.p1Name} (${p.p1Share}%) / ${p.p2Name} (${p.p2Share}%)</strong>` : `<strong class="text-emerald-700">👑 Owner: ${(appData.owner && appData.owner.name) || 'Primary Owner'} (100% Self-Owned)</strong>`}</span>
+            <div class="flex items-center justify-between max-md:block text-xs pt-2 border-t border-slate-100">
+              <span class="text-slate-500 max-md:mb-[10px] max-md:block ">${p.isPartnership ? `Partnership: <strong class="text-indigo-700">${p.p1Name} (${p.p1Share}%) / ${p.p2Name} (${p.p2Share}%)</strong>` : `<strong class="text-emerald-700">👑 Owner: ${(appData.owner && appData.owner.name) || 'Primary Owner'} (100% Self-Owned)</strong>`}</span>
               <div class="flex items-center gap-2">
                 <button onclick="editProperty('${p.id}')" class="px-2.5 py-1 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded-lg font-semibold text-xs transition">
                   ✏️ Edit
@@ -1273,8 +1273,8 @@
         const propName = prop ? prop.name : 'Other Property';
         return `
           <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
-            <div class="flex items-start justify-between">
-              <div class="flex items-center space-x-3">
+            <div class="flex items-start justify-between max-md:block">
+              <div class="flex items-center space-x-3 max-md:mb-[12px]">
                 <div class="w-14 h-14 rounded-full bg-indigo-100 border-2 border-indigo-500 overflow-hidden flex items-center justify-center font-bold text-indigo-700 text-xl shadow-sm">
                   ${t.photo ? `<img src="${t.photo}" class="w-full h-full object-cover">` : '👤'}
                 </div>
@@ -1306,11 +1306,11 @@
               <button onclick="viewTenantModal('${t.id}')" class="py-1.5 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 font-semibold rounded-lg text-center transition">
                 Card
               </button>
-              <a href="tel:${t.mobile}" class="py-1.5 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold rounded-lg text-center transition">
-                📞 Call
+              <a href="tel:${t.mobile}" class="py-1.5 max-md:flex max-md:flex-col bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold rounded-lg text-center transition">
+                <span>📞</span> Call
               </a>
-              <a href="https://wa.me/91${t.mobile}?text=${encodeURIComponent('Hello ' + t.name + ', reminder to pay your monthly rent of ' + fmt(t.rent) + ' for ' + propName + '. Thank you!')}" target="_blank" class="py-1.5 bg-amber-50 text-amber-800 hover:bg-amber-100 font-semibold rounded-lg text-center transition">
-                🔔 Remind
+              <a href="https://wa.me/91${t.mobile}?text=${encodeURIComponent('Hello ' + t.name + ', reminder to pay your monthly rent of ' + fmt(t.rent) + ' for ' + propName + '. Thank you!')}" target="_blank" class="py-1.5 max-md:flex max-md:flex-col bg-amber-50 text-amber-800 hover:bg-amber-100 font-semibold rounded-lg text-center transition">
+                <span>🔔</span> Remind
               </a>
               <button onclick="editTenantModal('${t.id}')" class="py-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200 font-semibold rounded-lg text-center transition">
                 Edit
