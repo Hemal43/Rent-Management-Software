@@ -1,9 +1,13 @@
 <!DOCTYPE html>
-<html lang="gu" class="h-full bg-slate-50">
+<html lang="en" class="h-full bg-slate-50">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>ભાડા વ્યવસ્થાપક (Rent Manager Android App)</title>
+    <title>Rent Manager - Property & Partnership Portal</title>
+  <!-- Google Fonts: Roboto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <!-- Chart.js -->
@@ -12,6 +16,9 @@
     tailwind.config = {
       theme: {
         extend: {
+          fontFamily: {
+            sans: ['Roboto', 'sans-serif'],
+          },
           colors: {
             brand: {
               50: '#eef2ff',
@@ -36,14 +43,14 @@
   <header class="bg-indigo-700 text-white shadow-md sticky top-0 z-30 flex-none">
     <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
       <div class="flex items-center space-x-3">
-        <button id="btn-open-drawer" type="button" onclick="openDrawerMenu()" aria-label="મેનૂ ખોલો" class="w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center backdrop-blur text-white transition active:scale-95 shadow-sm cursor-pointer">
+        <button id="btn-open-drawer" type="button" onclick="openDrawerMenu()" aria-label="Open Menu" class="w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center backdrop-blur text-white transition active:scale-95 shadow-sm cursor-pointer">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
           </svg>
         </button>
         <div>
           <h1 class="text-lg font-bold tracking-tight flex items-center gap-1.5">
-            ભાડા વ્યવસ્થાપક
+            Rent Manager
             <span class="text-xs bg-emerald-500/90 px-2 py-0.5 rounded-full font-semibold">Web Portal</span>
           </h1>
           <p class="text-xs text-indigo-200">Rent & Property Management System</p>
@@ -65,8 +72,8 @@
               🏢
             </div>
             <div>
-              <h2 class="font-bold text-base leading-tight">ભાડા વ્યવસ્થાપક</h2>
-              <p class="text-[11px] text-indigo-200">મેનૂ & સેટિંગ્સ</p>
+              <h2 class="font-bold text-base leading-tight">Rent Manager</h2>
+              <p class="text-[11px] text-indigo-200">Menu & Settings</p>
             </div>
           </div>
           <button id="btn-close-drawer" type="button" onclick="closeDrawerMenu()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold text-base transition">
@@ -76,54 +83,54 @@
 
         <!-- Drawer Menu Items (All Bottom Nav Items + JSON Backup Item) -->
         <nav class="p-3 space-y-1.5">
-          <p class="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">મુખ્ય મેનૂ (Navigation)</p>
+          <p class="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Navigation</p>
 
-          <button type="button" class="nav-tab-btn w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-bold transition bg-indigo-50 text-indigo-700" data-target="tab-dashboard" data-label="🏠 હોમ">
+          <button type="button" class="nav-tab-btn w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-bold transition bg-indigo-50 text-indigo-700" data-target="tab-dashboard" data-label="🏠 Home">
             <span class="text-lg">🏠</span>
-            <span>હોમ (Dashboard)</span>
+            <span>Dashboard</span>
           </button>
 
-          <button type="button" class="nav-tab-btn w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition" data-target="tab-entry" data-label="➕ એન્ટ્રી">
+          <button type="button" class="nav-tab-btn w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition" data-target="tab-entry" data-label="➕ Entry">
             <span class="text-lg">➕</span>
-            <span>નવી એન્ટ્રી (Add Entry)</span>
+            <span>Add Entry</span>
           </button>
 
-          <button type="button" class="nav-tab-btn w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition" data-target="tab-properties" data-label="🏢 પ્રોપર્ટી">
+          <button type="button" class="nav-tab-btn w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition" data-target="tab-properties" data-label="🏢 Properties">
             <span class="text-lg">🏢</span>
-            <span>પ્રોપર્ટી (Properties)</span>
+            <span>Property (Properties)</span>
           </button>
 
-          <button type="button" class="nav-tab-btn w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition" data-target="tab-tenants" data-label="👥 ભાડુઆત">
+          <button type="button" class="nav-tab-btn w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition" data-target="tab-tenants" data-label="👥 Tenants">
             <span class="text-lg">👥</span>
-            <span>ભાડુઆત (Tenants)</span>
+            <span>Tenant (Tenants)</span>
           </button>
 
-          <button type="button" class="nav-tab-btn w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition" data-target="tab-partners" data-label="🤝 પાર્ટનર્સ">
+          <button type="button" class="nav-tab-btn w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition" data-target="tab-partners" data-label="🤝 Partners">
             <span class="text-lg">🤝</span>
-            <span>પાર્ટનર્સ & માલિક (Partners)</span>
+            <span>Partners & Owner</span>
           </button>
 
-          <button type="button" class="nav-tab-btn w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition" data-target="tab-reports" data-label="📊 હિસાબ">
+          <button type="button" class="nav-tab-btn w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition" data-target="tab-reports" data-label="📊 Reports">
             <span class="text-lg">📊</span>
-            <span>વાર્ષિક હિસાબ (Reports)</span>
+            <span>Annual Reports</span>
           </button>
 
           <div class="pt-2 mt-2 border-t border-slate-100">
-            <p class="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">ડેટા & ફાઇલ સેટિંગ્સ</p>
-            <button id="btn-header-sync" type="button" class="nav-tab-btn w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition" data-target="tab-settings" data-label="📦 ડેટા બેકઅપ">
+            <p class="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Data & File Settings</p>
+            <button id="btn-header-sync" type="button" class="nav-tab-btn w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition" data-target="tab-settings" data-label="📦 Data Backup">
               <span class="text-lg">📦</span>
-              <span>ડેટા બેકઅપ (`data.json`)</span>
+              <span>GitHub Sync & Backup</span>
             </button>
           </div>
         </nav>
       </div>
 
-      <!-- Quick JSON Download Footer inside Drawer -->
+      <!-- Quick JSON Auto-Save & Download Footer inside Drawer -->
       <div class="p-4 border-t border-slate-100 bg-slate-50 space-y-2">
-        <button type="button" onclick="downloadDataJsonFile()" class="w-full py-2.5 px-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition">
-          <span>⬇️</span> `data.json` સેવ કરો
+        <button type="button" onclick="downloadDataJsonFile()" class="w-full py-2.5 px-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition cursor-pointer">
+          <span>⬇️</span> Save `data.json`
         </button>
-        <p class="text-[10px] text-center text-slate-400">બહાર ક્લિક કરવાથી મેનૂ બંધ થશે</p>
+        <p class="text-[10px] text-center text-slate-400">Click outside to close menu</p>
       </div>
     </aside>
   </div>
@@ -131,40 +138,40 @@
   <!-- Main Scrollable App Container -->
   <main class="flex-1 overflow-y-auto pb-8 max-w-3xl w-full mx-auto p-4 space-y-4">
 
-    <!-- TAB 1: DASHBOARD (હોમ) -->
+    <!-- TAB 1: DASHBOARD -->
     <section id="tab-dashboard" class="space-y-4">
       <!-- All-Time Total & Partner-Wise KPI Overview Card (v6.0) -->
       <div class="bg-gradient-to-br from-indigo-700 via-indigo-600 to-indigo-800 rounded-2xl p-5 text-white shadow-lg shadow-indigo-900/10">
         <div class="flex justify-between items-start mb-4">
           <div>
-            <span class="text-xs text-indigo-200 font-medium tracking-wide uppercase">સંપૂર્ણ હિસાબ (All-Time Summary)</span>
-            <div id="dash-current-month-display" class="text-lg font-semibold text-white">કુલ હિસાબ & પાર્ટનર ટોટલ</div>
+            <span class="text-xs text-indigo-200 font-medium tracking-wide uppercase">All-Time Summary</span>
+            <div id="dash-current-month-display" class="text-lg font-semibold text-white">Total Summary & Partner Totals</div>
           </div>
           <span id="dash-occupancy-badge" class="px-2.5 py-1 bg-white/15 backdrop-blur text-xs rounded-full font-medium text-emerald-200 border border-white/20">
-            ૩/૪ પ્રોપર્ટી ભાડે
+            3/4 Properties Rented
           </span>
         </div>
 
         <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-center">
           <div class="bg-white/10 rounded-xl p-2.5">
-            <p class="text-xs text-indigo-200">કુલ ભાડું (Rent)</p>
-            <p id="kpi-total-income" class="text-base sm:text-lg font-bold text-white mt-0.5">₹૦</p>
+            <p class="text-xs text-indigo-200">Total Rent</p>
+            <p id="kpi-total-income" class="text-base sm:text-lg font-bold text-white mt-0.5">₹0</p>
           </div>
           <div class="bg-white/10 rounded-xl p-2.5">
-            <p class="text-xs text-indigo-200">કુલ ખર્ચ (Expense)</p>
-            <p id="kpi-total-expense" class="text-base sm:text-lg font-bold text-rose-200 mt-0.5">₹૦</p>
+            <p class="text-xs text-indigo-200">Total Expense</p>
+            <p id="kpi-total-expense" class="text-base sm:text-lg font-bold text-rose-200 mt-0.5">₹0</p>
           </div>
           <div class="bg-emerald-500/20 border border-emerald-400/30 rounded-xl p-2.5">
-            <p class="text-xs text-emerald-200">નેટ નફો (Net)</p>
-            <p id="kpi-net-profit" class="text-base sm:text-lg font-bold text-emerald-300 mt-0.5">₹૦</p>
+            <p class="text-xs text-emerald-200">Net Profit</p>
+            <p id="kpi-net-profit" class="text-base sm:text-lg font-bold text-emerald-300 mt-0.5">₹0</p>
           </div>
         </div>
 
         <!-- Partner-Wise Total Profit Breakdown (v6.0) -->
         <div class="mt-4 pt-3 border-t border-white/10">
           <div class="flex items-center justify-between text-xs mb-2">
-            <span class="text-indigo-200 font-bold">🤝 પાર્ટનર વાઈઝ કુલ નફો (Partner-Wise Total)</span>
-            <span class="text-emerald-300 text-[11px] font-semibold" id="dash-partner-ratio-label">કુલ જમા ભાગ</span>
+            <span class="text-indigo-200 font-bold">🤝 Partner-Wise Total Profit</span>
+            <span class="text-emerald-300 text-[11px] font-semibold" id="dash-partner-ratio-label">Total Credited Share</span>
           </div>
           <div id="dash-partners-split-list" class="grid grid-cols-2 gap-2 text-xs">
             <!-- Dynamically populated partner splits -->
@@ -172,9 +179,9 @@
           <!-- 100% Self-Owned Profit Strip (v5.0) -->
           <div class="mt-2.5 pt-2 border-t border-white/10 flex justify-between items-center text-xs">
             <span class="text-emerald-200 flex items-center gap-1">
-              <span>👑</span> <strong id="dash-owner-title">સ્વતંત્ર માલિકી (૧૦૦% નફો):</strong>
+              <span>👑</span> <strong id="dash-owner-title">Self-Owned (100% Profit):</strong>
             </span>
-            <span id="dash-owner-self-profit" class="font-bold text-white text-sm">₹૦</span>
+            <span id="dash-owner-self-profit" class="font-bold text-white text-sm">₹0</span>
           </div>
         </div>
       </div>
@@ -185,25 +192,25 @@
           <div class="w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl mb-1">
             💰
           </div>
-          <span class="text-xs font-semibold text-slate-700">ભાડું એન્ટ્રી</span>
+          <span class="text-xs font-semibold text-slate-700">Add Rent</span>
         </button>
         <button id="quick-act-expense" class="bg-white p-3 rounded-xl border border-slate-200/80 shadow-sm text-center hover:bg-slate-50 transition active:scale-95 flex flex-col items-center">
           <div class="w-10 h-10 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center text-xl mb-1">
             🧾
           </div>
-          <span class="text-xs font-semibold text-slate-700">ખર્ચ એન્ટ્રી</span>
+          <span class="text-xs font-semibold text-slate-700">Add Expense</span>
         </button>
         <button id="quick-act-property" class="bg-white p-3 rounded-xl border border-slate-200/80 shadow-sm text-center hover:bg-slate-50 transition active:scale-95 flex flex-col items-center">
           <div class="w-10 h-10 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl mb-1">
             🏢
           </div>
-          <span class="text-xs font-semibold text-slate-700">પ્રોપર્ટી</span>
+          <span class="text-xs font-semibold text-slate-700">Property</span>
         </button>
         <button id="quick-act-tenant" class="bg-white p-3 rounded-xl border border-slate-200/80 shadow-sm text-center hover:bg-slate-50 transition active:scale-95 flex flex-col items-center">
           <div class="w-10 h-10 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center text-xl mb-1">
             👤
           </div>
-          <span class="text-xs font-semibold text-slate-700">ભાડુઆત</span>
+          <span class="text-xs font-semibold text-slate-700">Tenant</span>
         </button>
       </div>
 
@@ -211,9 +218,9 @@
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
         <div class="flex items-center justify-between mb-3">
           <h2 class="font-bold text-slate-800 text-sm flex items-center gap-2">
-            <span>📋</span> તાજેતરના હિસાબ / એન્ટ્રીઓ (Recent Entries)
+            <span>📋</span> Recent Entries
           </h2>
-          <button id="btn-see-all-entries" class="text-xs text-indigo-600 font-semibold hover:underline">બધી જુઓ</button>
+          <button id="btn-see-all-entries" class="text-xs text-indigo-600 font-semibold hover:underline">View All</button>
         </div>
         <div id="dash-recent-list" class="divide-y divide-slate-100 space-y-2">
           <!-- Populated dynamically -->
@@ -221,25 +228,25 @@
       </div>
     </section>
 
-    <!-- TAB 2: DATA ENTRY (ડેટા એન્ટ્રી ફોર્મ) -->
+    <!-- TAB 2: DATA ENTRY -->
     <section id="tab-entry" class="hidden space-y-4">
       <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
         <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
           <div>
-            <h2 class="text-base font-bold text-slate-800">સરળ ડેટા એન્ટ્રી ફોર્મ</h2>
-            <p class="text-xs text-slate-500">ઓટોમેટિક ડેટ અને મંથ સિલેક્શન સાથે</p>
+            <h2 class="text-base font-bold text-slate-800">Quick Data Entry Form</h2>
+            <p class="text-xs text-slate-500">With automatic date and month selection</p>
           </div>
-          <span class="text-xs px-2.5 py-1 bg-indigo-50 text-indigo-700 font-medium rounded-full">ઓટો ડેટ ઓન</span>
+          <span class="text-xs px-2.5 py-1 bg-indigo-50 text-indigo-700 font-medium rounded-full">Auto Date On</span>
         </div>
 
         <form id="form-transaction" class="space-y-4">
           <!-- Type Toggle (Income / Expense) -->
           <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl">
             <button type="button" id="toggle-type-income" class="py-2.5 text-xs sm:text-sm font-bold rounded-lg text-white bg-emerald-600 shadow-sm transition">
-              💰 ભાડું આવક (Rent Income)
+              💰 Rent Income
             </button>
             <button type="button" id="toggle-type-expense" class="py-2.5 text-xs sm:text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition">
-              🧾 ખર્ચ (Property Expense)
+              🧾 Property Expense
             </button>
           </div>
           <input type="hidden" id="entry-type" value="income">
@@ -247,31 +254,31 @@
           <!-- Auto Date & Month Row -->
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label for="entry-date" class="block text-xs font-semibold text-slate-700 mb-1">તારીખ (Date) *</label>
+              <label for="entry-date" class="block text-xs font-semibold text-slate-700 mb-1">Date *</label>
               <input type="date" id="entry-date" required class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white">
             </div>
             <div>
-              <label for="entry-month" class="block text-xs font-semibold text-slate-700 mb-1">મહિનો (Month) *</label>
+              <label for="entry-month" class="block text-xs font-semibold text-slate-700 mb-1">Month *</label>
               <select id="entry-month" required class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white">
-                <option value="2026-01">જાન્યુઆરી 2026</option>
-                <option value="2026-02">ફેબ્રુઆરી 2026</option>
-                <option value="2026-03">માર્ચ 2026</option>
-                <option value="2026-04">એપ્રિલ 2026</option>
-                <option value="2026-05">મે 2026</option>
-                <option value="2026-06">જૂન 2026</option>
-                <option value="2026-07">જુલાઈ 2026</option>
-                <option value="2026-08">ઓગસ્ટ 2026</option>
-                <option value="2026-09">સપ્ટેમ્બર 2026</option>
-                <option value="2026-10">ઓક્ટોબર 2026</option>
-                <option value="2026-11">નવેમ્બર 2026</option>
-                <option value="2026-12">ડિસેમ્બર 2026</option>
+                <option value="2026-01">January 2026</option>
+                <option value="2026-02">February 2026</option>
+                <option value="2026-03">March 2026</option>
+                <option value="2026-04">April 2026</option>
+                <option value="2026-05">May 2026</option>
+                <option value="2026-06">June 2026</option>
+                <option value="2026-07">July 2026</option>
+                <option value="2026-08">August 2026</option>
+                <option value="2026-09">September 2026</option>
+                <option value="2026-10">October 2026</option>
+                <option value="2026-11">November 2026</option>
+                <option value="2026-12">December 2026</option>
               </select>
             </div>
           </div>
 
           <!-- Property Selection -->
           <div>
-            <label for="entry-property" class="block text-xs font-semibold text-slate-700 mb-1">પ્રોપર્ટી પસંદ કરો (Select Property) *</label>
+            <label for="entry-property" class="block text-xs font-semibold text-slate-700 mb-1">Select Property *</label>
             <select id="entry-property" required class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white">
               <!-- Dynamically populated -->
             </select>
@@ -284,34 +291,34 @@
                 👤
               </div>
               <div>
-                <p class="text-xs text-indigo-600 font-medium">સક્રિય ભાડુઆત (Active Tenant)</p>
-                <p id="entry-tenant-name" class="text-sm font-bold text-slate-800">ભાડુઆત માહિતી</p>
+                <p class="text-xs text-indigo-600 font-medium">Active Tenant</p>
+                <p id="entry-tenant-name" class="text-sm font-bold text-slate-800">Tenant Details</p>
               </div>
             </div>
             <div class="text-right">
-              <span class="text-xs text-slate-500">નિયત ભાડું</span>
-              <p id="entry-suggested-rent" class="text-sm font-bold text-emerald-700">₹૦</p>
+              <span class="text-xs text-slate-500">Fixed Rent</span>
+              <p id="entry-suggested-rent" class="text-sm font-bold text-emerald-700">₹0</p>
             </div>
           </div>
 
           <!-- Expense Category (Shown when Expense is selected) -->
           <div id="entry-expense-cat-container" class="hidden">
-            <label for="entry-expense-category" class="block text-xs font-semibold text-slate-700 mb-1">ખર્ચનો પ્રકાર (Expense Category) *</label>
+            <label for="entry-expense-category" class="block text-xs font-semibold text-slate-700 mb-1">Expense Category *</label>
             <select id="entry-expense-category" class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white">
-              <option value="મેઇન્ટેનન્સ">મેઇન્ટેનન્સ (Maintenance Fee)</option>
-              <option value="સમારકામ">સમારકામ / રિપેરિંગ (Repairs & Renovation)</option>
-              <option value="મ્યુનિસિપલ ટેક્સ">મ્યુનિસિપલ ટેક્સ / વેરો (Property Tax)</option>
-              <option value="લાઈટ-પાણી બિલ">લાઈટ-પાણી બિલ (Electricity / Water)</option>
-              <option value="દલાલી / કમિશન">દલાલી / કમિશન (Brokerage)</option>
-              <option value="અન્ય ખર્ચ">અન્ય ખર્ચ (Other Miscellaneous)</option>
-              <option value="__CUSTOM__">+ અન્ય નવો ખર્ચ જાતે લખો...</option>
+              <option value="Maintenance">Maintenance Fee</option>
+              <option value="Repairs">Repairs & Renovation</option>
+              <option value="Property Tax">Property Tax</option>
+              <option value="Utilities">Electricity / Water Bill</option>
+              <option value="Brokerage">Brokerage / Commission</option>
+              <option value="Other">Other Miscellaneous</option>
+              <option value="__CUSTOM__">+ Enter Custom Expense...</option>
             </select>
-            <input type="text" id="entry-expense-custom" placeholder="ખર્ચનું નામ લખો (દા.ત. કલર કામ, પ્લમ્બિંગ)..." class="w-full text-sm px-3 py-2 rounded-xl border border-indigo-300 bg-indigo-50/50 mt-2 hidden font-medium">
+            <input type="text" id="entry-expense-custom" placeholder="Enter expense name (e.g., Painting, Plumbing)..." class="w-full text-sm px-3 py-2 rounded-xl border border-indigo-300 bg-indigo-50/50 mt-2 hidden font-medium">
           </div>
 
           <!-- Amount Field -->
           <div>
-            <label for="entry-amount" class="block text-xs font-semibold text-slate-700 mb-1">રકમ (Amount in ₹) *</label>
+            <label for="entry-amount" class="block text-xs font-semibold text-slate-700 mb-1">Amount (₹) *</label>
             <div class="relative">
               <span class="absolute left-3 top-2.5 text-slate-400 font-bold">₹</span>
               <input type="number" id="entry-amount" required placeholder="0" min="1" step="1" class="w-full text-base font-bold pl-8 pr-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white">
@@ -321,17 +328,17 @@
           <!-- Live Split Preview Box (Shown ONLY for Partnership Properties) -->
           <div id="entry-split-container" class="bg-slate-50 border border-slate-200 rounded-xl p-3 hidden">
             <p class="text-xs font-semibold text-slate-600 mb-1.5 flex items-center justify-between">
-              <span>ભાગીદારી આપોઆપ ભાગલા (Auto Partnership Split):</span>
-              <span class="text-indigo-600 font-bold" id="entry-split-ratio-tag">૫૦% / ૫૦%</span>
+              <span>Auto Partnership Split:</span>
+              <span class="text-indigo-600 font-bold" id="entry-split-ratio-tag">50% / 50%</span>
             </p>
             <div id="entry-live-split-preview" class="grid grid-cols-2 gap-2 text-xs">
               <div class="bg-white p-2 rounded-lg border border-slate-200">
-                <span class="text-slate-500 block" id="entry-p1-label">પાર્ટનર ૧:</span>
-                <span class="font-bold text-slate-800 text-sm" id="entry-p1-amount">₹૦</span>
+                <span class="text-slate-500 block" id="entry-p1-label">Partner 1:</span>
+                <span class="font-bold text-slate-800 text-sm" id="entry-p1-amount">₹0</span>
               </div>
               <div class="bg-white p-2 rounded-lg border border-slate-200">
-                <span class="text-slate-500 block" id="entry-p2-label">પાર્ટનર ૨:</span>
-                <span class="font-bold text-slate-800 text-sm" id="entry-p2-amount">₹૦</span>
+                <span class="text-slate-500 block" id="entry-p2-label">Partner 2:</span>
+                <span class="font-bold text-slate-800 text-sm" id="entry-p2-amount">₹0</span>
               </div>
             </div>
           </div>
@@ -339,37 +346,37 @@
           <!-- Payment Mode & Notes -->
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label for="entry-payment-mode" class="block text-xs font-semibold text-slate-700 mb-1">ચુકવણી માધ્યમ (Payment Mode)</label>
+              <label for="entry-payment-mode" class="block text-xs font-semibold text-slate-700 mb-1">Payment Mode</label>
               <select id="entry-payment-mode" class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-300 bg-white">
                 <option value="UPI / GPay / Paytm">UPI / GPay / Paytm</option>
-                <option value="રોકડ (Cash)">રોકડ (Cash)</option>
-                <option value="બેંક ટ્રાન્સફર (NEFT/IMPS)">બેંક ટ્રાન્સફર (NEFT/IMPS)</option>
-                <option value="ચેક (Cheque)">ચેક (Cheque)</option>
+                <option value="Cash">Cash</option>
+                <option value="Bank Transfer (NEFT/IMPS)">Bank Transfer (NEFT/IMPS)</option>
+                <option value="Cheque">Cheque</option>
               </select>
             </div>
             <div>
-              <label for="entry-remarks" class="block text-xs font-semibold text-slate-700 mb-1">નોંધ (Remarks / Ref)</label>
-              <input type="text" id="entry-remarks" placeholder="ઉદા. Google Pay ref 8492" class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-300 bg-white">
+              <label for="entry-remarks" class="block text-xs font-semibold text-slate-700 mb-1">Remarks / Reference</label>
+              <input type="text" id="entry-remarks" placeholder="e.g., Google Pay ref 8492" class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-300 bg-white">
             </div>
           </div>
 
           <!-- Submit Button -->
           <button type="submit" id="btn-save-transaction" class="w-full py-3.5 px-4 rounded-xl font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] transition shadow-md shadow-indigo-600/20 text-sm flex items-center justify-center gap-2">
-            <span>💾</span> એન્ટ્રી સેવ કરો (Save & Sync)
+            <span>💾</span> Save Entry
           </button>
         </form>
       </div>
     </section>
 
-    <!-- TAB 3: PROPERTIES (પ્રોપર્ટી મેનેજમેન્ટ) -->
+    <!-- TAB 3: PROPERTIES -->
     <section id="tab-properties" class="hidden space-y-4">
       <div class="flex items-center justify-between">
         <div>
-          <h2 class="text-base font-bold text-slate-800">પ્રોપર્ટી લિસ્ટ (Properties)</h2>
-          <p class="text-xs text-slate-500">બધી પ્રોપર્ટી અને પાર્ટનરશિપ વિગતો</p>
+          <h2 class="text-base font-bold text-slate-800">Properties List</h2>
+          <p class="text-xs text-slate-500">All properties & partnership details</p>
         </div>
         <button id="btn-open-add-property" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 transition">
-          <span>+ નવી પ્રોપર્ટી</span>
+          <span>+ Add Property</span>
         </button>
       </div>
 
@@ -378,21 +385,21 @@
       </div>
     </section>
 
-    <!-- TAB 4: TENANTS (ભાડુઆત મેનેજમેન્ટ - નામ, મોબાઈલ, સરનામું, ફોટો) -->
+    <!-- TAB 4: TENANTS -->
     <section id="tab-tenants" class="hidden space-y-4">
       <div class="flex items-center justify-between">
         <div>
-          <h2 class="text-base font-bold text-slate-800">ભાડુઆત ડિરેક્ટરી (Tenants)</h2>
-          <p class="text-xs text-slate-500">ફોટો, મોબાઈલ, સરનામું અને ભાડા માહિતી</p>
+          <h2 class="text-base font-bold text-slate-800">Tenants Directory</h2>
+          <p class="text-xs text-slate-500">Photo, mobile, address, and rent details</p>
         </div>
         <button id="btn-open-add-tenant" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 transition">
-          <span>+ નવો ભાડુઆત</span>
+          <span>+ Add Tenant</span>
         </button>
       </div>
 
       <!-- Tenants Filter & Search -->
       <div class="relative">
-        <input type="text" id="tenant-search-input" placeholder="ભાડુઆત નામ કે મોબાઈલથી શોધો..." class="w-full text-sm pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 bg-white shadow-sm focus:ring-2 focus:ring-indigo-500">
+        <input type="text" id="tenant-search-input" placeholder="Search tenant by name or mobile..." class="w-full text-sm pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 bg-white shadow-sm focus:ring-2 focus:ring-indigo-500">
         <span class="absolute left-3 top-2.5 text-slate-400">🔍</span>
       </div>
 
@@ -401,15 +408,15 @@
       </div>
     </section>
 
-    <!-- TAB: PARTNERS & OWNER (ભાગીદારી & માલિક મેનેજમેન્ટ v5.0) -->
+    <!-- TAB: PARTNERS & OWNER (Partners & Owner Management v5.0) -->
     <section id="tab-partners" class="hidden space-y-4">
       <div class="flex items-center justify-between">
         <div>
-          <h2 class="text-base font-bold text-slate-800">ભાગીદારી & માલિક મેનેજમેન્ટ</h2>
-          <p class="text-xs text-slate-500">મુખ્ય માલિક પ્રોફાઇલ અને પાર્ટનર્સ હિસાબ</p>
+          <h2 class="text-base font-bold text-slate-800">Partners & Owner Management</h2>
+          <p class="text-xs text-slate-500">Owner profile and partner profit breakdown</p>
         </div>
         <button id="btn-open-add-partner" type="button" onclick="openAddPartner()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 transition cursor-pointer">
-          <span>+ નવો પાર્ટનર</span>
+          <span>+ Add Partner</span>
         </button>
       </div>
 
@@ -421,7 +428,7 @@
       <!-- Partners Section Header -->
       <div class="pt-1">
         <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-          <span>🤝</span> અન્ય પાર્ટનર્સ લિસ્ટ (Partners Directory)
+          <span>🤝</span> Other Partners Directory
         </h3>
       </div>
 
@@ -431,22 +438,22 @@
       </div>
     </section>
 
-    <!-- TAB 5: ANNUAL SUMMARY & REPORTS (વાર્ષિક હિસાબ) -->
+    <!-- TAB 5: ANNUAL SUMMARY & REPORTS -->
     <section id="tab-reports" class="hidden space-y-4">
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
         <div class="flex items-center justify-between mb-3">
           <div>
-            <h2 class="text-base font-bold text-slate-800">વાર્ષિક હિસાબ & રિપોર્ટ</h2>
+            <h2 class="text-base font-bold text-slate-800">Annual Summary & Reports</h2>
             <p class="text-xs text-slate-500">Annual Summary & Profit Analysis</p>
           </div>
           <div class="flex items-center space-x-2">
             <!-- Partner Filter Dropdown (v4.0) -->
             <select id="report-partner-select" class="text-xs font-bold bg-indigo-50 border border-indigo-200 rounded-lg px-2.5 py-1.5 text-indigo-800">
-              <option value="ALL">બધા પાર્ટનર્સ (All)</option>
+              <option value="ALL">All Partners & Owner</option>
             </select>
             <select id="report-year-select" class="text-xs font-bold bg-slate-100 border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-700">
-              <option value="2026" selected>વર્ષ 2026</option>
-              <option value="2025">વર્ષ 2025</option>
+              <option value="2026" selected>Year 2026</option>
+              <option value="2025">Year 2025</option>
             </select>
           </div>
         </div>
@@ -454,22 +461,22 @@
         <!-- Annual Totals Cards -->
         <div class="grid grid-cols-3 gap-2 mb-4">
           <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
-            <span class="text-[11px] text-slate-500 block">વાર્ષિક કુલ આવક</span>
-            <span id="rep-annual-income" class="text-sm sm:text-base font-bold text-emerald-600">₹૦</span>
+            <span class="text-[11px] text-slate-500 block">Annual Income</span>
+            <span id="rep-annual-income" class="text-sm sm:text-base font-bold text-emerald-600">₹0</span>
           </div>
           <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
-            <span class="text-[11px] text-slate-500 block">વાર્ષિક કુલ ખર્ચ</span>
-            <span id="rep-annual-expense" class="text-sm sm:text-base font-bold text-rose-600">₹૦</span>
+            <span class="text-[11px] text-slate-500 block">Annual Expense</span>
+            <span id="rep-annual-expense" class="text-sm sm:text-base font-bold text-rose-600">₹0</span>
           </div>
           <div class="bg-indigo-50 rounded-xl p-3 border border-indigo-200">
-            <span class="text-[11px] text-indigo-700 block font-semibold">ચોખ્ખો વાર્ષિક નફો</span>
-            <span id="rep-annual-net" class="text-sm sm:text-base font-bold text-indigo-800">₹૦</span>
+            <span class="text-[11px] text-indigo-700 block font-semibold">Annual Net Profit</span>
+            <span id="rep-annual-net" class="text-sm sm:text-base font-bold text-indigo-800">₹0</span>
           </div>
         </div>
 
         <!-- Annual Partner Split Distribution -->
         <div class="bg-indigo-900 text-white rounded-xl p-3 mb-4 shadow-sm">
-          <p class="text-xs text-indigo-200 font-semibold mb-2">🤝 પાર્ટનર્સ વચ્ચે વાર્ષિક નફાની વહેંચણી (Annual Distribution):</p>
+          <p class="text-xs text-indigo-200 font-semibold mb-2">🤝 Annual Profit Distribution:</p>
           <div id="rep-partners-annual-split" class="grid grid-cols-2 gap-2 text-xs">
             <!-- Populated dynamically -->
           </div>
@@ -478,7 +485,7 @@
         <!-- Bar Chart Container (Fixed height for Chart.js) -->
         <div class="mb-4">
           <div class="flex items-center justify-between mb-2">
-            <h3 class="text-xs font-bold text-slate-700">માસિક આવક વિરુદ્ધ ખર્ચ (Monthly Income vs Expense)</h3>
+            <h3 class="text-xs font-bold text-slate-700">Monthly Income vs Expense</h3>
             <span class="text-[11px] text-slate-400">Chart.js Analysis</span>
           </div>
           <div class="relative h-64 bg-slate-50 p-2 rounded-xl border border-slate-200">
@@ -491,10 +498,10 @@
           <table class="w-full text-xs text-left">
             <thead class="bg-slate-100 text-slate-600 font-bold border-b border-slate-200">
               <tr>
-                <th class="py-2 px-2.5">મહિનો</th>
-                <th class="py-2 px-2.5 text-right">આવક (₹)</th>
-                <th class="py-2 px-2.5 text-right">ખર્ચ (₹)</th>
-                <th class="py-2 px-2.5 text-right">નેટ નફો (₹)</th>
+                <th class="py-2 px-2.5">Month</th>
+                <th class="py-2 px-2.5 text-right">Income (₹)</th>
+                <th class="py-2 px-2.5 text-right">Expense (₹)</th>
+                <th class="py-2 px-2.5 text-right">Net Profit (₹)</th>
               </tr>
             </thead>
             <tbody id="rep-monthly-table-body" class="divide-y divide-slate-100 font-medium">
@@ -506,72 +513,121 @@
         <!-- Export CSV Button -->
         <div class="mt-4 pt-3 border-t border-slate-100 flex justify-end">
           <button id="btn-export-csv" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition active:scale-95 shadow-sm">
-            <span>📥</span> CSV રિપોર્ટ ડાઉનલોડ કરો
+            <span>📥</span> Download CSV Report
           </button>
         </div>
       </div>
     </section>
 
-    <!-- TAB 6: DATA & JSON BACKUP MANAGEMENT (૧૦૦% ફાસ્ટ JSON સિસ્ટમ) -->
+    <!-- TAB 6: GITHUB AUTO-SAVE & BACKUP MANAGEMENT -->
     <section id="tab-settings" class="hidden space-y-4">
       <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-5">
-        <div>
-          <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
-            <span>💾</span> JSON ડેટા & બેકઅપ મેનેજમેન્ટ
-          </h2>
-          <p class="text-xs text-slate-500">ઝડપી ઓફલાઇન JSON સ્ટોરેજ અને વન-ક્લિક પ્રિન્ટ</p>
+        <div class="flex items-start justify-between">
+          <div>
+            <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+              <span>🐙</span> GitHub `data.json` Auto-Save
+            </h2>
+            <p class="text-xs text-slate-500">Every save directly updates `data.json` in your GitHub repository (no localStorage needed)</p>
+          </div>
+          <span id="github-status-badge" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200 whitespace-nowrap">
+            Not Connected
+          </span>
         </div>
 
-        <!-- Status & Performance Card -->
-        <div class="bg-gradient-to-r from-emerald-500 to-teal-600 rounded-2xl p-4 text-white shadow-sm space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-emerald-100">સિસ્ટમ સ્થિતિ</span>
-            <span class="bg-white/20 text-white text-[11px] px-2.5 py-0.5 rounded-full font-semibold">૧૦૦% ફાસ્ટ JSON સ્ટોરેજ</span>
+        <!-- GitHub Configuration Form -->
+        <form id="form-github-config" onsubmit="saveAndTestGitHubConfig(event)" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="gh-owner" class="block text-xs font-semibold text-slate-700 mb-1">GitHub Username *</label>
+              <input type="text" id="gh-owner" required value="hemal43" placeholder="e.g. hemal43" class="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white font-mono">
+            </div>
+            <div>
+              <label for="gh-repo" class="block text-xs font-semibold text-slate-700 mb-1">Repository Name *</label>
+              <input type="text" id="gh-repo" required placeholder="e.g. Rent-Manager" class="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white font-mono">
+            </div>
           </div>
-          <p class="text-sm font-bold">બધા જ ડેટા સીધા સુરક્ષિત JSON ફોર્મેટમાં સેવ થાય છે.</p>
-          <p class="text-xs text-emerald-100">કોઈ સર્વર એરર કે પરમિશનની ઝંઝટ વગર ઝડપથી કામ કરશે.</p>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="gh-branch" class="block text-xs font-semibold text-slate-700 mb-1">Branch *</label>
+              <input type="text" id="gh-branch" required value="main" placeholder="main" class="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white font-mono">
+            </div>
+            <div>
+              <label for="gh-path" class="block text-xs font-semibold text-slate-700 mb-1">JSON File Path *</label>
+              <input type="text" id="gh-path" required value="data.json" placeholder="data.json" class="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white font-mono">
+            </div>
+          </div>
+
+          <div>
+            <label for="gh-token" class="block text-xs font-semibold text-slate-700 mb-1">GitHub Personal Access Token (PAT) *</label>
+            <input type="password" id="gh-token" required placeholder="ghp_xxxxxxxxxxxx or github_pat_xxxx" class="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white font-mono">
+            <p class="text-[10px] text-slate-500 mt-1">Stored only in this browser to authorize direct commits to `data.json`.</p>
+          </div>
+
+          <div class="flex gap-2 pt-1">
+            <button type="submit" class="flex-1 py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition active:scale-95 shadow-sm cursor-pointer">
+              🔗 Save & Connect GitHub
+            </button>
+            <button type="button" onclick="syncNowToGitHub()" class="py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition active:scale-95 shadow-sm cursor-pointer">
+              🔄 Push Now
+            </button>
+          </div>
+        </form>
+
+        <!-- Quick Guide to Generate GitHub Token -->
+        <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3.5 text-xs text-indigo-900 space-y-1.5">
+          <p class="font-bold">📝 How to get a GitHub Token (30 Seconds):</p>
+          <ol class="list-decimal list-inside space-y-1 text-[11px] text-indigo-800">
+            <li>Open GitHub &gt; <strong>Settings &gt; Developer settings &gt; Personal access tokens &gt; Tokens (classic)</strong>.</li>
+            <li>Click <strong>Generate new token (classic)</strong>, select the <strong>repo</strong> checkbox, and generate.</li>
+            <li>Paste the token above and click <strong>Save & Connect GitHub</strong>.</li>
+            <li>Every new entry, edit, or delete will now update <strong>data.json</strong> directly on GitHub—Private Window and all devices will stay in sync!</li>
+          </ol>
         </div>
 
         <!-- Live Data Summary Stats -->
         <div class="grid grid-cols-4 gap-2 text-center text-xs">
           <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-            <span class="text-[10px] text-slate-500 block">પ્રોપર્ટી</span>
-            <span id="stat-props-count" class="font-extrabold text-slate-800 text-sm">૪</span>
+            <span class="text-[10px] text-slate-500 block">Property</span>
+            <span id="stat-props-count" class="font-extrabold text-slate-800 text-sm">4</span>
           </div>
           <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-            <span class="text-[10px] text-slate-500 block">ભાડુઆત</span>
-            <span id="stat-tenants-count" class="font-extrabold text-slate-800 text-sm">૩</span>
+            <span class="text-[10px] text-slate-500 block">Tenant</span>
+            <span id="stat-tenants-count" class="font-extrabold text-slate-800 text-sm">3</span>
           </div>
           <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-            <span class="text-[10px] text-slate-500 block">વ્યવહારો</span>
-            <span id="stat-txs-count" class="font-extrabold text-slate-800 text-sm">૭</span>
+            <span class="text-[10px] text-slate-500 block">Entries</span>
+            <span id="stat-txs-count" class="font-extrabold text-slate-800 text-sm">7</span>
           </div>
           <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-            <span class="text-[10px] text-slate-500 block">પાર્ટનર્સ</span>
-            <span id="stat-partners-count" class="font-extrabold text-slate-800 text-sm">૨</span>
+            <span class="text-[10px] text-slate-500 block">Partners</span>
+            <span id="stat-partners-count" class="font-extrabold text-slate-800 text-sm">2</span>
           </div>
         </div>
 
-        <!-- Primary Actions: Download JSON & Restore JSON -->
-        <div class="space-y-3 pt-2">
-          <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">બેકઅપ અને ફાઇલ ઓપરેશન્સ:</h3>
-          
+        <!-- File Operations -->
+        <div class="space-y-3 pt-2 border-t border-slate-100">
+          <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Backup & Export Operations:</h3>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <button id="btn-backup-json" type="button" class="py-3 px-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition active:scale-95">
-              <span>⬇️</span> સંપૂર્ણ JSON બેકઅપ ડાઉનલોડ કરો
+            <button id="btn-backup-json" type="button" onclick="downloadDataJsonFile()" class="py-3 px-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition active:scale-95 cursor-pointer">
+              <span>⬇️</span> Download `data.json`
             </button>
             <label for="input-restore-json" class="py-3 px-4 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-xl text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition active:scale-95 text-center">
-              <span>⬆️</span> JSON ફાઇલમાંથી ડેટા લોડ કરો
+              <span>⬆️</span> Restore Data from JSON File
               <input type="file" id="input-restore-json" accept=".json" class="hidden">
             </label>
           </div>
+          <button id="btn-copy-json" type="button" onclick="copyJsonToClipboard()" class="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition active:scale-95 cursor-pointer">
+            <span>📋</span> Copy JSON Data (Clipboard)
+          </button>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
             <button id="btn-print-full-summary" type="button" class="py-3 px-4 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition active:scale-95">
-              <span>🖨️</span> સંપૂર્ણ હિસાબ પ્રિન્ટ / PDF
+              <span>🖨️</span> Print Full Report / PDF
             </button>
             <button id="btn-export-csv-settings" type="button" class="py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition active:scale-95">
-              <span>📥</span> એક્સેલ / CSV ડાઉનલોડ કરો
+              <span>📥</span> Download Excel / CSV
             </button>
           </div>
         </div>
@@ -579,11 +635,11 @@
         <!-- Reset to Clean State -->
         <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
           <div>
-            <p class="text-xs font-bold text-slate-800">મૂળ ડેટા રીસેટ કરો</p>
-            <p class="text-[11px] text-slate-500">જગદીશભાઈ દુધાતનો મૂળ ડેટા ફરીથી લોડ કરવા માટે</p>
+            <p class="text-xs font-bold text-slate-800">Reset to Default Data</p>
+            <p class="text-[11px] text-slate-500">Reload original baseline records into the portal</p>
           </div>
           <button id="btn-reset-sample-data" class="text-xs bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-lg font-bold transition">
-            રીસેટ ડેટા
+            Reset Data
           </button>
         </div>
       </div>
@@ -595,53 +651,53 @@
 
   <!-- ==================== MODALS ==================== -->
 
-  <!-- Modal: Edit Owner Profile (માલિક પ્રોફાઇલ v5.0) -->
+  <!-- Modal: Edit Owner Profile -->
   <div id="modal-owner" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4">
       <div class="flex items-center justify-between pb-2 border-b border-slate-100">
         <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
-          <span>👑</span> મુખ્ય માલિક પ્રોફાઇલ
+          <span>👑</span> Primary Owner Profile
         </h3>
         <button id="btn-close-owner-modal" class="text-slate-400 hover:text-slate-600 text-lg font-bold p-1">✕</button>
       </div>
       <form id="form-owner" class="space-y-3">
         <div>
-          <label for="owner-name-input" class="block text-xs font-semibold text-slate-700 mb-1">માલિકનું નામ (Owner Name) *</label>
-          <input type="text" id="owner-name-input" required placeholder="દા.ત. હિતેશભાઈ" class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-medium">
+          <label for="owner-name-input" class="block text-xs font-semibold text-slate-700 mb-1">Owner Name *</label>
+          <input type="text" id="owner-name-input" required placeholder="e.g., Jagdishbhai Dudhat" class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-medium">
         </div>
         <div>
-          <label for="owner-mobile-input" class="block text-xs font-semibold text-slate-700 mb-1">મોબાઈલ નંબર (Mobile Number) *</label>
+          <label for="owner-mobile-input" class="block text-xs font-semibold text-slate-700 mb-1">Mobile Number *</label>
           <input type="tel" id="owner-mobile-input" required placeholder="9825123456" class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-medium">
         </div>
         <div class="bg-indigo-50/70 p-3 rounded-xl border border-indigo-100 text-xs text-indigo-900 leading-relaxed">
-          💡 ૧૦૦% સ્વતંત્ર માલિકી ધરાવતી બધી જ પ્રોપર્ટીની કુલ કમાણી અને વાર્ષિક હિસાબ આપોઆપ આ માલિક પ્રોફાઇલમાં ગણાશે.
+          💡 All 100% self-owned property income, expenses, and partnership shares are automatically calculated under this owner profile.
         </div>
         <button type="submit" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm transition shadow-md shadow-indigo-600/20">
-          માલિક પ્રોફાઇલ સેવ કરો
+          Save Owner Profile
         </button>
       </form>
     </div>
   </div>
 
-  <!-- Modal: Add / Edit Partner (પાર્ટનર ઉમેરો v3.0) -->
+  <!-- Modal: Add / Edit Partner -->
   <div id="modal-partner" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4">
       <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-        <h3 id="modal-partner-title" class="text-base font-bold text-slate-800">નવો પાર્ટનર ઉમેરો</h3>
+        <h3 id="modal-partner-title" class="text-base font-bold text-slate-800">Add New Partner</h3>
         <button id="btn-close-partner-modal" type="button" onclick="document.getElementById('modal-partner').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 text-lg font-bold p-1">✕</button>
       </div>
       <form id="form-partner" onsubmit="handlePartnerFormSubmit(event)" class="space-y-3">
         <input type="hidden" id="partner-edit-id" value="">
         <div>
-          <label for="partner-name" class="block text-xs font-semibold text-slate-700 mb-1">પાર્ટનરનું નામ (Partner Name) *</label>
-          <input type="text" id="partner-name" required placeholder="દા.ત. રાજેશભાઈ પટેલ" class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-300 bg-white">
+          <label for="partner-name" class="block text-xs font-semibold text-slate-700 mb-1">Partner Name *</label>
+          <input type="text" id="partner-name" required placeholder="e.g., Vinubhai Dudhat" class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-300 bg-white">
         </div>
         <div>
-          <label for="partner-mobile" class="block text-xs font-semibold text-slate-700 mb-1">મોબાઈલ નંબર (Mobile Number) *</label>
+          <label for="partner-mobile" class="block text-xs font-semibold text-slate-700 mb-1">Mobile Number *</label>
           <input type="tel" id="partner-mobile" required placeholder="9898234567" class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-300 bg-white">
         </div>
         <button type="submit" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm transition shadow-md shadow-indigo-600/20">
-          પાર્ટનર સેવ કરો
+          Save Partner
         </button>
       </form>
     </div>
@@ -651,27 +707,27 @@
   <div id="modal-property" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-        <h3 id="modal-property-title" class="text-base font-bold text-slate-800">નવી પ્રોપર્ટી ઉમેરો</h3>
+        <h3 id="modal-property-title" class="text-base font-bold text-slate-800">Add New Property</h3>
         <button id="btn-close-property-modal" class="text-slate-400 hover:text-slate-600 text-lg font-bold p-1">✕</button>
       </div>
       <form id="form-property" class="space-y-3">
         <input type="hidden" id="prop-edit-id" value="">
         <div>
-          <label for="prop-name" class="block text-xs font-semibold text-slate-700 mb-1">પ્રોપર્ટીનું નામ (Property Name) *</label>
-          <input type="text" id="prop-name" required placeholder="દા.ત. શિવમ એપાર્ટમેન્ટ ૩૦૨" class="w-full text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white">
+          <label for="prop-name" class="block text-xs font-semibold text-slate-700 mb-1">Property Name *</label>
+          <input type="text" id="prop-name" required placeholder="e.g., B18, Divya Shakti Society" class="w-full text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white">
         </div>
         <div>
-          <label for="prop-type" class="block text-xs font-semibold text-slate-700 mb-1">પ્રકાર (Type)</label>
+          <label for="prop-type" class="block text-xs font-semibold text-slate-700 mb-1">Property Type</label>
           <select id="prop-type" class="w-full text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white">
-            <option value="ફ્લેટ (Flat)">ફ્લેટ (Flat)</option>
-            <option value="શોપ / દુકાન (Shop)">શોપ / દુકાન (Shop)</option>
-            <option value="મકાન / ટેનામેન્ટ (House)">મકાન / ટેનામેન્ટ (House)</option>
-            <option value="ઓફિસ (Office)">ઓફિસ (Office)</option>
+            <option value="Flat / Apartment">Flat / Apartment</option>
+            <option value="Shop / Commercial">Shop / Commercial</option>
+            <option value="House / Tenement">House / Tenement</option>
+            <option value="Office">Office</option>
           </select>
         </div>
         <div>
-          <label for="prop-address" class="block text-xs font-semibold text-slate-700 mb-1">સરનામું (Address) *</label>
-          <textarea id="prop-address" required rows="2" placeholder="પૂરું સરનામું લખો..." class="w-full text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white"></textarea>
+          <label for="prop-address" class="block text-xs font-semibold text-slate-700 mb-1">Address *</label>
+          <textarea id="prop-address" required rows="2" placeholder="Enter complete property address..." class="w-full text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white"></textarea>
         </div>
 
         <!-- Optional Partnership Checkbox & Section -->
@@ -679,20 +735,20 @@
           <div class="flex items-center justify-between">
             <label for="prop-has-partnership" class="flex items-center space-x-2.5 cursor-pointer select-none">
               <input type="checkbox" id="prop-has-partnership" class="w-4 h-4 text-indigo-600 rounded border-slate-300 focus:ring-indigo-500 cursor-pointer">
-              <span class="text-xs font-bold text-indigo-950">આ પ્રોપર્ટીમાં ભાગીદારી (Partnership) છે?</span>
+              <span class="text-xs font-bold text-indigo-950">Is this a Partnership Property?</span>
             </label>
-            <span id="prop-partnership-status-badge" class="text-[10px] font-semibold text-slate-500 bg-white/80 px-2 py-0.5 rounded-md border border-slate-200">સ્વતંત્ર (૧૦૦%)</span>
+            <span id="prop-partnership-status-badge" class="text-[10px] font-semibold text-slate-500 bg-white/80 px-2 py-0.5 rounded-md border border-slate-200">Self-Owned (100%)</span>
           </div>
 
           <!-- Dynamic Partnership Ratio Fields with Partner Dropdowns (v4.0) -->
           <div id="prop-partnership-fields-container" class="hidden pt-2 border-t border-indigo-100/80 space-y-2">
             <div class="flex items-center justify-between">
-              <p class="text-[11px] text-indigo-700 font-semibold">ભાગીદારી ટકાવારી (Partnership Ratio):</p>
-              <button type="button" onclick="openAddPartner()" class="text-[10px] text-indigo-600 font-bold hover:underline">+ નવો પાર્ટનર ઉમેરો</button>
+              <p class="text-[11px] text-indigo-700 font-semibold">Partnership Split Ratio:</p>
+              <button type="button" onclick="openAddPartner()" class="text-[10px] text-indigo-600 font-bold hover:underline">+ Add Partner</button>
             </div>
             <div class="grid grid-cols-2 gap-2">
               <div>
-                <label for="prop-p1-select" class="block text-[11px] text-slate-600 mb-0.5">પાર્ટનર ૧ પસંદ કરો</label>
+                <label for="prop-p1-select" class="block text-[11px] text-slate-600 mb-0.5">Select Partner 1</label>
                 <select id="prop-p1-select" class="w-full text-xs px-2 py-1.5 rounded-lg border border-slate-300 bg-white font-medium">
                   <!-- Populated dynamically from appData.partners -->
                 </select>
@@ -702,7 +758,7 @@
                 </div>
               </div>
               <div>
-                <label for="prop-p2-select" class="block text-[11px] text-slate-600 mb-0.5">પાર્ટનર ૨ પસંદ કરો</label>
+                <label for="prop-p2-select" class="block text-[11px] text-slate-600 mb-0.5">Select Partner 2</label>
                 <select id="prop-p2-select" class="w-full text-xs px-2 py-1.5 rounded-lg border border-slate-300 bg-white font-medium">
                   <!-- Populated dynamically from appData.partners -->
                 </select>
@@ -717,21 +773,21 @@
 
         <div class="flex gap-2 pt-1">
           <button type="submit" class="flex-1 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm transition shadow-sm">
-            પ્રોપર્ટી સેવ કરો
+            Save Property
           </button>
           <button type="button" id="btn-modal-delete-property" class="hidden px-4 py-3 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-bold rounded-xl text-sm transition">
-            🗑️ ડિલીટ
+            🗑️ Delete
           </button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Modal: Add / Edit Tenant (નામ, મોબાઈલ, સરનામું, ફોટો) -->
+  <!-- Modal: Add / Edit Tenant -->
   <div id="modal-tenant" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-        <h3 id="modal-tenant-title" class="text-base font-bold text-slate-800">નવો ભાડુઆત ઉમેરો</h3>
+        <h3 id="modal-tenant-title" class="text-base font-bold text-slate-800">Add New Tenant</h3>
         <button id="btn-close-tenant-modal" class="text-slate-400 hover:text-slate-600 text-lg font-bold p-1">✕</button>
       </div>
 
@@ -747,24 +803,24 @@
             <input type="hidden" id="tenant-photo-data" value="">
           </div>
           <div class="flex-1">
-            <label class="block text-xs font-bold text-slate-700 mb-1">ભાડુઆતનો ફોટો (Photo)</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tenant Photo</label>
             <input type="file" id="tenant-photo-input" accept="image/*" class="text-xs text-slate-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 cursor-pointer">
-            <p class="text-[10px] text-slate-400 mt-1">ગેલેરી અથવા કેમેરાથી ફોટો સિલેક્ટ કરો</p>
+            <p class="text-[10px] text-slate-400 mt-1">Select photo from gallery or camera</p>
           </div>
         </div>
 
         <div>
-          <label for="tenant-name" class="block text-xs font-semibold text-slate-700 mb-1">ભાડુઆતનું નામ (Full Name) *</label>
-          <input type="text" id="tenant-name" required placeholder="દા.ત. સંજયભાઈ પટેલ" class="w-full text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white">
+          <label for="tenant-name" class="block text-xs font-semibold text-slate-700 mb-1">Tenant Full Name *</label>
+          <input type="text" id="tenant-name" required placeholder="e.g., Pareshbhai Rakholiya" class="w-full text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white">
         </div>
 
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label for="tenant-mobile" class="block text-xs font-semibold text-slate-700 mb-1">મોબાઈલ નંબર (Mobile) *</label>
+            <label for="tenant-mobile" class="block text-xs font-semibold text-slate-700 mb-1">Mobile Number *</label>
             <input type="tel" id="tenant-mobile" required placeholder="9876543210" class="w-full text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white">
           </div>
           <div>
-            <label for="tenant-property-id" class="block text-xs font-semibold text-slate-700 mb-1">પ્રોપર્ટી લિંક કરો *</label>
+            <label for="tenant-property-id" class="block text-xs font-semibold text-slate-700 mb-1">Assign Property *</label>
             <select id="tenant-property-id" required class="w-full text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white">
               <!-- Populated dynamically -->
             </select>
@@ -772,34 +828,34 @@
         </div>
 
         <div>
-          <label for="tenant-address" class="block text-xs font-semibold text-slate-700 mb-1">કાયમી સરનામું (Permanent Address) *</label>
-          <textarea id="tenant-address" required rows="2" placeholder="મૂળ વતન / કાયમી સરનામું..." class="w-full text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white"></textarea>
+          <label for="tenant-address" class="block text-xs font-semibold text-slate-700 mb-1">Permanent Address *</label>
+          <textarea id="tenant-address" required rows="2" placeholder="Enter permanent address..." class="w-full text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white"></textarea>
         </div>
 
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label for="tenant-rent" class="block text-xs font-semibold text-slate-700 mb-1">માસિક ભાડું (Monthly Rent ₹) *</label>
+            <label for="tenant-rent" class="block text-xs font-semibold text-slate-700 mb-1">Monthly Rent (₹) *</label>
             <input type="number" id="tenant-rent" required min="0" placeholder="15000" class="w-full text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold">
           </div>
           <div>
-            <label for="tenant-deposit" class="block text-xs font-semibold text-slate-700 mb-1">ડિપોઝિટ (Deposit ₹)</label>
+            <label for="tenant-deposit" class="block text-xs font-semibold text-slate-700 mb-1">Security Deposit (₹)</label>
             <input type="number" id="tenant-deposit" min="0" placeholder="30000" class="w-full text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white">
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label for="tenant-start-date" class="block text-xs font-semibold text-slate-700 mb-1">ભાડે આપ્યા તારીખ (Start Date)</label>
+            <label for="tenant-start-date" class="block text-xs font-semibold text-slate-700 mb-1">Lease Start Date</label>
             <input type="date" id="tenant-start-date" class="w-full text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white">
           </div>
           <div>
-            <label for="tenant-id-proof" class="block text-xs font-semibold text-slate-700 mb-1">આધાર કાર્ડ / ID નંબર</label>
+            <label for="tenant-id-proof" class="block text-xs font-semibold text-slate-700 mb-1">Aadhaar / ID Number</label>
             <input type="text" id="tenant-id-proof" placeholder="XXXX-XXXX-XXXX" class="w-full text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white">
           </div>
         </div>
 
         <button type="submit" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm transition">
-          ભાડુઆત સેવ કરો
+          Save Tenant
         </button>
       </form>
     </div>
@@ -809,7 +865,7 @@
   <div id="modal-view-tenant" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4">
       <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-        <h3 class="text-base font-bold text-slate-800">ભાડુઆત પ્રોફાઇલ કાર્ડ</h3>
+        <h3 class="text-base font-bold text-slate-800">Tenant Profile Card</h3>
         <button id="btn-close-view-tenant" class="text-slate-400 hover:text-slate-600 text-lg font-bold p-1">✕</button>
       </div>
 
@@ -818,34 +874,34 @@
           👤
         </div>
         <div>
-          <h4 id="view-tenant-name" class="text-lg font-bold text-slate-900">સંજયભાઈ પટેલ</h4>
-          <p id="view-tenant-property" class="text-xs text-indigo-600 font-semibold">શિવમ એપાર્ટમેન્ટ ૩૦૨</p>
+          <h4 id="view-tenant-name" class="text-lg font-bold text-slate-900">Tenant Name</h4>
+          <p id="view-tenant-property" class="text-xs text-indigo-600 font-semibold">Property Name</p>
         </div>
       </div>
 
       <div class="space-y-2.5 text-xs bg-slate-50 p-3.5 rounded-xl border border-slate-200">
         <div class="flex justify-between items-center py-1 border-b border-slate-200/60">
-          <span class="text-slate-500">મોબાઈલ નંબર:</span>
+          <span class="text-slate-500">Mobile Number:</span>
           <span id="view-tenant-mobile" class="font-bold text-slate-800">9876543210</span>
         </div>
         <div class="flex justify-between items-center py-1 border-b border-slate-200/60">
-          <span class="text-slate-500">માસિક ભાડું:</span>
-          <span id="view-tenant-rent" class="font-bold text-emerald-600">₹૧૫,૦૦૦</span>
+          <span class="text-slate-500">Monthly Rent:</span>
+          <span id="view-tenant-rent" class="font-bold text-emerald-600">₹15,000</span>
         </div>
         <div class="flex justify-between items-center py-1 border-b border-slate-200/60">
-          <span class="text-slate-500">ડિપોઝિટ રકમ:</span>
-          <span id="view-tenant-deposit" class="font-bold text-slate-800">₹૩૦,૦૦૦</span>
+          <span class="text-slate-500">Security Deposit:</span>
+          <span id="view-tenant-deposit" class="font-bold text-slate-800">₹30,000</span>
         </div>
         <div class="flex justify-between items-center py-1 border-b border-slate-200/60">
-          <span class="text-slate-500">શરૂઆત તારીખ:</span>
+          <span class="text-slate-500">Start Date:</span>
           <span id="view-tenant-start-date" class="font-bold text-slate-800">01/01/2026</span>
         </div>
         <div class="flex justify-between items-center py-1 border-b border-slate-200/60">
-          <span class="text-slate-500">આધાર / ID:</span>
+          <span class="text-slate-500">ID Proof:</span>
           <span id="view-tenant-id-proof" class="font-bold text-slate-800">-</span>
         </div>
         <div class="pt-1">
-          <span class="text-slate-500 block mb-0.5">કાયમી સરનામું:</span>
+          <span class="text-slate-500 block mb-0.5">Permanent Address:</span>
           <p id="view-tenant-address" class="text-slate-700 font-medium leading-relaxed bg-white p-2 rounded border border-slate-200">-</p>
         </div>
       </div>
@@ -853,7 +909,7 @@
       <!-- Call & WhatsApp Action Buttons -->
       <div class="grid grid-cols-2 gap-2 pt-1">
         <a id="btn-view-call" href="#" class="py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition">
-          <span>📞</span> કોલ કરો
+          <span>📞</span> Call Now
         </a>
         <a id="btn-view-whatsapp" href="#" target="_blank" class="py-2.5 bg-green-600 hover:bg-green-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition">
           <span>💬</span> WhatsApp
@@ -862,71 +918,71 @@
     </div>
   </div>
 
-  <!-- Modal: Confirm Delete Property (કન્ફર્મ ડિલીટ ડાયલોગ) -->
+  <!-- Modal: Confirm Delete Property -->
   <div id="modal-confirm-delete-property" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4 text-center">
       <div class="w-14 h-14 mx-auto rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-2xl font-bold">
         🗑️
       </div>
       <div>
-        <h3 class="text-base font-bold text-slate-900">પ્રોપર્ટી ડિલીટ કરવી છે?</h3>
+        <h3 class="text-base font-bold text-slate-900">Delete Property?</h3>
         <p id="confirm-delete-prop-desc" class="text-xs text-slate-500 mt-1 leading-relaxed">
-          શું તમે ખરેખર આ પ્રોપર્ટી ડિલીટ કરવા માંગો છો?
+          Are you sure you want to delete this property?
         </p>
         <p id="confirm-delete-prop-warning" class="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-2 mt-2 hidden">
-          ⚠️ આ પ્રોપર્ટી સાથે જોડાયેલ ભાડુઆત પણ રિમૂવ થઈ જશે.
+          ⚠️ Any tenant assigned to this property will also be removed.
         </p>
       </div>
       <input type="hidden" id="delete-target-prop-id" value="">
       <div class="grid grid-cols-2 gap-2 pt-2">
         <button type="button" id="btn-cancel-delete-prop" class="py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition">
-          રદ કરો (Cancel)
+          Cancel
         </button>
         <button type="button" id="btn-confirm-delete-prop" class="py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold transition shadow-sm">
-          હા, ડિલીટ કરો
+          Yes, Delete
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Modal: Rent Receipt (ભાડા રસીદ v2.0) -->
+  <!-- Modal: Rent Receipt -->
   <div id="modal-receipt" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4">
       <div class="flex items-center justify-between pb-2 border-b border-slate-100">
         <h3 class="text-base font-bold text-slate-800 flex items-center gap-1.5">
-          <span>🧾</span> ભાડા ચુકવણી રસીદ (Rent Receipt)
+          <span>🧾</span> Rent Payment Receipt
         </h3>
         <button id="btn-close-receipt" class="text-slate-400 hover:text-slate-600 text-lg font-bold p-1">✕</button>
       </div>
 
       <div id="receipt-print-area" class="border-2 border-dashed border-indigo-200 rounded-xl p-4 bg-indigo-50/30 space-y-3 text-xs">
         <div class="text-center border-b border-indigo-100 pb-2">
-          <p class="text-sm font-bold text-indigo-800">🏢 ભાડા વ્યવસ્થાપક - ઓફિશિયલ રસીદ</p>
-          <p id="receipt-id-date" class="text-[11px] text-slate-500 mt-0.5">રસીદ નં: #TX-101 | તારીખ: 02/11/2026</p>
+          <p class="text-sm font-bold text-indigo-800">🏢 Rent Manager - Official Receipt</p>
+          <p id="receipt-id-date" class="text-[11px] text-slate-500 mt-0.5">Receipt No: #TX-101 | Date: 02/11/2026</p>
         </div>
         <div class="space-y-1.5">
           <div class="flex justify-between">
-            <span class="text-slate-500">પ્રોપર્ટી:</span>
+            <span class="text-slate-500">Property:</span>
             <span id="receipt-prop" class="font-bold text-slate-800">-</span>
           </div>
           <div class="flex justify-between">
-            <span class="text-slate-500">ભાડુઆતનું નામ:</span>
+            <span class="text-slate-500">Tenant Name:</span>
             <span id="receipt-tenant" class="font-bold text-slate-800">-</span>
           </div>
           <div class="flex justify-between">
-            <span class="text-slate-500">ભાડાનો મહિનો:</span>
+            <span class="text-slate-500">Rent Month:</span>
             <span id="receipt-month" class="font-bold text-indigo-700">-</span>
           </div>
           <div class="flex justify-between">
-            <span class="text-slate-500">ચુકવણી માધ્યમ:</span>
+            <span class="text-slate-500">Payment Mode:</span>
             <span id="receipt-mode" class="font-semibold text-slate-700">-</span>
           </div>
           <div class="flex justify-between pt-2 border-t border-indigo-100 text-sm">
-            <span class="font-bold text-slate-700">મળેલ કુલ રકમ:</span>
-            <span id="receipt-amount" class="font-extrabold text-emerald-600">₹૦</span>
+            <span class="font-bold text-slate-700">Total Paid Amount:</span>
+            <span id="receipt-amount" class="font-extrabold text-emerald-600">₹0</span>
           </div>
           <div class="flex justify-between text-[11px] text-slate-500 pt-1">
-            <span id="receipt-split-info">પાર્ટનર ભાગલા: -</span>
+            <span id="receipt-split-info">Partnership Split: -</span>
           </div>
         </div>
       </div>
@@ -935,14 +991,14 @@
       <div class="space-y-2 pt-1">
         <!-- Primary Button: Generate & Share/Download High-Res Image Receipt for WhatsApp -->
         <button id="btn-share-receipt-image" type="button" onclick="shareOrDownloadReceiptImage()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20 transition active:scale-95 cursor-pointer">
-          <span>🖼️</span> રસીદ ફોટો (Image) ડાઉનલોડ / WhatsApp શેર
+          <span>🖼️</span> Download Receipt Image / Share on WhatsApp
         </button>
         <div class="grid grid-cols-2 gap-2">
           <button id="btn-print-receipt" type="button" onclick="printSingleReceiptPDF()" class="py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer">
-            <span>📄</span> PDF / પ્રિન્ટ રસીદ
+            <span>📄</span> Save PDF / Print
           </button>
           <a id="btn-whatsapp-receipt" href="#" target="_blank" class="py-2.5 bg-green-600 hover:bg-green-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95">
-            <span>💬</span> WhatsApp મેસેજ
+            <span>💬</span> WhatsApp Message
           </a>
         </div>
       </div>
@@ -950,6 +1006,6 @@
   </div>
 
   <!-- APPLICATION LOGIC -->
-  <script src="app.js?v=5.2"></script>
+  <script src="app.js?v=10.0"></script>
 </body>
 </html>

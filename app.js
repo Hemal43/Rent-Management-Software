@@ -1,54 +1,54 @@
 // =========================================================
-// ભાડા વ્યવસ્થાપક (Rent Manager) - External Script (app.js)
+// Rent Manager - External Script (app.js)
 // =========================================================
 // In-memory data store with localStorage backup
-    const STORAGE_KEY = 'rent_manager_data_jagdishbhai_v25';
+    const STORAGE_KEY = 'rent_manager_data_en_v1';
 
     // Default sample data in Gujarati with Owner Profile & Partner Registry (v5.0)
     const defaultData = {
       "properties": [
             {
                   "id": "prop-1794154551493",
-                  "name": "B18, દિવ્ય શક્તિ સોસાયટી",
-                  "type": "મકાન / ટેનામેન્ટ (House)",
-                  "address": "B18, દિવ્ય શક્તિ સોસાયટી",
+                  "name": "B18, Divya Shakti Society",
+                  "type": "House / Tenement",
+                  "address": "B18, Divya Shakti Society, Surat",
                   "isPartnership": false,
-                  "p1Name": "જગદીશભાઈ દુધાત",
+                  "p1Name": "Jagdishbhai Dudhat",
                   "p1Share": 100,
                   "p2Name": "",
                   "p2Share": 0
             },
             {
                   "id": "prop-1794154582424",
-                  "name": "B19, દિવ્ય શક્તિ સોસાયટી, ગ્રાઉન્ડ ફ્લોર",
-                  "type": "મકાન / ટેનામેન્ટ (House)",
-                  "address": "B19, દિવ્ય શક્તિ સોસાયટી, ગ્રાઉન્ડ ફ્લોર",
+                  "name": "B19, Divya Shakti Society, Ground Floor",
+                  "type": "House / Tenement",
+                  "address": "B19, Divya Shakti Society, Ground Floor, Surat",
                   "isPartnership": true,
-                  "p1Name": "જગદીશભાઈ દુધાત",
+                  "p1Name": "Jagdishbhai Dudhat",
                   "p1Share": 50,
-                  "p2Name": "વિનુભાઈ દુધાત",
+                  "p2Name": "Vinubhai Dudhat",
                   "p2Share": 50
             },
             {
                   "id": "prop-1794154743020",
-                  "name": "B19, દિવ્ય શક્તિ સોસાયટી, પ્રથમ માળ",
-                  "type": "મકાન / ટેનામેન્ટ (House)",
-                  "address": "B19, દિવ્ય શક્તિ સોસાયટી, પ્રથમ માળ",
+                  "name": "B19, Divya Shakti Society, First Floor",
+                  "type": "House / Tenement",
+                  "address": "B19, Divya Shakti Society, First Floor, Surat",
                   "isPartnership": true,
-                  "p1Name": "જગદીશભાઈ દુધાત",
+                  "p1Name": "Jagdishbhai Dudhat",
                   "p1Share": 50,
-                  "p2Name": "વિનુભાઈ દુધાત",
+                  "p2Name": "Vinubhai Dudhat",
                   "p2Share": 50
             },
             {
                   "id": "prop-1794154796711",
-                  "name": "B19, દિવ્ય શક્તિ સોસાયટી, પતરાવલી રૂમ",
-                  "type": "મકાન / ટેનામેન્ટ (House)",
-                  "address": "B19, દિવ્ય શક્તિ સોસાયટી, પતરાવલી રૂમ",
+                  "name": "B19, Divya Shakti Society, Patravali Room",
+                  "type": "House / Tenement",
+                  "address": "B19, Divya Shakti Society, Patravali Room, Surat",
                   "isPartnership": true,
-                  "p1Name": "જગદીશભાઈ દુધાત",
+                  "p1Name": "Jagdishbhai Dudhat",
                   "p1Share": 50,
-                  "p2Name": "વિનુભાઈ દુધાત",
+                  "p2Name": "Vinubhai Dudhat",
                   "p2Share": 50
             }
       ],
@@ -56,9 +56,9 @@
             {
                   "id": "ten-1794154916757",
                   "propertyId": "prop-1794154551493",
-                  "name": "પરેશભાઈ રાખોલીયા",
+                  "name": "Pareshbhai Rakholiya",
                   "mobile": "9327424258",
-                  "address": "સુરત",
+                  "address": "Surat",
                   "rent": 14000,
                   "deposit": 28000,
                   "startDate": "2026-07-15",
@@ -68,9 +68,9 @@
             {
                   "id": "ten-1794155166215",
                   "propertyId": "prop-1794154582424",
-                  "name": "પાવસીયા તીર્થ",
+                  "name": "Pavasiya Tirth",
                   "mobile": "9054096539",
-                  "address": "સુરત",
+                  "address": "Surat",
                   "rent": 10000,
                   "deposit": 20000,
                   "startDate": "2026-11-15",
@@ -80,9 +80,9 @@
             {
                   "id": "ten-1794155388780",
                   "propertyId": "prop-1794154743020",
-                  "name": "કનુભાઈ ગોસ્વામી",
+                  "name": "Kanubhai Goswami",
                   "mobile": "9723265368",
-                  "address": "સુરત",
+                  "address": "Surat",
                   "rent": 7000,
                   "deposit": 15000,
                   "startDate": "2026-08-01",
@@ -91,21 +91,20 @@
             }
       ],
       "transactions": [
-          {
-          "id": "tx-1794193617001",
-          "date": "2026-11-09",
-          "month": "2026-11",
-          "type": "expense",
-          "propertyId": "prop-1794154582424",
-          "tenantId": null,
-          "category": "મેઇન્ટેનન્સ",
-          "amount": 9660,
-          "p1Share": 4830,
-          "p2Share": 4830,
-          "paymentMode": "UPI / GPay / Paytm",
-          "remarks": ""
-},
-          
+            {
+                  "id": "tx-1794193617001",
+                  "date": "2026-11-09",
+                  "month": "2026-11",
+                  "type": "expense",
+                  "propertyId": "prop-1794154582424",
+                  "tenantId": null,
+                  "category": "Maintenance",
+                  "amount": 9660,
+                  "p1Share": 4830,
+                  "p2Share": 4830,
+                  "paymentMode": "UPI / GPay / Paytm",
+                  "remarks": ""
+            },
             {
                   "id": "tx-1794156792976",
                   "date": "2026-09-10",
@@ -113,7 +112,7 @@
                   "type": "income",
                   "propertyId": "prop-1794154582424",
                   "tenantId": "ten-1794155166215",
-                  "category": "ભાડું",
+                  "category": "Rent",
                   "amount": 10000,
                   "p1Share": 5000,
                   "p2Share": 5000,
@@ -127,7 +126,7 @@
                   "type": "expense",
                   "propertyId": "prop-1794154551493",
                   "tenantId": null,
-                  "category": "મેઇન્ટેનન્સ",
+                  "category": "Maintenance",
                   "amount": 5800,
                   "p1Share": 5800,
                   "p2Share": 0,
@@ -141,7 +140,7 @@
                   "type": "income",
                   "propertyId": "prop-1794154551493",
                   "tenantId": "ten-1794154916757",
-                  "category": "ભાડું",
+                  "category": "Rent",
                   "amount": 14000,
                   "p1Share": 14000,
                   "p2Share": 0,
@@ -155,7 +154,7 @@
                   "type": "income",
                   "propertyId": "prop-1794154551493",
                   "tenantId": "ten-1794154916757",
-                  "category": "ભાડું",
+                  "category": "Rent",
                   "amount": 14000,
                   "p1Share": 14000,
                   "p2Share": 0,
@@ -169,7 +168,7 @@
                   "type": "income",
                   "propertyId": "prop-1794154551493",
                   "tenantId": "ten-1794154916757",
-                  "category": "ભાડું",
+                  "category": "Rent",
                   "amount": 14000,
                   "p1Share": 14000,
                   "p2Share": 0,
@@ -183,7 +182,7 @@
                   "type": "income",
                   "propertyId": "prop-1794154551493",
                   "tenantId": "ten-1794154916757",
-                  "category": "ભાડું",
+                  "category": "Rent",
                   "amount": 7000,
                   "p1Share": 7000,
                   "p2Share": 0,
@@ -197,17 +196,17 @@
       "partners": [
             {
                   "id": "part-1794153854523",
-                  "name": "જગદીશભાઈ દુધાત",
+                  "name": "Jagdishbhai Dudhat",
                   "mobile": "9723339384"
             },
             {
                   "id": "part-1794153877531",
-                  "name": "વિનુભાઈ દુધાત",
+                  "name": "Vinubhai Dudhat",
                   "mobile": "9979112763"
             }
       ],
       "owner": {
-            "name": "જગદીશભાઈ દુધાત",
+            "name": "Jagdishbhai Dudhat",
             "mobile": "9723339384"
       }
 };
@@ -215,44 +214,213 @@
     let appData = { ...defaultData };
     let chartInstance = null;
 
-    // Load from localStorage or external data.json file (v25.0)
-    async function loadData() {
+    const GH_CONFIG_KEY = 'rent_manager_gh_config_v1';
+
+    function getGitHubConfig() {
       try {
-        const stored = localStorage.getItem(STORAGE_KEY);
-        if (stored) {
-          appData = JSON.parse(stored);
-        } else {
-          // Fetch external data.json file from server if available
-          try {
-            const resp = await fetch('./data.json?t=' + Date.now());
-            if (resp.ok) {
-              const externalJson = await resp.json();
-              if (externalJson && Array.isArray(externalJson.properties)) {
-                appData = externalJson;
-              }
-            }
-          } catch (fetchErr) {
-            // Fallback to embedded defaultData when running via file://
-          }
+        const raw = localStorage.getItem(GH_CONFIG_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      // Auto-detect owner and repo if hosted on github.io
+      let autoOwner = 'hemal43';
+      let autoRepo = '';
+      try {
+        if (window.location.hostname.endsWith('github.io')) {
+          autoOwner = window.location.hostname.split('.')[0] || 'hemal43';
+          const parts = window.location.pathname.split('/').filter(Boolean);
+          if (parts.length > 0) autoRepo = parts[0];
         }
-        syncPartnersWithProperties();
-        saveData();
-        populatePartnerDropdowns();
-        setupEntryFormDefaults();
-        renderDashboard();
-      } catch (e) {
-        console.warn('localStorage read error:', e);
+      } catch (e) {}
+      return { owner: autoOwner, repo: autoRepo, branch: 'main', path: 'data.json', token: '' };
+    }
+
+    function updateGitHubBadge(connected) {
+      const badge = document.getElementById('github-status-badge');
+      if (!badge) return;
+      if (connected) {
+        badge.textContent = 'GitHub Connected';
+        badge.className = 'text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-300 whitespace-nowrap';
+      } else {
+        badge.textContent = 'Not Connected';
+        badge.className = 'text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200 whitespace-nowrap';
       }
     }
 
-    // Save to localStorage
-    function saveData() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-      } catch (e) {
-        console.warn('localStorage save error:', e);
-      }
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      return btoa(bin);
     }
+
+    function base64ToUtf8(b64) {
+      const bin = atob(b64.replace(/\n/g, ''));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    // Load data directly from GitHub API (if configured) or ./data.json (NO localStorage for data)
+    async function loadData() {
+      const cfg = getGitHubConfig();
+      const ghOwnerInput = document.getElementById('gh-owner');
+      const ghRepoInput = document.getElementById('gh-repo');
+      const ghBranchInput = document.getElementById('gh-branch');
+      const ghPathInput = document.getElementById('gh-path');
+      const ghTokenInput = document.getElementById('gh-token');
+
+      if (ghOwnerInput && cfg.owner) ghOwnerInput.value = cfg.owner;
+      if (ghRepoInput && cfg.repo) ghRepoInput.value = cfg.repo;
+      if (ghBranchInput && cfg.branch) ghBranchInput.value = cfg.branch;
+      if (ghPathInput && cfg.path) ghPathInput.value = cfg.path;
+      if (ghTokenInput && cfg.token) ghTokenInput.value = cfg.token;
+
+      let loaded = false;
+
+      // 1. If GitHub token & repo are configured, fetch live from GitHub API (bypasses CDN cache!)
+      if (cfg.owner && cfg.repo && cfg.token) {
+        try {
+          const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path || 'data.json'}?ref=${cfg.branch || 'main'}&t=${Date.now()}`;
+          const resp = await fetch(apiUrl, {
+            headers: {
+              'Authorization': `Bearer ${cfg.token}`,
+              'Accept': 'application/vnd.github.v3+json'
+            },
+            cache: 'no-store'
+          });
+          if (resp.ok) {
+            const fileInfo = await resp.json();
+            if (fileInfo && fileInfo.content) {
+              const decoded = JSON.parse(base64ToUtf8(fileInfo.content));
+              if (decoded && Array.isArray(decoded.properties)) {
+                appData = decoded;
+                loaded = true;
+                updateGitHubBadge(true);
+              }
+            }
+          }
+        } catch (err) {
+          console.warn('GitHub API load failed:', err);
+        }
+      }
+
+      // 2. Otherwise fetch ./data.json directly from the hosted server (always fresh, no localStorage)
+      if (!loaded) {
+        try {
+          const resp = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+          if (resp.ok) {
+            const externalJson = await resp.json();
+            if (externalJson && Array.isArray(externalJson.properties)) {
+              appData = externalJson;
+              loaded = true;
+            }
+          }
+        } catch (fetchErr) {
+          // Fallback to embedded defaultData when running via file:// or Canvas
+        }
+        updateGitHubBadge(Boolean(cfg.owner && cfg.repo && cfg.token));
+      }
+
+      syncPartnersWithProperties();
+      populatePartnerDropdowns();
+      setupEntryFormDefaults();
+      renderDashboard();
+    }
+
+    let ghSaveQueue = Promise.resolve();
+
+    // Commit updated appData directly to GitHub data.json (no localStorage for data)
+    function pushToGitHubDataJson(silentIfUnconfigured = false) {
+      const cfg = getGitHubConfig();
+      if (!cfg.owner || !cfg.repo || !cfg.token) {
+        if (!silentIfUnconfigured) {
+          showToast('Saved in session. Connect GitHub in Settings to update data.json permanently.', 'error');
+        }
+        return Promise.resolve(false);
+      }
+
+      ghSaveQueue = ghSaveQueue.then(async () => {
+        const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path || 'data.json'}`;
+        // 1. Get latest SHA of data.json
+        let sha = undefined;
+        try {
+          const getResp = await fetch(`${apiUrl}?ref=${cfg.branch || 'main'}&t=${Date.now()}`, {
+            headers: {
+              'Authorization': `Bearer ${cfg.token}`,
+              'Accept': 'application/vnd.github.v3+json'
+            },
+            cache: 'no-store'
+          });
+          if (getResp.ok) {
+            const existing = await getResp.json();
+            sha = existing.sha;
+          }
+        } catch (e) {}
+
+        // 2. PUT updated data.json commit
+        const jsonString = JSON.stringify(appData, null, 2);
+        const bodyPayload = {
+          message: `Update data.json via Rent Manager (${new Date().toISOString()})`,
+          content: utf8ToBase64(jsonString),
+          branch: cfg.branch || 'main'
+        };
+        if (sha) bodyPayload.sha = sha;
+
+        const putResp = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: {
+            'Authorization': `Bearer ${cfg.token}`,
+            'Accept': 'application/vnd.github.v3+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(bodyPayload)
+        });
+
+        if (putResp.ok) {
+          updateGitHubBadge(true);
+          showToast('data.json updated on GitHub!', 'success');
+          return true;
+        } else {
+          const errJson = await putResp.json().catch(() => ({}));
+          showToast('GitHub update failed: ' + (errJson.message || putResp.status), 'error');
+          return false;
+        }
+      }).catch(err => {
+        showToast('GitHub sync error: ' + err.message, 'error');
+        return false;
+      });
+
+      return ghSaveQueue;
+    }
+
+    // Save handler: Directly pushes to GitHub data.json (no localStorage for data)
+    function saveData() {
+      pushToGitHubDataJson(false);
+    }
+
+    window.saveAndTestGitHubConfig = async function(e) {
+      if (e) e.preventDefault();
+      const owner = document.getElementById('gh-owner').value.trim();
+      const repo = document.getElementById('gh-repo').value.trim();
+      const branch = document.getElementById('gh-branch').value.trim() || 'main';
+      const path = document.getElementById('gh-path').value.trim() || 'data.json';
+      const token = document.getElementById('gh-token').value.trim();
+
+      const cfg = { owner, repo, branch, path, token };
+      try {
+        localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(cfg));
+      } catch (err) {}
+
+      showToast('Connecting to GitHub...', 'success');
+      const ok = await pushToGitHubDataJson(false);
+      if (ok) {
+        updateGitHubBadge(true);
+      }
+    };
+
+    window.syncNowToGitHub = function() {
+      pushToGitHubDataJson(false);
+    };
 
     // Helper: Toast notification
     function showToast(message, type = 'success') {
@@ -281,17 +449,67 @@
       if (drawer) drawer.classList.add('hidden');
     };
 
-    // Helper: Download data.json directly
+    // Helper: Instant synchronous download of latest appData as data.json
     window.downloadDataJsonFile = function() {
-      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(appData, null, 2));
-      const dlAnchor = document.createElement('a');
-      dlAnchor.setAttribute('href', dataStr);
-      dlAnchor.setAttribute('download', 'data.json');
-      document.body.appendChild(dlAnchor);
-      dlAnchor.click();
-      dlAnchor.remove();
-      showToast('data.json ફાઇલ સફળતાપૂર્વક ડાઉનલોડ થઈ ગઈ!', 'success');
+      const jsonText = JSON.stringify(appData, null, 2);
+      try {
+        const blob = new Blob([jsonText], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const dlAnchor = document.createElement('a');
+        dlAnchor.href = url;
+        dlAnchor.download = 'data.json';
+        dlAnchor.style.display = 'none';
+        document.body.appendChild(dlAnchor);
+        dlAnchor.click();
+        setTimeout(() => {
+          dlAnchor.remove();
+          URL.revokeObjectURL(url);
+        }, 1000);
+        closeDrawerMenu();
+        showToast(`data.json exported (${appData.transactions.length} entries)!`, 'success');
+      } catch (err) {
+        // Fallback to data URI
+        const dataStr = 'data:application/json;charset=utf-8,' + encodeURIComponent(jsonText);
+        const dlAnchor = document.createElement('a');
+        dlAnchor.href = dataStr;
+        dlAnchor.download = 'data.json';
+        document.body.appendChild(dlAnchor);
+        dlAnchor.click();
+        dlAnchor.remove();
+        closeDrawerMenu();
+        showToast(`data.json exported (${appData.transactions.length} entries)!`, 'success');
+      }
     };
+
+    // Helper: Copy JSON to clipboard as a backup option
+    window.copyJsonToClipboard = function() {
+      const jsonText = JSON.stringify(appData, null, 2);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(jsonText).then(() => {
+          showToast('JSON data copied to clipboard!', 'success');
+        }).catch(() => {
+          fallbackCopyJson(jsonText);
+        });
+      } else {
+        fallbackCopyJson(jsonText);
+      }
+    };
+
+    function fallbackCopyJson(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('JSON data copied to clipboard!', 'success');
+      } catch (e) {
+        showToast('Copy failed. Please use Download JSON.', 'error');
+      }
+      ta.remove();
+    }
 
     // Navigation Tab Switching (Updates Drawer Menu & Header Label)
     function switchTab(targetId) {
@@ -319,6 +537,16 @@
       if (targetId === 'tab-tenants') renderTenants();
       if (targetId === 'tab-partners') renderPartners();
       if (targetId === 'tab-reports') renderReports();
+      if (targetId === 'tab-settings') {
+        const pCount = document.getElementById('stat-props-count');
+        const tCount = document.getElementById('stat-tenants-count');
+        const txCount = document.getElementById('stat-txs-count');
+        const partCount = document.getElementById('stat-partners-count');
+        if (pCount) pCount.textContent = appData.properties.length;
+        if (tCount) tCount.textContent = appData.tenants.length;
+        if (txCount) txCount.textContent = appData.transactions.length;
+        if (partCount) partCount.textContent = (appData.partners || []).length;
+      }
     }
 
     // Helper: Format Currency
@@ -401,8 +629,8 @@
         amountInput.value = tenant.rent;
       } else if (isIncome && !tenant) {
         tenantBox.classList.remove('hidden');
-        tenantNameEl.textContent = 'કોઈ સક્રિય ભાડુઆત નથી (ખાલી)';
-        suggestedRentEl.textContent = 'ભાડું નિયત નથી';
+        tenantNameEl.textContent = 'No active tenant (Vacant)';
+        suggestedRentEl.textContent = 'Rent not set';
         amountInput.value = '';
       } else {
         tenantBox.classList.add('hidden');
@@ -443,11 +671,11 @@
       if (!Array.isArray(appData.partners)) appData.partners = [];
 
       // Ensure primary default partners are always present
-      if (!appData.partners.some(p => p.name === 'વિનુભાઈ દુધાત')) {
-        appData.partners.push({ id: 'part-vinubhai', name: 'વિનુભાઈ દુધાત', mobile: '9979112763' });
+      if (!appData.partners.some(p => p.name === 'Vinubhai Dudhat')) {
+        appData.partners.push({ id: 'part-vinubhai', name: 'Vinubhai Dudhat', mobile: '9979112763' });
       }
-      if (!appData.partners.some(p => p.name === 'જગદીશભાઈ દુધાત')) {
-        appData.partners.unshift({ id: 'part-jagdishbhai', name: 'જગદીશભાઈ દુધાત', mobile: '9723339384' });
+      if (!appData.partners.some(p => p.name === 'Jagdishbhai Dudhat')) {
+        appData.partners.unshift({ id: 'part-jagdishbhai', name: 'Jagdishbhai Dudhat', mobile: '9723339384' });
       }
 
       // Automatically scan all properties and add any partner named in properties
@@ -455,10 +683,10 @@
         appData.properties.forEach(pr => {
           if (pr.isPartnership) {
             if (pr.p1Name && !appData.partners.some(p => p.name === pr.p1Name)) {
-              appData.partners.push({ id: 'part-' + Date.now(), name: pr.p1Name, mobile: pr.p1Name === 'વિનુભાઈ દુધાત' ? '9979112763' : '' });
+              appData.partners.push({ id: 'part-' + Date.now(), name: pr.p1Name, mobile: pr.p1Name === 'Vinubhai Dudhat' ? '9979112763' : '' });
             }
             if (pr.p2Name && !appData.partners.some(p => p.name === pr.p2Name)) {
-              appData.partners.push({ id: 'part-' + Date.now() + '2', name: pr.p2Name, mobile: pr.p2Name === 'વિનુભાઈ દુધાત' ? '9979112763' : '' });
+              appData.partners.push({ id: 'part-' + Date.now() + '2', name: pr.p2Name, mobile: pr.p2Name === 'Vinubhai Dudhat' ? '9979112763' : '' });
             }
           }
         });
@@ -468,7 +696,7 @@
     // Helper: Compute unified Owner & Partner net profit (100% Self-Owned + Partnership Share - v7.0)
     function computeDynamicPartnerProfits(filterFn) {
       const totals = {};
-      const ownerName = (appData.owner && appData.owner.name) || 'જગદીશભાઈ દુધાત';
+      const ownerName = (appData.owner && appData.owner.name) || 'Jagdishbhai Dudhat';
       totals[ownerName] = 0;
 
       // Ensure all registered partners are present in map
@@ -496,7 +724,7 @@
         } else {
           // Case 2: Partnership Property (e.g. 50% Owner + 50% Partner)
           const p1 = prop.p1Name || ownerName;
-          const p2 = prop.p2Name || 'પાર્ટનર ૨';
+          const p2 = prop.p2Name || 'Partner 2';
           if (totals[p1] === undefined) totals[p1] = 0;
           if (totals[p2] === undefined) totals[p2] = 0;
 
@@ -523,7 +751,7 @@
 
     // Helper: Get detailed breakdown for a specific person (100% Self-Owned vs Partnership Share - v7.0)
     function getPersonDetailedBreakdown(personName, filterFn) {
-      const ownerName = (appData.owner && appData.owner.name) || 'જગદીશભાઈ દુધાત';
+      const ownerName = (appData.owner && appData.owner.name) || 'Jagdishbhai Dudhat';
       let selfNet = 0;
       let partNet = 0;
 
@@ -563,7 +791,7 @@
     function renderPartners() {
       syncPartnersWithProperties();
       if (!appData.owner) {
-        appData.owner = { name: 'જગદીશભાઈ દુધાત', mobile: '9723339384' };
+        appData.owner = { name: 'Jagdishbhai Dudhat', mobile: '9723339384' };
       }
 
       const ownerName = appData.owner.name;
@@ -589,35 +817,35 @@
                 <div>
                   <div class="flex items-center gap-1.5">
                     <h3 class="font-bold text-white text-base">${ownerName}</h3>
-                    <span class="text-[10px] bg-amber-400/20 text-amber-300 font-semibold px-2 py-0.5 rounded-full border border-amber-400/30">મુખ્ય માલિક (૧૦૦% + ભાગીદારી)</span>
+                    <span class="text-[10px] bg-amber-400/20 text-amber-300 font-semibold px-2 py-0.5 rounded-full border border-amber-400/30">Primary Owner (100% + Partnership)</span>
                   </div>
-                  <p class="text-xs text-indigo-200 mt-0.5">📞 ${appData.owner.mobile || 'મોબાઈલ નથી'}</p>
+                  <p class="text-xs text-indigo-200 mt-0.5">📞 ${appData.owner.mobile || 'No mobile'}</p>
                 </div>
               </div>
               <button onclick="openEditOwnerModal()" class="px-2.5 py-1.5 bg-white/10 hover:bg-white/20 text-indigo-200 text-xs font-semibold rounded-lg transition border border-white/10">
-                ✏️ એડિટ
+                ✏️ Edit
               </button>
             </div>
 
             <!-- Grand Total Combined Earnings (100% + Partnership) -->
             <div class="bg-gradient-to-r from-amber-500/20 to-emerald-500/20 rounded-xl p-3 border border-amber-400/30 flex items-center justify-between">
               <div>
-                <span class="text-[11px] text-amber-200 font-semibold block">કુલ સંયુક્ત કમાણી (૧૦૦% સ્વતંત્ર + ભાગીદારી ભાગ)</span>
+                <span class="text-[11px] text-amber-200 font-semibold block">Total Combined Earnings (100% Self + Partnership Share)</span>
                 <span class="text-2xl font-extrabold text-amber-300">${fmt(ownerBreakdown.totalNet)}</span>
               </div>
               <span class="text-xs bg-emerald-500/30 text-emerald-200 px-2.5 py-1 rounded-lg border border-emerald-400/30 font-bold">
-                કુલ નેટ નફો
+                Total Net Profit
               </span>
             </div>
 
             <!-- Split Breakdown: 100% Self-Owned vs Partnership Share -->
             <div class="grid grid-cols-2 gap-2 text-xs">
               <div class="bg-white/10 rounded-xl p-2.5 border border-white/10">
-                <span class="text-[10px] text-indigo-200 block">👤 ૧૦૦% સ્વતંત્ર માલિકી નફો:</span>
+                <span class="text-[10px] text-indigo-200 block">👤 100% Self-Owned Profit:</span>
                 <span class="font-bold text-white text-sm mt-0.5 block">${fmt(ownerBreakdown.selfNet)}</span>
               </div>
               <div class="bg-white/10 rounded-xl p-2.5 border border-white/10">
-                <span class="text-[10px] text-indigo-200 block">🤝 ભાગીદારી (50%) નફો:</span>
+                <span class="text-[10px] text-indigo-200 block">🤝 Partnership (50%) Profit:</span>
                 <span class="font-bold text-emerald-300 text-sm mt-0.5 block">${fmt(ownerBreakdown.partNet)}</span>
               </div>
             </div>
@@ -625,7 +853,7 @@
             <!-- Properties Chips -->
             <div class="text-xs space-y-1.5 pt-1 border-t border-white/10">
               <div>
-                <span class="text-indigo-200 text-[10px] block mb-1">સ્વતંત્ર ૧૦૦% પ્રોપર્ટી (${selfProps.length}) & ભાગીદારી પ્રોપર્ટી (${partProps.length}):</span>
+                <span class="text-indigo-200 text-[10px] block mb-1">Self-Owned 100% (${selfProps.length}) & Partnership (${partProps.length}):</span>
                 <div class="flex flex-wrap gap-1.5">
                   ${selfProps.map(pr => `<span class="bg-amber-500/20 px-2 py-0.5 rounded text-[10px] font-semibold text-amber-200 border border-amber-400/30">👑 ${pr.name} (100%)</span>`).join('')}
                   ${partProps.map(pr => {
@@ -645,8 +873,8 @@
       if (appData.partners.length === 0) {
         list.innerHTML = `
           <div class="bg-white p-8 rounded-2xl text-center text-xs text-slate-400 border border-slate-200/80 space-y-2">
-            <p>હજી સુધી કોઈ પાર્ટનર ઉમેર્યા નથી.</p>
-            <button onclick="openAddPartner()" class="bg-indigo-600 text-white px-3 py-1.5 rounded-xl font-bold text-xs">+ પ્રથમ પાર્ટનર ઉમેરો</button>
+            <p>No partners added yet.</p>
+            <button onclick="openAddPartner()" class="bg-indigo-600 text-white px-3 py-1.5 rounded-xl font-bold text-xs">+ Add First Partner</button>
           </div>
         `;
         return;
@@ -661,8 +889,8 @@
       if (otherPartners.length === 0) {
         list.innerHTML = `
           <div class="bg-white p-6 rounded-2xl text-center text-xs text-slate-400 border border-slate-200/80 space-y-2">
-            <p>હાલમાં કોઈ અન્ય પાર્ટનર નથી.</p>
-            <button type="button" onclick="openAddPartner()" class="bg-indigo-600 text-white px-3 py-1.5 rounded-xl font-bold text-xs shadow-sm">+ નવો પાર્ટનર ઉમેરો</button>
+            <p>No other partners added yet.</p>
+            <button type="button" onclick="openAddPartner()" class="bg-indigo-600 text-white px-3 py-1.5 rounded-xl font-bold text-xs shadow-sm">+ Add Partner</button>
           </div>
         `;
         return;
@@ -690,12 +918,12 @@
                     ${p.name}
                   </h3>
                   <p class="text-xs text-slate-500 flex items-center gap-1 mt-0.5">
-                    <span>📞</span> ${p.mobile || 'મોબાઈલ નથી'}
+                    <span>📞</span> ${p.mobile || 'No mobile'}
                   </p>
                 </div>
               </div>
               <span class="text-xs font-bold ${p.name === ownerName ? 'text-amber-800 bg-amber-50 border-amber-200' : 'text-indigo-700 bg-indigo-50 border-indigo-200'} px-2.5 py-1 rounded-full border">
-                ${p.name === ownerName ? '👑 માલિક & પાર્ટનર' : '🤝 પાર્ટનર'}
+                ${p.name === ownerName ? '👑 Owner & Partner' : '🤝 Partner'}
               </span>
             </div>
 
@@ -703,11 +931,11 @@
             <div class="bg-gradient-to-r from-emerald-600 to-teal-600 rounded-xl p-3 text-white shadow-sm space-y-2">
               <div class="flex items-center justify-between">
                 <div>
-                  <span class="text-[11px] text-emerald-100 font-medium block">કુલ કમાણી (Total Earnings)</span>
+                  <span class="text-[11px] text-emerald-100 font-medium block">Total Earnings</span>
                   <span class="text-xl font-extrabold tracking-tight">${fmt(totalNet)}</span>
                 </div>
                 <div class="text-right bg-white/20 px-2.5 py-1 rounded-lg backdrop-blur text-[11px]">
-                  <span class="text-emerald-100 block text-[10px]">૧૦૦% સ્વતંત્ર + ભાગીદારી</span>
+                  <span class="text-emerald-100 block text-[10px]">100% Self + Partnership</span>
                   <span class="font-bold">${fmt(pBreakdown.selfNet)} + ${fmt(pBreakdown.partNet)}</span>
                 </div>
               </div>
@@ -715,32 +943,32 @@
 
             <!-- Linked Properties Strip -->
             <div class="bg-slate-50 p-2 rounded-xl border border-slate-100 text-xs">
-              <span class="text-slate-400 text-[10px] block mb-1">ભાગીદારી વાળી પ્રોપર્ટી (${linkedProps.length}):</span>
+              <span class="text-slate-400 text-[10px] block mb-1">Partnership Properties (${linkedProps.length}):</span>
               ${linkedProps.length > 0 ? `
                 <div class="flex flex-wrap gap-1.5">
                   ${linkedProps.map(pr => `<span class="bg-white border border-slate-200 px-2 py-0.5 rounded text-[11px] font-semibold text-slate-700">🏢 ${pr.name}</span>`).join('')}
                 </div>
-              ` : `<span class="text-slate-400 italic">કોઈ પ્રોપર્ટી સાથે જોડાયેલ નથી</span>`}
+              ` : `<span class="text-slate-400 italic">Not linked to any property</span>`}
             </div>
 
             <!-- Actions -->
             <div class="grid grid-cols-4 gap-2 pt-2 border-t border-slate-100 text-xs">
               ${p.mobile ? `
                 <a href="tel:${p.mobile}" class="py-1.5 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold rounded-lg text-center transition">
-                  📞 કોલ
+                  📞 Call
                 </a>
-                <a href="https://wa.me/91${p.mobile}?text=${encodeURIComponent('નમસ્તે ' + p.name + ', આપનો ચાલુ મહિનાનો ભાગીદારી નફો ' + fmt(mNet) + ' છે. વિગત ચેક કરશો.')}" target="_blank" class="py-1.5 bg-green-50 text-green-700 hover:bg-green-100 font-semibold rounded-lg text-center transition">
+                <a href="https://wa.me/91${p.mobile}?text=${encodeURIComponent('Hello ' + p.name + ', your current month partnership profit share is ' + fmt(mNet) + '. Please review.')}" target="_blank" class="py-1.5 bg-green-50 text-green-700 hover:bg-green-100 font-semibold rounded-lg text-center transition">
                   💬 WhatsApp
                 </a>
               ` : `
-                <button disabled class="py-1.5 bg-slate-100 text-slate-400 font-semibold rounded-lg text-center">📞 કોલ</button>
+                <button disabled class="py-1.5 bg-slate-100 text-slate-400 font-semibold rounded-lg text-center">📞 Call</button>
                 <button disabled class="py-1.5 bg-slate-100 text-slate-400 font-semibold rounded-lg text-center">💬 WhatsApp</button>
               `}
               <button onclick="editPartnerModal('${p.id}')" class="py-1.5 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 font-semibold rounded-lg text-center transition">
-                ✏️ એડિટ
+                ✏️ Edit
               </button>
               <button onclick="deletePartner('${p.id}')" class="py-1.5 bg-rose-50 text-rose-600 hover:bg-rose-100 font-semibold rounded-lg text-center transition">
-                🗑️ ડિલીટ
+                🗑️ Delete
               </button>
             </div>
           </div>
@@ -751,7 +979,7 @@
 
     // Open Edit Owner Modal (v5.0)
     window.openEditOwnerModal = function() {
-      if (!appData.owner) appData.owner = { name: 'હિતેશભાઈ (માલિક)', mobile: '9825123456' };
+      if (!appData.owner) appData.owner = { name: 'Jagdishbhai Dudhat', mobile: '9825123456' };
       document.getElementById('owner-name-input').value = appData.owner.name;
       document.getElementById('owner-mobile-input').value = appData.owner.mobile || '';
       document.getElementById('modal-owner').classList.remove('hidden');
@@ -760,7 +988,7 @@
     window.openAddPartner = function() {
       const modal = document.getElementById('modal-partner');
       if (modal) {
-        document.getElementById('modal-partner-title').textContent = 'નવો પાર્ટનર ઉમેરો';
+        document.getElementById('modal-partner-title').textContent = 'Add New Partner';
         document.getElementById('partner-edit-id').value = '';
         document.getElementById('partner-name').value = '';
         document.getElementById('partner-mobile').value = '';
@@ -782,7 +1010,7 @@
       const mobile = document.getElementById('partner-mobile').value.trim();
 
       if (!name) {
-        showToast('કૃપા કરીને પાર્ટનરનું નામ લખો!', 'error');
+        showToast('Please enter partner name!', 'error');
         return;
       }
       if (!Array.isArray(appData.partners)) appData.partners = [];
@@ -797,7 +1025,7 @@
             if (pr.p2Name === oldName) pr.p2Name = name;
           });
         }
-        showToast('પાર્ટનર વિગતો અપડેટ થઈ!', 'success');
+        showToast('Partner details updated!', 'success');
       } else {
         const newPart = {
           id: 'part-' + Date.now(),
@@ -805,7 +1033,7 @@
           mobile
         };
         appData.partners.push(newPart);
-        showToast('નવો પાર્ટનર સફળતાપૂર્વક ઉમેરાયો!', 'success');
+        showToast('New partner added successfully!', 'success');
       }
 
       saveData();
@@ -820,7 +1048,7 @@
     window.editPartnerModal = function(partnerId) {
       const p = appData.partners.find(x => x.id === partnerId);
       if (!p) return;
-      document.getElementById('modal-partner-title').textContent = 'પાર્ટનર એડિટ કરો';
+      document.getElementById('modal-partner-title').textContent = 'Edit Partner';
       document.getElementById('partner-edit-id').value = p.id;
       document.getElementById('partner-name').value = p.name;
       document.getElementById('partner-mobile').value = p.mobile || '';
@@ -836,11 +1064,11 @@
       renderPartners();
       renderDashboard();
       renderReports();
-      showToast('પાર્ટનર સફળતાપૂર્વક ડિલીટ થયો!', 'success');
+      showToast('Partner deleted successfully!', 'success');
     };
     // RENDER: Dashboard (All-Time Total & Partner-Wise Total Breakdown - v6.0)
     function renderDashboard() {
-      document.getElementById('dash-current-month-display').textContent = `કુલ હિસાબ (${appData.transactions.length} એન્ટ્રી)`;
+      document.getElementById('dash-current-month-display').textContent = `All-Time Summary (${appData.transactions.length} Entries)`;
 
       // Calculate ALL-TIME totals across all transactions
       let income = 0;
@@ -863,14 +1091,14 @@
       // Occupancy badge
       const totalProps = appData.properties.length;
       const occupiedProps = new Set(appData.tenants.map(t => t.propertyId)).size;
-      document.getElementById('dash-occupancy-badge').textContent = `${occupiedProps}/${totalProps} પ્રોપર્ટી ભાડે`;
+      document.getElementById('dash-occupancy-badge').textContent = `${occupiedProps}/${totalProps} Rented`;
 
       // Compute ALL-TIME Owner Breakdown (100% Self-Owned + Partnership Share - v7.0)
-      const ownerName = (appData.owner && appData.owner.name) || 'જગદીશભાઈ દુધાત';
+      const ownerName = (appData.owner && appData.owner.name) || 'Jagdishbhai Dudhat';
       const ownerBreak = getPersonDetailedBreakdown(ownerName);
       const dashOwnerTitle = document.getElementById('dash-owner-title');
       const dashOwnerProfit = document.getElementById('dash-owner-self-profit');
-      if (dashOwnerTitle) dashOwnerTitle.textContent = `${ownerName} (૧૦૦% સ્વતંત્ર: ${fmt(ownerBreak.selfNet)} + 50% ભાગીદારી: ${fmt(ownerBreak.partNet)}):`;
+      if (dashOwnerTitle) dashOwnerTitle.textContent = `${ownerName} (100% Self: ${fmt(ownerBreak.selfNet)} + 50% Share: ${fmt(ownerBreak.partNet)}):`;
       if (dashOwnerProfit) dashOwnerProfit.textContent = fmt(ownerBreak.totalNet);
 
       // Dynamic ALL-TIME Partner-Wise Total breakdown (v6.0 - All Transactions)
@@ -879,11 +1107,11 @@
       const partnerEntries = Object.entries(dynamicProfits);
 
       if (partnerEntries.length === 0) {
-        partnersDiv.innerHTML = `<div class="col-span-2 text-center text-indigo-200 text-xs py-1">કોઈ સક્રિય ભાગીદારી પ્રોપર્ટી નથી</div>`;
+        partnersDiv.innerHTML = `<div class="col-span-2 text-center text-indigo-200 text-xs py-1">No active partnership properties</div>`;
       } else {
         partnersDiv.innerHTML = partnerEntries.map(([name, amount]) => `
           <div class="bg-white/15 rounded-xl p-2.5 border border-white/15">
-            <span class="text-indigo-200 text-[11px] block truncate">${name} (કુલ ભાગ):</span>
+            <span class="text-indigo-200 text-[11px] block truncate">${name} (Total Share):</span>
             <span class="font-extrabold text-white text-sm sm:text-base mt-0.5 block">${fmt(amount)}</span>
           </div>
         `).join('');
@@ -894,13 +1122,13 @@
       const sortedTxs = [...appData.transactions].sort((a, b) => b.date.localeCompare(a.date));
 
       if (sortedTxs.length === 0) {
-        recentList.innerHTML = `<p class="text-xs text-slate-400 py-4 text-center">હજી સુધી કોઈ એન્ટ્રી નથી</p>`;
+        recentList.innerHTML = `<p class="text-xs text-slate-400 py-4 text-center">No entries recorded yet</p>`;
         return;
       }
 
       recentList.innerHTML = sortedTxs.map(t => {
         const prop = appData.properties.find(p => p.id === t.propertyId);
-        const propName = prop ? prop.name : 'પ્રોપર્ટી';
+        const propName = prop ? prop.name : 'Property';
         const isInc = t.type === 'income';
         return `
           <div class="py-2.5 flex items-center justify-between text-xs">
@@ -909,7 +1137,7 @@
                 ${isInc ? '₹' : '🧾'}
               </div>
               <div>
-                <p class="font-bold text-slate-800">${isInc ? 'ભાડું મળ્યું' : (t.category || 'ખર્ચ')} <span class="text-[11px] font-normal text-slate-500">(${propName})</span></p>
+                <p class="font-bold text-slate-800">${isInc ? 'Rent Received' : (t.category || 'Expense')} <span class="text-[11px] font-normal text-slate-500">(${propName})</span></p>
                 <p class="text-[11px] text-slate-400">${t.date} • ${t.paymentMode}</p>
               </div>
             </div>
@@ -920,8 +1148,8 @@
                 </p>
                 <p class="text-[10px] text-slate-400">P1: ${fmt(t.p1Share)} | P2: ${fmt(t.p2Share)}</p>
               </div>
-              ${isInc ? `<button onclick="openReceiptModal('${t.id}')" title="રસીદ જુઓ" class="p-1.5 bg-indigo-50 text-indigo-600 hover:bg-indigo-100 rounded-lg text-xs font-bold transition">🧾</button>` : ''}
-              <button onclick="deleteTransaction('${t.id}')" title="ડિલીટ" class="p-1.5 bg-rose-50 text-rose-600 hover:bg-rose-100 rounded-lg text-xs font-bold transition">🗑️</button>
+              ${isInc ? `<button onclick="openReceiptModal('${t.id}')" title="View Receipt" class="p-1.5 bg-indigo-50 text-indigo-600 hover:bg-indigo-100 rounded-lg text-xs font-bold transition">🧾</button>` : ''}
+              <button onclick="deleteTransaction('${t.id}')" title="Delete" class="p-1.5 bg-rose-50 text-rose-600 hover:bg-rose-100 rounded-lg text-xs font-bold transition">🗑️</button>
             </div>
           </div>
         `;
@@ -938,7 +1166,7 @@
 
       let partnerOpts = appData.partners.map(p => `<option value="${p.name}">${p.name}</option>`).join('');
       if (!partnerOpts) {
-        partnerOpts = `<option value="હિતેશભાઈ">હિતેશભાઈ</option><option value="રાજેશભાઈ">રાજેશભાઈ</option>`;
+        partnerOpts = `<option value="Jagdishbhai Dudhat">Jagdishbhai Dudhat</option><option value="Vinubhai Dudhat">Vinubhai Dudhat</option>`;
       }
 
       if (p1Select) p1Select.innerHTML = partnerOpts;
@@ -947,13 +1175,13 @@
       // Populate Report Filter Dropdown with Owner (Once) + Other Partners (v16.0)
       if (repPartnerSelect) {
         const currentVal = repPartnerSelect.value || 'ALL';
-        const ownerName = (appData.owner && appData.owner.name) || 'જગદીશભાઈ દુધાત';
+        const ownerName = (appData.owner && appData.owner.name) || 'Jagdishbhai Dudhat';
         // Filter out owner so owner name NEVER shows twice!
         const otherPartners = appData.partners.filter(p => p.name !== ownerName);
 
-        let repOpts = `<option value="ALL">બધા પાર્ટનર્સ & માલિક (All)</option>` +
-          `<option value="OWNER_TOTAL">👑 ${ownerName} (માલિક - કુલ હિસાબ)</option>` +
-          otherPartners.map(p => `<option value="${p.name}">🤝 ${p.name} (પાર્ટનર)</option>`).join('');
+        let repOpts = `<option value="ALL">All Partners & Owner</option>` +
+          `<option value="OWNER_TOTAL">👑 ${ownerName} (Owner - Combined)</option>` +
+          otherPartners.map(p => `<option value="${p.name}">🤝 ${p.name} (Partner)</option>`).join('');
         repPartnerSelect.innerHTML = repOpts;
         if (currentVal === 'OWNER_SELF') repPartnerSelect.value = 'OWNER_TOTAL';
         else repPartnerSelect.value = currentVal;
@@ -977,7 +1205,7 @@
               <span class="text-xs px-2.5 py-1 rounded-full font-bold ${
                 tenant ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
               }">
-                ${tenant ? 'ભાડે આપેલ' : 'ખાલી'}
+                ${tenant ? 'Rented' : 'Vacant'}
               </span>
             </div>
 
@@ -989,31 +1217,31 @@
                     👤
                   </div>
                   <div>
-                    <span class="text-slate-400 text-[10px] block">વર્તમાન ભાડુઆત</span>
+                    <span class="text-slate-400 text-[10px] block">Current Tenant</span>
                     <span class="font-bold text-slate-800">${tenant.name}</span>
                   </div>
                 </div>
                 <div class="text-right">
-                  <span class="text-slate-400 text-[10px] block">માસિક ભાડું</span>
+                  <span class="text-slate-400 text-[10px] block">Monthly Rent</span>
                   <span class="font-bold text-emerald-700">${fmt(tenant.rent)}</span>
                 </div>
               </div>
             ` : `
               <div class="bg-amber-50 p-2 rounded-xl text-xs text-amber-800 flex justify-between items-center">
-                <span>હાલમાં કોઈ ભાડુઆત નથી.</span>
-                <button onclick="openAddTenantForProperty('${p.id}')" class="text-indigo-600 font-bold hover:underline text-xs">+ ભાડુઆત જોડો</button>
+                <span>Currently vacant (no tenant).</span>
+                <button onclick="openAddTenantForProperty('${p.id}')" class="text-indigo-600 font-bold hover:underline text-xs">+ Assign Tenant</button>
               </div>
             `}
 
             <!-- Partnership ratio & actions (v5.0 with Owner Name) -->
             <div class="flex items-center justify-between text-xs pt-2 border-t border-slate-100">
-              <span class="text-slate-500">${p.isPartnership ? `ભાગીદારી: <strong class="text-indigo-700">${p.p1Name} (${p.p1Share}%) / ${p.p2Name} (${p.p2Share}%)</strong>` : `<strong class="text-emerald-700">👑 માલિક: ${(appData.owner && appData.owner.name) || 'મુખ્ય માલિક'} (૧૦૦% સ્વતંત્ર)</strong>`}</span>
+              <span class="text-slate-500">${p.isPartnership ? `Partnership: <strong class="text-indigo-700">${p.p1Name} (${p.p1Share}%) / ${p.p2Name} (${p.p2Share}%)</strong>` : `<strong class="text-emerald-700">👑 Owner: ${(appData.owner && appData.owner.name) || 'Primary Owner'} (100% Self-Owned)</strong>`}</span>
               <div class="flex items-center gap-2">
                 <button onclick="editProperty('${p.id}')" class="px-2.5 py-1 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded-lg font-semibold text-xs transition">
-                  ✏️ એડિટ
+                  ✏️ Edit
                 </button>
                 <button onclick="deleteProperty('${p.id}')" class="px-2.5 py-1 bg-rose-50 text-rose-600 hover:bg-rose-100 rounded-lg font-semibold text-xs transition">
-                  🗑️ ડિલીટ
+                  🗑️ Delete
                 </button>
               </div>
             </div>
@@ -1036,13 +1264,13 @@
       });
 
       if (filtered.length === 0) {
-        list.innerHTML = `<div class="bg-white p-6 rounded-2xl text-center text-xs text-slate-400">કોઈ ભાડુઆત મળ્યા નથી.</div>`;
+        list.innerHTML = `<div class="bg-white p-6 rounded-2xl text-center text-xs text-slate-400">No tenants found.</div>`;
         return;
       }
 
       list.innerHTML = filtered.map(t => {
         const prop = appData.properties.find(p => p.id === t.propertyId);
-        const propName = prop ? prop.name : 'અન્ય પ્રોપર્ટી';
+        const propName = prop ? prop.name : 'Other Property';
         return `
           <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
             <div class="flex items-start justify-between">
@@ -1063,29 +1291,29 @@
                 </div>
               </div>
               <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
-                ${fmt(t.rent)}/માસ
+                ${fmt(t.rent)}/mo
               </span>
             </div>
 
             <!-- Address Strip -->
             <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 text-xs">
-              <span class="text-slate-400 text-[10px] block">કાયમી સરનામું (Permanent Address):</span>
+              <span class="text-slate-400 text-[10px] block">Permanent Address:</span>
               <p class="text-slate-700 font-medium leading-relaxed">${t.address}</p>
             </div>
 
             <!-- Action buttons -->
             <div class="grid grid-cols-5 gap-1.5 pt-2 border-t border-slate-100 text-[11px]">
               <button onclick="viewTenantModal('${t.id}')" class="py-1.5 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 font-semibold rounded-lg text-center transition">
-                કાર્ડ
+                Card
               </button>
               <a href="tel:${t.mobile}" class="py-1.5 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold rounded-lg text-center transition">
-                📞 કોલ
+                📞 Call
               </a>
-              <a href="https://wa.me/91${t.mobile}?text=${encodeURIComponent('નમસ્તે ' + t.name + ', આપનું ' + propName + ' નું આ મહિનાનું ભાડું ' + fmt(t.rent) + ' જમા કરાવવા વિનંતી. આભાર!')}" target="_blank" class="py-1.5 bg-amber-50 text-amber-800 hover:bg-amber-100 font-semibold rounded-lg text-center transition">
-                🔔 રીમાઇન્ડર
+              <a href="https://wa.me/91${t.mobile}?text=${encodeURIComponent('Hello ' + t.name + ', reminder to pay your monthly rent of ' + fmt(t.rent) + ' for ' + propName + '. Thank you!')}" target="_blank" class="py-1.5 bg-amber-50 text-amber-800 hover:bg-amber-100 font-semibold rounded-lg text-center transition">
+                🔔 Remind
               </a>
               <button onclick="editTenantModal('${t.id}')" class="py-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200 font-semibold rounded-lg text-center transition">
-                એડિટ
+                Edit
               </button>
               <button onclick="deleteTenant('${t.id}')" class="py-1.5 bg-rose-50 text-rose-600 hover:bg-rose-100 font-semibold rounded-lg text-center transition">
                 🗑️
@@ -1131,11 +1359,11 @@
 
       const linkedTenant = appData.tenants.find(t => t.propertyId === propId);
       document.getElementById('delete-target-prop-id').value = propId;
-      document.getElementById('confirm-delete-prop-desc').textContent = `"${prop.name}" પ્રોપર્ટી ડિલીટ કરવાથી તેની યાદીમાંથી હટી જશે.`;
+      document.getElementById('confirm-delete-prop-desc').textContent = `Deleting "${prop.name}" will remove it from your property list.`;
 
       const warningEl = document.getElementById('confirm-delete-prop-warning');
       if (linkedTenant) {
-        warningEl.textContent = `⚠️ આ પ્રોપર્ટી સાથે ભાડુઆત "${linkedTenant.name}" જોડાયેલ છે. તે પણ રિમૂવ થશે.`;
+        warningEl.textContent = `⚠️ Assigned tenant "${linkedTenant.name}" will also be removed.`;
         warningEl.classList.remove('hidden');
       } else {
         warningEl.classList.add('hidden');
@@ -1155,14 +1383,14 @@
       renderProperties();
       renderTenants();
       renderDashboard();
-      showToast('પ્રોપર્ટી સફળતાપૂર્વક ડિલીટ થઈ ગઈ!', 'success');
+      showToast('Property deleted successfully!', 'success');
     }
 
     // Edit Property
     window.editProperty = function(propId) {
       const p = appData.properties.find(x => x.id === propId);
       if (!p) return;
-      document.getElementById('modal-property-title').textContent = 'પ્રોપર્ટી એડિટ કરો';
+      document.getElementById('modal-property-title').textContent = 'Edit Property';
       document.getElementById('prop-edit-id').value = p.id;
       document.getElementById('prop-name').value = p.name;
       document.getElementById('prop-type').value = p.type;
@@ -1175,19 +1403,19 @@
       partCheckbox.checked = isPart;
       if (isPart) {
         partContainer.classList.remove('hidden');
-        partBadge.textContent = 'ભાગીદારી';
+        partBadge.textContent = 'Partnership';
         partBadge.className = 'text-[10px] font-semibold text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded-md border border-indigo-200';
       } else {
         partContainer.classList.add('hidden');
-        partBadge.textContent = 'સ્વતંત્ર (૧૦૦%)';
+        partBadge.textContent = 'Self-Owned (100%)';
         partBadge.className = 'text-[10px] font-semibold text-slate-500 bg-white/80 px-2 py-0.5 rounded-md border border-slate-200';
       }
 
       populatePartnerDropdowns();
       const p1Sel = document.getElementById('prop-p1-select');
       const p2Sel = document.getElementById('prop-p2-select');
-      if (p1Sel) p1Sel.value = p.p1Name || (appData.partners[0] ? appData.partners[0].name : 'હિતેશભાઈ');
-      if (p2Sel) p2Sel.value = p.p2Name || (appData.partners[1] ? appData.partners[1].name : 'રાજેશભાઈ');
+      if (p1Sel) p1Sel.value = p.p1Name || (appData.partners[0] ? appData.partners[0].name : 'Jagdishbhai Dudhat');
+      if (p2Sel) p2Sel.value = p.p2Name || (appData.partners[1] ? appData.partners[1].name : 'Vinubhai Dudhat');
       document.getElementById('prop-p1-share').value = p.p1Share || 50;
       document.getElementById('prop-p2-share').value = p.p2Share || 50;
 
@@ -1206,7 +1434,7 @@
 
     // Open Add Tenant Modal
     function openAddTenant() {
-      document.getElementById('modal-tenant-title').textContent = 'નવો ભાડુઆત ઉમેરો';
+      document.getElementById('modal-tenant-title').textContent = 'Add New Tenant';
       document.getElementById('tenant-edit-id').value = '';
       document.getElementById('form-tenant').reset();
       document.getElementById('tenant-photo-data').value = '';
@@ -1220,7 +1448,7 @@
     window.editTenantModal = function(tenantId) {
       const t = appData.tenants.find(x => x.id === tenantId);
       if (!t) return;
-      document.getElementById('modal-tenant-title').textContent = 'ભાડુઆત એડિટ કરો';
+      document.getElementById('modal-tenant-title').textContent = 'Edit Tenant';
       document.getElementById('tenant-edit-id').value = t.id;
       document.getElementById('tenant-name').value = t.name;
       document.getElementById('tenant-mobile').value = t.mobile;
@@ -1251,7 +1479,7 @@
       const selectedPartner = partnerSelect ? partnerSelect.value : 'ALL';
 
       const months = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'];
-      const monthLabels = ['જાન્યુ', 'ફેબ્રુ', 'માર્ચ', 'એપ્રિલ', 'મે', 'જૂન', 'જુલાઈ', 'ઓગ', 'સપ્ટે', 'ઓક્ટો', 'નવે', 'ડિસે'];
+      const monthLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
       let incomeData = new Array(12).fill(0);
       let expenseData = new Array(12).fill(0);
@@ -1266,7 +1494,7 @@
             let effectiveIncome = 0;
             let effectiveExpense = 0;
 
-            const ownerName = (appData.owner && appData.owner.name) || 'જગદીશભાઈ દુધાત';
+            const ownerName = (appData.owner && appData.owner.name) || 'Jagdishbhai Dudhat';
             if (selectedPartner === 'ALL') {
               // ALL COMBINED (Partnership + Self-Owned)
               if (t.type === 'income') effectiveIncome = t.amount;
@@ -1343,22 +1571,22 @@
         const annualPartnerEntries = Object.entries(annualPartnerProfits);
 
         if (annualPartnerEntries.length === 0) {
-          repPartnersDiv.innerHTML = `<div class="col-span-2 text-center text-indigo-200 text-xs py-1">આ વર્ષે કોઈ ભાગીદારી હિસાબ નથી</div>`;
+          repPartnersDiv.innerHTML = `<div class="col-span-2 text-center text-indigo-200 text-xs py-1">No partnership records for this year</div>`;
         } else {
           repPartnersDiv.innerHTML = annualPartnerEntries.map(([name, netShare]) => `
             <div class="bg-indigo-800/80 p-2.5 rounded-lg border border-indigo-700">
-              <span class="text-indigo-200 block text-[11px] truncate">${name} વાર્ષિક ભાગ:</span>
+              <span class="text-indigo-200 block text-[11px] truncate">${name} Annual Share:</span>
               <span class="font-bold text-sm text-white">${fmt(netShare)}</span>
             </div>
           `).join('');
         }
       } else if (selectedPartner === 'OWNER_TOTAL' || selectedPartner === 'OWNER_SELF') {
-        const ownerName = (appData.owner && appData.owner.name) || 'જગદીશભાઈ દુધાત';
+        const ownerName = (appData.owner && appData.owner.name) || 'Jagdishbhai Dudhat';
         repPartnersDiv.innerHTML = `
           <div class="col-span-2 bg-gradient-to-r from-indigo-900 to-slate-900 p-3 rounded-xl border border-indigo-700 flex items-center justify-between">
             <div>
               <span class="text-amber-300 text-xs font-bold block flex items-center gap-1">👑 ${ownerName}</span>
-              <span class="text-[11px] text-indigo-200">માલિક કુલ સંયુક્ત નફો (૧૦૦% સ્વતંત્ર + ભાગીદારી ભાગ) - ${selectedYear}</span>
+              <span class="text-[11px] text-indigo-200">Owner Combined Profit (100% Self + Partnership Share) - ${selectedYear}</span>
             </div>
             <div class="text-right">
               <span class="text-base font-extrabold text-emerald-300">${fmt(annualNet)}</span>
@@ -1369,8 +1597,8 @@
         repPartnersDiv.innerHTML = `
           <div class="col-span-2 bg-indigo-800/80 p-3 rounded-lg border border-indigo-700 flex items-center justify-between">
             <div>
-              <span class="text-indigo-200 text-xs block">પાર્ટનર: <strong class="text-white">${selectedPartner}</strong></span>
-              <span class="text-[11px] text-indigo-300">વર્ષ ${selectedYear} માં ભાગીદારી કમાણી</span>
+              <span class="text-indigo-200 text-xs block">Partner: <strong class="text-white">${selectedPartner}</strong></span>
+              <span class="text-[11px] text-indigo-300">Partnership Earnings in ${selectedYear}</span>
             </div>
             <div class="text-right">
               <span class="text-base font-extrabold text-emerald-300">${fmt(annualNet)}</span>
@@ -1415,14 +1643,14 @@
           labels: labels,
           datasets: [
             {
-              label: 'ભાડું આવક (Income)',
+              label: 'Rent Income',
               data: income,
               backgroundColor: '#10b981',
               borderRadius: 6,
               maxBarThickness: 16
             },
             {
-              label: 'ખર્ચ (Expense)',
+              label: 'Expense',
               data: expense,
               backgroundColor: '#f43f5e',
               borderRadius: 6,
@@ -1462,7 +1690,7 @@
 
     // Print Full Report directly from JSON Data (v8.0)
     function printFullReport() {
-      const ownerName = (appData.owner && appData.owner.name) || 'જગદીશભાઈ દુધાત';
+      const ownerName = (appData.owner && appData.owner.name) || 'Jagdishbhai Dudhat';
       const ownerBreak = getPersonDetailedBreakdown(ownerName);
       
       let printWindow = window.open('', '_blank');
@@ -1479,7 +1707,7 @@
           <tr>
             <td style="padding:6px;border:1px solid #ddd;">${t.date}</td>
             <td style="padding:6px;border:1px solid #ddd;">${t.month}</td>
-            <td style="padding:6px;border:1px solid #ddd;font-weight:bold;color:${isInc ? '#059669' : '#dc2626'};">${isInc ? 'આવક (ભાડું)' : 'ખર્ચ (' + (t.category||'') + ')'}</td>
+            <td style="padding:6px;border:1px solid #ddd;font-weight:bold;color:${isInc ? '#059669' : '#dc2626'};">${isInc ? 'Income (Rent)' : 'Expense (' + (t.category||'') + ')'}</td>
             <td style="padding:6px;border:1px solid #ddd;">${prop ? prop.name : '-'}</td>
             <td style="padding:6px;border:1px solid #ddd;">${tenant ? tenant.name : '-'}</td>
             <td style="padding:6px;border:1px solid #ddd;text-align:right;font-weight:bold;">${fmt(t.amount)}</td>
@@ -1494,9 +1722,9 @@
         <!DOCTYPE html>
         <html>
         <head>
-          <title>ભાડા વ્યવસ્થાપક - સંપૂર્ણ વાર્ષિક હિસાબ રિપોર્ટ</title>
+          <title>Rent Manager - Complete Annual Summary Report</title>
           <style>
-            body { font-family: sans-serif; padding: 20px; color: #333; }
+            body { font-family: 'Roboto', sans-serif; padding: 20px; color: #333; }
             h1, h2 { margin-bottom: 5px; }
             table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 12px; }
             th { background: #4338ca; color: white; padding: 8px; border: 1px solid #4338ca; text-align: left; }
@@ -1508,32 +1736,32 @@
         <body>
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <div>
-              <h1 style="color:#4338ca;">🏢 ભાડા વ્યવસ્થાપક - સંપૂર્ણ હિસાબ રિપોર્ટ</h1>
-              <p style="margin:0;color:#666;">મુખ્ય માલિક: <strong>${ownerName}</strong> | તારીખ: ${new Date().toLocaleDateString('gu-IN')}</p>
+              <h1 style="color:#4338ca;">🏢 Rent Manager - Complete Financial Report</h1>
+              <p style="margin:0;color:#666;">Owner: <strong>${ownerName}</strong> | Date: ${new Date().toLocaleDateString('en-IN')}</p>
             </div>
-            <button onclick="window.print()" style="padding:10px 20px;background:#4338ca;color:white;border:none;border-radius:6px;cursor:pointer;font-weight:bold;">🖨️ પ્રિન્ટ / PDF ડાઉનલોડ</button>
+            <button onclick="window.print()" style="padding:10px 20px;background:#4338ca;color:white;border:none;border-radius:6px;cursor:pointer;font-weight:bold;">🖨️ Print / Save PDF</button>
           </div>
 
           <div class="kpi-box">
-            <div class="kpi">કુલ ભાડું આવક: <strong style="color:#059669;">${document.getElementById('kpi-total-income').textContent}</strong></div>
-            <div class="kpi">કુલ ખર્ચ: <strong style="color:#dc2626;">${document.getElementById('kpi-total-expense').textContent}</strong></div>
-            <div class="kpi">ચોખ્ખો નફો: <strong style="color:#4338ca;">${document.getElementById('kpi-net-profit').textContent}</strong></div>
-            <div class="kpi">જગદીશભાઈ કુલ ભાગ: <strong>${fmt(ownerBreak.totalNet)}</strong></div>
+            <div class="kpi">Total Rent Income: <strong style="color:#059669;">${document.getElementById('kpi-total-income').textContent}</strong></div>
+            <div class="kpi">Total Expense: <strong style="color:#dc2626;">${document.getElementById('kpi-total-expense').textContent}</strong></div>
+            <div class="kpi">Net Profit: <strong style="color:#4338ca;">${document.getElementById('kpi-net-profit').textContent}</strong></div>
+            <div class="kpi">Jagdishbhai Total Share: <strong>${fmt(ownerBreak.totalNet)}</strong></div>
           </div>
 
-          <h2>📋 તમામ વ્યવહારોની વિગત (Transactions):</h2>
+          <h2>📋 All Transactions:</h2>
           <table>
             <thead>
               <tr>
-                <th>તારીખ</th>
-                <th>મહિનો</th>
-                <th>પ્રકાર / કેટેગરી</th>
-                <th>પ્રોપર્ટી</th>
-                <th>ભાડુઆત</th>
-                <th style="text-align:right;">રકમ</th>
-                <th style="text-align:right;">જગદીશભાઈ</th>
-                <th style="text-align:right;">વિનુભાઈ</th>
-                <th>માધ્યમ</th>
+                <th>Date</th>
+                <th>Month</th>
+                <th>Type / Category</th>
+                <th>Property</th>
+                <th>Tenant</th>
+                <th style="text-align:right;">Amount</th>
+                <th style="text-align:right;">Jagdishbhai</th>
+                <th style="text-align:right;">Vinubhai</th>
+                <th>Mode</th>
               </tr>
             </thead>
             <tbody>
@@ -1555,12 +1783,12 @@
       const prop = appData.properties.find(p => p.id === tx.propertyId);
       const tenant = appData.tenants.find(t => t.id === tx.tenantId) || appData.tenants.find(t => t.propertyId === tx.propertyId);
 
-      const propName = prop ? prop.name : 'પ્રોપર્ટી';
-      const tenantName = tenant ? tenant.name : 'ભાડુઆત';
+      const propName = prop ? prop.name : 'Property';
+      const tenantName = tenant ? tenant.name : 'Tenant';
       const mobile = tenant ? tenant.mobile : '';
 
       document.getElementById('current-receipt-tx-id').value = tx.id;
-      document.getElementById('receipt-id-date').textContent = `રસીદ નં: #${tx.id.toUpperCase()} | તારીખ: ${tx.date}`;
+      document.getElementById('receipt-id-date').textContent = `Receipt No: #${tx.id.toUpperCase()} | Date: ${tx.date}`;
       document.getElementById('receipt-prop').textContent = propName;
       document.getElementById('receipt-tenant').textContent = tenantName;
       document.getElementById('receipt-month').textContent = tx.month;
@@ -1568,13 +1796,13 @@
       document.getElementById('receipt-amount').textContent = fmt(tx.amount);
 
       if (prop && prop.isPartnership && prop.p1Name !== prop.p2Name) {
-        document.getElementById('receipt-split-info').textContent = `ભાગીદારી: ${prop.p1Name} (${fmt(tx.p1Share)}) | ${prop.p2Name} (${fmt(tx.p2Share)})`;
+        document.getElementById('receipt-split-info').textContent = `Partnership: ${prop.p1Name} (${fmt(tx.p1Share)}) | ${prop.p2Name} (${fmt(tx.p2Share)})`;
       } else {
-        const ownerName = (appData.owner && appData.owner.name) || 'જગદીશભાઈ દુધાત';
-        document.getElementById('receipt-split-info').textContent = `માલિક: ${ownerName} (૧૦૦% સ્વતંત્ર)`;
+        const ownerName = (appData.owner && appData.owner.name) || 'Jagdishbhai Dudhat';
+        document.getElementById('receipt-split-info').textContent = `Owner: ${ownerName} (100% Self-Owned)`;
       }
 
-      const waMsg = `🧾 *ભાડા ચુકવણી રસીદ (Rent Receipt)*%0A-------------------------%0A*રસીદ નં:* ${tx.id.toUpperCase()}%0A*તારીખ:* ${tx.date}%0A*પ્રોપર્ટી:* ${propName}%0A*ભાડુઆત:* ${tenantName}%0A*મહિનો:* ${tx.month}%0A*મળેલ રકમ:* ${fmt(tx.amount)}%0A*માધ્યમ:* ${tx.paymentMode}%0A-------------------------%0Aઆભાર! આપનું ભાડું જમા થઈ ગયું છે.`;
+      const waMsg = `🧾 *Rent Payment Receipt*%0A-------------------------%0A*Receipt No:* ${tx.id.toUpperCase()}%0A*Date:* ${tx.date}%0A*Property:* ${propName}%0A*Tenant:* ${tenantName}%0A*Month:* ${tx.month}%0A*Amount Paid:* ${fmt(tx.amount)}%0A*Mode:* ${tx.paymentMode}%0A-------------------------%0AThank you! Your rent payment has been received.`;
       document.getElementById('btn-whatsapp-receipt').href = `https://wa.me/${mobile ? '91' + mobile : ''}?text=${waMsg}`;
 
       document.getElementById('modal-receipt').classList.remove('hidden');
@@ -1588,9 +1816,9 @@
 
       const prop = appData.properties.find(p => p.id === tx.propertyId);
       const tenant = appData.tenants.find(t => t.id === tx.tenantId) || appData.tenants.find(t => t.propertyId === tx.propertyId);
-      const ownerName = (appData.owner && appData.owner.name) || 'જગદીશભાઈ દુધાત';
-      const propName = prop ? prop.name : 'પ્રોપર્ટી';
-      const tenantName = tenant ? tenant.name : 'ભાડુઆત';
+      const ownerName = (appData.owner && appData.owner.name) || 'Jagdishbhai Dudhat';
+      const propName = prop ? prop.name : 'Property';
+      const tenantName = tenant ? tenant.name : 'Tenant';
 
       // Create high-DPI canvas (800 x 980)
       const canvas = document.createElement('canvas');
@@ -1623,12 +1851,12 @@
       // Header Text
       ctx.fillStyle = '#ffffff';
       ctx.textAlign = 'center';
-      ctx.font = 'bold 34px sans-serif';
-      ctx.fillText('🏢 ભાડા ચુકવણી રસીદ (RENT RECEIPT)', 400, 110);
+      ctx.font = 'bold 34px Roboto, sans-serif';
+      ctx.fillText('🏢 RENT PAYMENT RECEIPT', 400, 110);
 
       ctx.fillStyle = '#e0e7ff';
-      ctx.font = '20px sans-serif';
-      ctx.fillText(`રસીદ નં: #${tx.id.toUpperCase()}  |  તારીખ: ${tx.date}`, 400, 155);
+      ctx.font = '20px Roboto, sans-serif';
+      ctx.fillText(`Receipt No: #${tx.id.toUpperCase()}  |  Date: ${tx.date}`, 400, 155);
 
       // Amount Highlight Box
       ctx.fillStyle = '#ecfdf5';
@@ -1640,32 +1868,32 @@
       ctx.stroke();
 
       ctx.fillStyle = '#047857';
-      ctx.font = 'bold 22px sans-serif';
-      ctx.fillText('મળેલ કુલ ભાડાની રકમ (PAID AMOUNT)', 400, 278);
+      ctx.font = 'bold 22px Roboto, sans-serif';
+      ctx.fillText('TOTAL RENT AMOUNT PAID', 400, 278);
 
       ctx.fillStyle = '#059669';
-      ctx.font = 'bold 48px sans-serif';
+      ctx.font = 'bold 48px Roboto, sans-serif';
       ctx.fillText(fmt(tx.amount), 400, 338);
 
       // Details Rows
       const rows = [
-        ['પ્રોપર્ટી (Property):', propName],
-        ['ભાડુઆતનું નામ (Tenant):', tenantName],
-        ['ભાડાનો મહિનો (Rent Month):', tx.month],
-        ['ચુકવણી માધ્યમ (Payment Mode):', tx.paymentMode || 'UPI / Cash'],
-        ['માલિક / સંચાલક (Owner):', ownerName],
-        ['સ્થિતિ (Status):', '✓ ભાડું જમા (PAID)']
+        ['Property:', propName],
+        ['Tenant Name:', tenantName],
+        ['Rent Month:', tx.month],
+        ['Payment Mode:', tx.paymentMode || 'UPI / Cash'],
+        ['Owner / Manager:', ownerName],
+        ['Status:', '✓ PAID']
       ];
 
       ctx.textAlign = 'left';
       let y = 430;
       rows.forEach(([label, val]) => {
         ctx.fillStyle = '#64748b';
-        ctx.font = '22px sans-serif';
+        ctx.font = '22px Roboto, sans-serif';
         ctx.fillText(label, 90, y);
 
         ctx.fillStyle = '#0f172a';
-        ctx.font = 'bold 23px sans-serif';
+        ctx.font = 'bold 23px Roboto, sans-serif';
         ctx.textAlign = 'right';
         ctx.fillText(String(val), 710, y);
         ctx.textAlign = 'left';
@@ -1684,12 +1912,12 @@
       // Footer Stamp
       ctx.textAlign = 'center';
       ctx.fillStyle = '#4338ca';
-      ctx.font = 'bold 22px sans-serif';
-      ctx.fillText('આભાર! આપનું ભાડું સફળતાપૂર્વક જમા થઈ ગયું છે.', 400, 875);
+      ctx.font = 'bold 22px Roboto, sans-serif';
+      ctx.fillText('Thank you! Your rent payment has been received.', 400, 875);
 
       ctx.fillStyle = '#94a3b8';
-      ctx.font = '16px sans-serif';
-      ctx.fillText('Generated via ભાડા વ્યવસ્થાપક (Rent Manager System)', 400, 910);
+      ctx.font = '16px Roboto, sans-serif';
+      ctx.fillText('Generated via Rent Manager System', 400, 910);
 
       // Convert Canvas to Blob for Web Share API or Direct PNG Download
       canvas.toBlob(async (blob) => {
@@ -1701,11 +1929,11 @@
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           try {
             await navigator.share({
-              title: 'ભાડા ચુકવણી રસીદ',
-              text: `${tenantName} - ${propName} (${tx.month}) ભાડા રસીદ`,
+              title: 'Rent Payment Receipt',
+              text: `${tenantName} - ${propName} (${tx.month}) Rent Receipt`,
               files: [file]
             });
-            showToast('રસીદ ફોટો શેર માટે તૈયાર!', 'success');
+            showToast('Receipt image ready to share!', 'success');
             return;
           } catch (err) {
             // Fallback to download if user cancels share sheet
@@ -1721,7 +1949,7 @@
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 3000);
-        showToast('રસીદનો ફોટો (PNG) ડાઉનલોડ થઈ ગયો! હવે WhatsApp માં મોકલી શકો છો.', 'success');
+        showToast('Receipt PNG downloaded! You can now send it on WhatsApp.', 'success');
       }, 'image/png');
     };
 
@@ -1735,9 +1963,9 @@
       }
       const prop = appData.properties.find(p => p.id === tx.propertyId);
       const tenant = appData.tenants.find(t => t.id === tx.tenantId) || appData.tenants.find(t => t.propertyId === tx.propertyId);
-      const ownerName = (appData.owner && appData.owner.name) || 'જગદીશભાઈ દુધાત';
-      const propName = prop ? prop.name : 'પ્રોપર્ટી';
-      const tenantName = tenant ? tenant.name : 'ભાડુઆત';
+      const ownerName = (appData.owner && appData.owner.name) || 'Jagdishbhai Dudhat';
+      const propName = prop ? prop.name : 'Property';
+      const tenantName = tenant ? tenant.name : 'Tenant';
 
       const w = window.open('', '_blank');
       if (!w) {
@@ -1751,7 +1979,7 @@
         <head>
           <title>Rent_Receipt_${tx.month}_${tenantName}</title>
           <style>
-            body { font-family: sans-serif; padding: 30px; background: #f8fafc; color: #0f172a; }
+            body { font-family: 'Roboto', sans-serif; padding: 30px; background: #f8fafc; color: #0f172a; }
             .receipt-card { max-width: 520px; margin: 0 auto; background: #fff; border: 2px solid #4338ca; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.06); }
             .header { background: #4338ca; color: #fff; padding: 20px; text-align: center; }
             .header h1 { margin: 0; font-size: 22px; }
@@ -1772,27 +2000,27 @@
         <body>
           <div class="receipt-card">
             <div class="header">
-              <h1>🏢 ભાડા ચુકવણી રસીદ (Rent Receipt)</h1>
-              <p>રસીદ નં: #${tx.id.toUpperCase()} | તારીખ: ${tx.date}</p>
+              <h1>🏢 Rent Payment Receipt</h1>
+              <p>Receipt No: #${tx.id.toUpperCase()} | Date: ${tx.date}</p>
             </div>
             <div class="amount-box">
-              <span>મળેલ કુલ ભાડાની રકમ (Paid Amount)</span>
+              <span>Total Rent Amount Paid</span>
               <strong>${fmt(tx.amount)}</strong>
             </div>
             <div class="rows">
-              <div class="row"><span class="lbl">પ્રોપર્ટી:</span><span class="val">${propName}</span></div>
-              <div class="row"><span class="lbl">ભાડુઆતનું નામ:</span><span class="val">${tenantName}</span></div>
-              <div class="row"><span class="lbl">ભાડાનો મહિનો:</span><span class="val">${tx.month}</span></div>
-              <div class="row"><span class="lbl">ચુકવણી માધ્યમ:</span><span class="val">${tx.paymentMode || 'UPI'}</span></div>
-              <div class="row"><span class="lbl">માલિક:</span><span class="val">${ownerName}</span></div>
-              <div class="row"><span class="lbl">સ્થિતિ:</span><span class="val" style="color:#059669;">✓ ભાડું જમા (Paid)</span></div>
+              <div class="row"><span class="lbl">Property:</span><span class="val">${propName}</span></div>
+              <div class="row"><span class="lbl">Tenant Name:</span><span class="val">${tenantName}</span></div>
+              <div class="row"><span class="lbl">Rent Month:</span><span class="val">${tx.month}</span></div>
+              <div class="row"><span class="lbl">Payment Mode:</span><span class="val">${tx.paymentMode || 'UPI'}</span></div>
+              <div class="row"><span class="lbl">Owner:</span><span class="val">${ownerName}</span></div>
+              <div class="row"><span class="lbl">Status:</span><span class="val" style="color:#059669;">✓ PAID</span></div>
             </div>
             <div class="footer">
-              આભાર! આપનું ભાડું સફળતાપૂર્વક જમા થઈ ગયું છે.
+              Thank you! Your rent payment has been received.
             </div>
           </div>
           <div class="actions">
-            <button class="btn" onclick="window.print()">🖨️ PDF તરીકે સેવ / પ્રિન્ટ કરો</button>
+            <button class="btn" onclick="window.print()">🖨️ Save as PDF / Print</button>
           </div>
         </body>
         </html>
@@ -1806,7 +2034,7 @@
       appData.transactions = appData.transactions.filter(t => t.id !== txId);
       saveData();
       renderDashboard();
-      showToast('એન્ટ્રી ડિલીટ કરવામાં આવી!', 'success');
+      showToast('Entry deleted successfully!', 'success');
     };
 
     // Delete Tenant (v2.0)
@@ -1815,7 +2043,7 @@
       saveData();
       renderTenants();
       renderDashboard();
-      showToast('ભાડુઆત વિગત ડિલીટ થઈ ગઈ!', 'success');
+      showToast('Tenant deleted successfully!', 'success');
     };
 
     // Export CSV function
@@ -1848,7 +2076,7 @@
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      showToast('CSV ફાઇલ ડાઉનલોડ થઈ ગઈ!', 'success');
+      showToast('CSV report downloaded!', 'success');
     }
 
     // ==================== EVENT LISTENERS ====================
@@ -1960,7 +2188,7 @@
           type,
           propertyId,
           tenantId: type === 'income' && tenant ? tenant.id : null,
-          category: type === 'income' ? 'ભાડું' : (document.getElementById('entry-expense-category').value === '__CUSTOM__' ? (document.getElementById('entry-expense-custom').value.trim() || 'અન્ય ખર્ચ') : document.getElementById('entry-expense-category').value),
+          category: type === 'income' ? 'Rent' : (document.getElementById('entry-expense-category').value === '__CUSTOM__' ? (document.getElementById('entry-expense-custom').value.trim() || 'Other') : document.getElementById('entry-expense-category').value),
           amount,
           p1Share,
           p2Share,
@@ -1972,7 +2200,7 @@
         saveData();
         
 
-        showToast(`${type === 'income' ? 'ભાડા' : 'ખર્ચ'}ની એન્ટ્રી સફળતાપૂર્વક થઈ!`, 'success');
+        showToast(`${type === 'income' ? 'Rent' : 'Expense'} entry saved successfully!`, 'success');
 
         // Reset and back to Dashboard
         document.getElementById('entry-amount').value = '';
@@ -2002,7 +2230,7 @@
 
       // Modals Open/Close
       document.getElementById('btn-open-add-property').addEventListener('click', () => {
-        document.getElementById('modal-property-title').textContent = 'નવી પ્રોપર્ટી ઉમેરો';
+        document.getElementById('modal-property-title').textContent = 'Add New Property';
         document.getElementById('prop-edit-id').value = '';
         document.getElementById('form-property').reset();
 
@@ -2013,7 +2241,7 @@
         const partBadge = document.getElementById('prop-partnership-status-badge');
         partCheckbox.checked = false;
         partContainer.classList.add('hidden');
-        partBadge.textContent = 'સ્વતંત્ર (૧૦૦%)';
+        partBadge.textContent = 'Self-Owned (100%)';
         partBadge.className = 'text-[10px] font-semibold text-slate-500 bg-white/80 px-2 py-0.5 rounded-md border border-slate-200';
 
         const p1Sel = document.getElementById('prop-p1-select');
@@ -2050,7 +2278,7 @@
 
         // Partnership Checkbox evaluation
         const isPartnership = document.getElementById('prop-has-partnership').checked;
-        let p1Name = 'હિતેશભાઈ';
+        let p1Name = 'Jagdishbhai Dudhat';
         let p1Share = 100;
         let p2Name = '';
         let p2Share = 0;
@@ -2058,9 +2286,9 @@
         if (isPartnership) {
           const p1Sel = document.getElementById('prop-p1-select');
           const p2Sel = document.getElementById('prop-p2-select');
-          p1Name = (p1Sel ? p1Sel.value : '') || 'પાર્ટનર ૧';
+          p1Name = (p1Sel ? p1Sel.value : '') || 'Partner 1';
           p1Share = parseFloat(document.getElementById('prop-p1-share').value) || 50;
-          p2Name = (p2Sel ? p2Sel.value : '') || 'પાર્ટનર ૨';
+          p2Name = (p2Sel ? p2Sel.value : '') || 'Partner 2';
           p2Share = parseFloat(document.getElementById('prop-p2-share').value) || 50;
         }
 
@@ -2069,14 +2297,14 @@
           if (idx !== -1) {
             appData.properties[idx] = { ...appData.properties[idx], name, type, address, isPartnership, p1Name, p1Share, p2Name, p2Share };
           }
-          showToast('પ્રોપર્ટી અપડેટ થઈ ગઈ!', 'success');
+          showToast('Property updated successfully!', 'success');
         } else {
           const newProp = {
             id: 'prop-' + Date.now(),
             name, type, address, isPartnership, p1Name, p1Share, p2Name, p2Share
           };
           appData.properties.push(newProp);
-          showToast('નવી પ્રોપર્ટી ઉમેરાઈ ગઈ!', 'success');
+          showToast('New property added successfully!', 'success');
         }
 
         saveData();
@@ -2104,14 +2332,14 @@
           if (idx !== -1) {
             appData.tenants[idx] = { ...appData.tenants[idx], name, mobile, propertyId, address, rent, deposit, startDate, idProof, photo };
           }
-          showToast('ભાડુઆત વિગત અપડેટ થઈ ગઈ!', 'success');
+          showToast('Tenant updated successfully!', 'success');
         } else {
           const newTenant = {
             id: 'ten-' + Date.now(),
             propertyId, name, mobile, address, rent, deposit, startDate, idProof, photo
           };
           appData.tenants.push(newTenant);
-          showToast('નવો ભાડુઆત સફળતાપૂર્વક ઉમેરાયો!', 'success');
+          showToast('New tenant added successfully!', 'success');
         }
 
         saveData();
@@ -2151,7 +2379,7 @@
                 if (pr.p2Name === oldName) pr.p2Name = name;
               });
             }
-            showToast('પાર્ટનર વિગતો અપડેટ થઈ!', 'success');
+            showToast('Partner details updated!', 'success');
           } else {
             const newPart = {
               id: 'part-' + Date.now(),
@@ -2159,7 +2387,7 @@
               mobile
             };
             appData.partners.push(newPart);
-            showToast('નવો પાર્ટનર સફળતાપૂર્વક ઉમેરાયો!', 'success');
+            showToast('New partner added successfully!', 'success');
           }
 
           saveData();
@@ -2187,7 +2415,7 @@
             renderProperties();
             renderDashboard();
             renderReports();
-            showToast('મુખ્ય માલિક પ્રોફાઇલ અપડેટ થઈ!', 'success');
+            showToast('Owner profile updated!', 'success');
             document.getElementById('modal-owner').classList.add('hidden');
           }
         });
@@ -2219,10 +2447,7 @@
       });
 
 
-      // JSON Backup Download (Saves as data.json - v25.0)
-      document.getElementById('btn-backup-json').addEventListener('click', () => {
-        downloadDataJsonFile();
-      });
+
 
       // Close Drawer or ANY Popup Modal when clicking outside (on the dark backdrop) or pressing Escape (v25.0)
       const allOverlayIds = [
@@ -2273,12 +2498,12 @@
               saveData();
               setupEntryFormDefaults();
               renderDashboard();
-              showToast('બેકઅપ ડેટા સફળતાપૂર્વક રીસ્ટોર થઈ ગયો!', 'success');
+              showToast('Backup data restored successfully!', 'success');
             } else {
-              showToast('અમાન્ય બેકઅપ ફાઇલ!', 'error');
+              showToast('Invalid backup file!', 'error');
             }
           } catch (err) {
-            showToast('ફાઇલ વાંચવામાં ભૂલ આવી!', 'error');
+            showToast('Error reading file!', 'error');
           }
         };
         reader.readAsText(file);
@@ -2290,7 +2515,7 @@
         saveData();
         setupEntryFormDefaults();
         renderDashboard();
-        showToast('સેમ્પલ ડેટા રીસેટ થઈ ગયો!', 'success');
+        showToast('Data reset to defaults!', 'success');
       });
     }
 

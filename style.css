@@ -1,9 +1,9 @@
 /* =========================================================
-   ભાડા વ્યવસ્થાપક (Rent Manager) - External Stylesheet (style.css)
+   Rent Manager - External Stylesheet (style.css)
    ========================================================= */
 /* Smooth transitions and Android app feel */
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Gujarati', sans-serif;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
     .hide-scrollbar::-webkit-scrollbar {
