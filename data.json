@@ -209,20 +209,6 @@
       "remarks": ""
     },
     {
-      "id": "tx-1796108297032",
-      "date": "2026-11-01",
-      "month": "2026-10",
-      "type": "income",
-      "propertyId": "prop-1794154582424",
-      "tenantId": "ten-1794155166215",
-      "category": "Rent",
-      "amount": 10000,
-      "p1Share": 5000,
-      "p2Share": 5000,
-      "paymentMode": "UPI / GPay / Paytm",
-      "remarks": ""
-    },
-    {
       "id": "tx-1796108269072",
       "date": "2026-10-01",
       "month": "2026-09",
