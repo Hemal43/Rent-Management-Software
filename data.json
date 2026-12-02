@@ -2,14 +2,14 @@
   "properties": [
     {
       "id": "prop-1794154551493",
-      "name": "B18, Divya Shakti Society",
+      "name": "B18, Divya Shakti Society, Ground Floor",
       "type": "House / Tenement",
       "address": "B18, Divya Shakti Society, Surat",
-      "isPartnership": false,
+      "isPartnership": true,
       "p1Name": "Jagdishbhai Dudhat",
       "p1Share": 100,
-      "p2Name": "",
-      "p2Share": 0
+      "p2Name": "Vinubhai Dudhat",
+      "p2Share": 50
     },
     {
       "id": "prop-1794154582424",
