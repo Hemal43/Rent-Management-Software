@@ -70,8 +70,7 @@
       "startDate": "2026-11-15",
       "idProof": "",
       "photo": "",
-      "isActive": false,
-      "deactivatedDate": "2026-12-02"
+      "isActive": true
     },
     {
       "id": "ten-1794155388780",
