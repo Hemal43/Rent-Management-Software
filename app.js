@@ -17,39 +17,6 @@
                   "p1Share": 100,
                   "p2Name": "Vinubhai Dudhat",
                   "p2Share": 50
-            },
-            {
-                  "id": "prop-1794154582424",
-                  "name": "B19, Divya Shakti Society, Ground Floor",
-                  "type": "House / Tenement",
-                  "address": "B19, Divya Shakti Society, Ground Floor, Surat",
-                  "isPartnership": true,
-                  "p1Name": "Jagdishbhai Dudhat",
-                  "p1Share": 50,
-                  "p2Name": "Vinubhai Dudhat",
-                  "p2Share": 50
-            },
-            {
-                  "id": "prop-1794154743020",
-                  "name": "B19, Divya Shakti Society, First Floor",
-                  "type": "House / Tenement",
-                  "address": "B19, Divya Shakti Society, First Floor, Surat",
-                  "isPartnership": true,
-                  "p1Name": "Jagdishbhai Dudhat",
-                  "p1Share": 50,
-                  "p2Name": "Vinubhai Dudhat",
-                  "p2Share": 50
-            },
-            {
-                  "id": "prop-1794154796711",
-                  "name": "B19, Divya Shakti Society, Patravali Room",
-                  "type": "House / Tenement",
-                  "address": "B19, Divya Shakti Society, Patravali Room, Surat",
-                  "isPartnership": true,
-                  "p1Name": "Jagdishbhai Dudhat",
-                  "p1Share": 50,
-                  "p2Name": "Vinubhai Dudhat",
-                  "p2Share": 50
             }
       ],
       "tenants": [
@@ -62,42 +29,6 @@
                   "rent": 14000,
                   "deposit": 28000,
                   "startDate": "2026-07-15",
-                  "idProof": "",
-                  "photo": ""
-            },
-            {
-                  "id": "ten-1794155166215",
-                  "propertyId": "prop-1794154582424",
-                  "name": "Pavasiya Tirth",
-                  "mobile": "9054096539",
-                  "address": "Surat",
-                  "rent": 10000,
-                  "deposit": 20000,
-                  "startDate": "2026-11-15",
-                  "idProof": "",
-                  "photo": ""
-            },
-            {
-                  "id": "ten-1794155388780",
-                  "propertyId": "prop-1794154743020",
-                  "name": "Kanubhai Goswami",
-                  "mobile": "9723265368",
-                  "address": "Surat",
-                  "rent": 7000,
-                  "deposit": 15000,
-                  "startDate": "2026-08-01",
-                  "idProof": "",
-                  "photo": ""
-            },
-            {
-                  "id": "ten-1796109523048",
-                  "propertyId": "prop-1794154796711",
-                  "name": "Bavaji",
-                  "mobile": "8000896306",
-                  "address": "Surat",
-                  "rent": 4000,
-                  "deposit": 10000,
-                  "startDate": "2026-08-01",
                   "idProof": "",
                   "photo": ""
             }
@@ -116,188 +47,6 @@
                   "p2Share": 2500,
                   "paymentMode": "Cash",
                   "remarks": ""
-            },
-            {
-                  "id": "tx-1796109700009",
-                  "date": "2026-09-18",
-                  "month": "2026-09",
-                  "type": "expense",
-                  "propertyId": "prop-1794154582424",
-                  "tenantId": null,
-                  "category": "Maintenance",
-                  "amount": 9660,
-                  "p1Share": 4830,
-                  "p2Share": 4830,
-                  "paymentMode": "Cash",
-                  "remarks": ""
-            },
-            {
-                  "id": "tx-1796109614952",
-                  "date": "2026-11-10",
-                  "month": "2026-10",
-                  "type": "income",
-                  "propertyId": "prop-1794154796711",
-                  "tenantId": "ten-1796109523048",
-                  "category": "Rent",
-                  "amount": 4000,
-                  "p1Share": 2000,
-                  "p2Share": 2000,
-                  "paymentMode": "Cash",
-                  "remarks": ""
-            },
-            {
-                  "id": "tx-1796109598968",
-                  "date": "2026-10-10",
-                  "month": "2026-09",
-                  "type": "income",
-                  "propertyId": "prop-1794154796711",
-                  "tenantId": "ten-1796109523048",
-                  "category": "Rent",
-                  "amount": 4000,
-                  "p1Share": 2000,
-                  "p2Share": 2000,
-                  "paymentMode": "Cash",
-                  "remarks": ""
-            },
-            {
-                  "id": "tx-1796109574856",
-                  "date": "2026-09-10",
-                  "month": "2026-08",
-                  "type": "income",
-                  "propertyId": "prop-1794154796711",
-                  "tenantId": "ten-1796109523048",
-                  "category": "Rent",
-                  "amount": 4000,
-                  "p1Share": 2000,
-                  "p2Share": 2000,
-                  "paymentMode": "Cash",
-                  "remarks": ""
-            },
-            {
-                  "id": "tx-1796109406375",
-                  "date": "2026-11-10",
-                  "month": "2026-10",
-                  "type": "income",
-                  "propertyId": "prop-1794154743020",
-                  "tenantId": "ten-1794155388780",
-                  "category": "Rent",
-                  "amount": 7000,
-                  "p1Share": 3500,
-                  "p2Share": 3500,
-                  "paymentMode": "Cash",
-                  "remarks": ""
-            },
-            {
-                  "id": "tx-1796109386231",
-                  "date": "2026-10-10",
-                  "month": "2026-09",
-                  "type": "income",
-                  "propertyId": "prop-1794154743020",
-                  "tenantId": "ten-1794155388780",
-                  "category": "Rent",
-                  "amount": 7000,
-                  "p1Share": 3500,
-                  "p2Share": 3500,
-                  "paymentMode": "Cash",
-                  "remarks": ""
-            },
-            {
-                  "id": "tx-1796109342311",
-                  "date": "2026-09-10",
-                  "month": "2026-08",
-                  "type": "income",
-                  "propertyId": "prop-1794154743020",
-                  "tenantId": "ten-1794155388780",
-                  "category": "Rent",
-                  "amount": 7000,
-                  "p1Share": 3500,
-                  "p2Share": 3500,
-                  "paymentMode": "Cash",
-                  "remarks": ""
-            },
-            {
-                  "id": "tx-1794156792976",
-                  "date": "2026-09-10",
-                  "month": "2026-08",
-                  "type": "income",
-                  "propertyId": "prop-1794154582424",
-                  "tenantId": "ten-1794155166215",
-                  "category": "Rent",
-                  "amount": 10000,
-                  "p1Share": 5000,
-                  "p2Share": 5000,
-                  "paymentMode": "UPI / GPay / Paytm",
-                  "remarks": ""
-            },
-            {
-                  "id": "tx-1794156106101",
-                  "date": "2026-11-08",
-                  "month": "2026-08",
-                  "type": "expense",
-                  "propertyId": "prop-1794154551493",
-                  "tenantId": null,
-                  "category": "Maintenance",
-                  "amount": 5800,
-                  "p1Share": 5800,
-                  "p2Share": 0,
-                  "paymentMode": "UPI / GPay / Paytm",
-                  "remarks": ""
-            },
-            {
-                  "id": "tx-1794155892259",
-                  "date": "2026-11-05",
-                  "month": "2026-10",
-                  "type": "income",
-                  "propertyId": "prop-1794154551493",
-                  "tenantId": "ten-1794154916757",
-                  "category": "Rent",
-                  "amount": 14000,
-                  "p1Share": 14000,
-                  "p2Share": 0,
-                  "paymentMode": "UPI / GPay / Paytm",
-                  "remarks": ""
-            },
-            {
-                  "id": "tx-1794155743740",
-                  "date": "2026-10-07",
-                  "month": "2026-09",
-                  "type": "income",
-                  "propertyId": "prop-1794154551493",
-                  "tenantId": "ten-1794154916757",
-                  "category": "Rent",
-                  "amount": 14000,
-                  "p1Share": 14000,
-                  "p2Share": 0,
-                  "paymentMode": "UPI / GPay / Paytm",
-                  "remarks": ""
-            },
-            {
-                  "id": "tx-1794155661516",
-                  "date": "2026-09-18",
-                  "month": "2026-08",
-                  "type": "income",
-                  "propertyId": "prop-1794154551493",
-                  "tenantId": "ten-1794154916757",
-                  "category": "Rent",
-                  "amount": 14000,
-                  "p1Share": 14000,
-                  "p2Share": 0,
-                  "paymentMode": "UPI / GPay / Paytm",
-                  "remarks": ""
-            },
-            {
-                  "id": "tx-1794155498734",
-                  "date": "2026-08-05",
-                  "month": "2026-07",
-                  "type": "income",
-                  "propertyId": "prop-1794154551493",
-                  "tenantId": "ten-1794154916757",
-                  "category": "Rent",
-                  "amount": 7000,
-                  "p1Share": 7000,
-                  "p2Share": 0,
-                  "paymentMode": "UPI / GPay / Paytm",
-                  "remarks": "Online"
             }
       ],
       "settings": {
@@ -325,7 +74,6 @@
     let chartInstance = null;
 
     const GH_CONFIG_KEY = 'rent_manager_gh_config_v1';
-    const DEFAULT_GH_TOKEN = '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';
     const DEFAULT_GH_REPO = 'Rent-Management-Software';
 
     function getGitHubConfig() {
@@ -348,12 +96,12 @@
             repo: parsed.repo || autoRepo,
             branch: parsed.branch || 'main',
             path: parsed.path || 'data.json',
-            token: (parsed.token && parsed.token.trim()) ? parsed.token.trim() : DEFAULT_GH_TOKEN
+            token: (parsed.token && parsed.token.trim()) ? parsed.token.trim() : ''
           };
         }
       } catch (e) {}
 
-      return { owner: autoOwner, repo: autoRepo, branch: 'main', path: 'data.json', token: DEFAULT_GH_TOKEN };
+      return { owner: autoOwner, repo: autoRepo, branch: 'main', path: 'data.json', token: '' };
     }
 
     function updateGitHubBadge(connected) {
@@ -537,7 +285,7 @@
       const repo = document.getElementById('gh-repo').value.trim();
       const branch = document.getElementById('gh-branch').value.trim() || 'main';
       const path = document.getElementById('gh-path').value.trim() || 'data.json';
-      const token = document.getElementById('gh-token').value.trim() || DEFAULT_GH_TOKEN;
+      const token = document.getElementById('gh-token').value.trim();
 
       const cfg = { owner, repo, branch, path, token };
       try {
