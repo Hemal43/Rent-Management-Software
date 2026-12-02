@@ -56,7 +56,9 @@
       "deposit": 28000,
       "startDate": "2026-07-15",
       "idProof": "",
-      "photo": ""
+      "photo": "",
+      "isActive": false,
+      "deactivatedDate": "2026-12-02"
     },
     {
       "id": "ten-1794155166215",
