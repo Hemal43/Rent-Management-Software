@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Rent Manager - Property & Partnership Portal</title>
+    <title>Rent Manager - Dashboard</title>
   <!-- Google Fonts: Roboto -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,7 +61,7 @@
     </div>
   </header>
 
-  <!-- Slide-Out Hamburger Navigation Drawer (v25.0) -->
+  <!-- Slide-Out Hamburger Navigation Drawer (Multi-Page Links) -->
   <div id="drawer-backdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 hidden flex">
     <aside id="drawer-panel" class="bg-white w-72 max-w-[82vw] h-full shadow-2xl flex flex-col justify-between overflow-y-auto">
       <div>
@@ -81,51 +81,49 @@
           </button>
         </div>
 
-        <!-- Drawer Menu Items (All Bottom Nav Items + JSON Backup Item) -->
+        <!-- Drawer Menu Links (Each link loads its own page!) -->
         <nav class="p-3 space-y-1.5">
           <p class="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Navigation</p>
-
-          <button type="button" class="nav-tab-btn w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-bold transition bg-indigo-50 text-indigo-700" data-target="tab-dashboard" data-label="🏠 Home">
+          <a href="index.html" class="w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-bold transition bg-indigo-50 text-indigo-700">
             <span class="text-lg">🏠</span>
             <span>Dashboard</span>
-          </button>
-
-          <button type="button" class="nav-tab-btn w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition" data-target="tab-entry" data-label="➕ Entry">
+          </a>
+          <a href="entries.html" class="w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
+            <span class="text-lg">📋</span>
+            <span>All Entries</span>
+          </a>
+          <a href="entry.html" class="w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
             <span class="text-lg">➕</span>
             <span>Add Entry</span>
-          </button>
-
-          <button type="button" class="nav-tab-btn w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition" data-target="tab-properties" data-label="🏢 Properties">
+          </a>
+          <a href="properties.html" class="w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
             <span class="text-lg">🏢</span>
             <span>Property (Properties)</span>
-          </button>
-
-          <button type="button" class="nav-tab-btn w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition" data-target="tab-tenants" data-label="👥 Tenants">
+          </a>
+          <a href="tenants.html" class="w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
             <span class="text-lg">👥</span>
             <span>Tenant (Tenants)</span>
-          </button>
-
-          <button type="button" class="nav-tab-btn w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition" data-target="tab-partners" data-label="🤝 Partners">
+          </a>
+          <a href="partners.html" class="w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
             <span class="text-lg">🤝</span>
             <span>Partners & Owner</span>
-          </button>
-
-          <button type="button" class="nav-tab-btn w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition" data-target="tab-reports" data-label="📊 Reports">
+          </a>
+          <a href="reports.html" class="w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
             <span class="text-lg">📊</span>
             <span>Annual Reports</span>
-          </button>
+          </a>
 
           <div class="pt-2 mt-2 border-t border-slate-100">
             <p class="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Data & File Settings</p>
-            <button id="btn-header-sync" type="button" class="nav-tab-btn w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition" data-target="tab-settings" data-label="📦 Data Backup">
+            <a id="btn-header-sync" href="settings.html" class="w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
               <span class="text-lg">📦</span>
               <span>GitHub Sync & Backup</span>
-            </button>
+            </a>
           </div>
         </nav>
       </div>
 
-      <!-- Quick JSON Auto-Save & Download Footer inside Drawer -->
+      <!-- Quick JSON Download Footer inside Drawer -->
       <div class="p-4 border-t border-slate-100 bg-slate-50 space-y-2">
         <button type="button" onclick="downloadDataJsonFile()" class="w-full py-2.5 px-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition cursor-pointer">
           <span>⬇️</span> Save `data.json`
@@ -188,25 +186,25 @@
 
       <!-- Quick Action Buttons Row -->
       <div class="grid grid-cols-2 gap-2">
-        <button id="quick-act-rent" class="bg-white p-3 rounded-xl border border-slate-200/80 shadow-sm text-center hover:bg-slate-50 transition active:scale-95 flex flex-col items-center">
+        <button id="quick-act-rent" onclick="window.location.href='entry.html?type=income'" class="bg-white p-3 rounded-xl border border-slate-200/80 shadow-sm text-center hover:bg-slate-50 transition active:scale-95 flex flex-col items-center">
           <div class="w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl mb-1">
             💰
           </div>
           <span class="text-xs font-semibold text-slate-700">Add Rent</span>
         </button>
-        <button id="quick-act-expense" class="bg-white p-3 rounded-xl border border-slate-200/80 shadow-sm text-center hover:bg-slate-50 transition active:scale-95 flex flex-col items-center">
+        <button id="quick-act-expense" onclick="window.location.href='entry.html?type=expense'" class="bg-white p-3 rounded-xl border border-slate-200/80 shadow-sm text-center hover:bg-slate-50 transition active:scale-95 flex flex-col items-center">
           <div class="w-10 h-10 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center text-xl mb-1">
             🧾
           </div>
           <span class="text-xs font-semibold text-slate-700">Add Expense</span>
         </button>
-        <button id="quick-act-property" class="bg-white p-3 rounded-xl border border-slate-200/80 shadow-sm text-center hover:bg-slate-50 transition active:scale-95 flex flex-col items-center">
+        <button id="quick-act-property" onclick="window.location.href='properties.html'" class="bg-white p-3 rounded-xl border border-slate-200/80 shadow-sm text-center hover:bg-slate-50 transition active:scale-95 flex flex-col items-center">
           <div class="w-10 h-10 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl mb-1">
             🏢
           </div>
           <span class="text-xs font-semibold text-slate-700">Property</span>
         </button>
-        <button id="quick-act-tenant" class="bg-white p-3 rounded-xl border border-slate-200/80 shadow-sm text-center hover:bg-slate-50 transition active:scale-95 flex flex-col items-center">
+        <button id="quick-act-tenant" onclick="window.location.href='tenants.html'" class="bg-white p-3 rounded-xl border border-slate-200/80 shadow-sm text-center hover:bg-slate-50 transition active:scale-95 flex flex-col items-center">
           <div class="w-10 h-10 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center text-xl mb-1">
             👤
           </div>
@@ -220,7 +218,7 @@
           <h2 class="font-bold text-slate-800 text-sm flex items-center gap-2">
             <span>📋</span> Recent Entries
           </h2>
-          <button id="btn-see-all-entries" class="text-xs text-indigo-600 font-semibold hover:underline">View All</button>
+          <a href="entries.html" id="btn-see-all-entries" class="text-xs text-indigo-600 font-semibold hover:underline">View All</a>
         </div>
         <div id="dash-recent-list" class="divide-y divide-slate-100 space-y-2">
           <!-- Populated dynamically -->
@@ -228,426 +226,8 @@
       </div>
     </section>
 
-    <!-- TAB 2: DATA ENTRY -->
-    <section id="tab-entry" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
-          <div>
-            <h2 class="text-base font-bold text-slate-800">Quick Data Entry Form</h2>
-            <p class="text-xs text-slate-500">With automatic date and month selection</p>
-          </div>
-          
-        </div>
-
-        <form id="form-transaction" class="space-y-4">
-          <!-- Type Toggle (Income / Expense) -->
-          <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl">
-            <button type="button" id="toggle-type-income" class="py-2.5 text-xs sm:text-sm font-bold rounded-lg text-white bg-emerald-600 shadow-sm transition">
-              💰 Rent Income
-            </button>
-            <button type="button" id="toggle-type-expense" class="py-2.5 text-xs sm:text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition">
-              🧾 Property Expense
-            </button>
-          </div>
-          <input type="hidden" id="entry-type" value="income">
-
-          <!-- Auto Date & Month Row -->
-          <div class="grid grid-cols-2 gap-3 max-md:grid-cols-1">
-            <div>
-              <label for="entry-date" class="block text-xs font-semibold text-slate-700 mb-1">Date *</label>
-              <input type="date" id="entry-date" required class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white">
-            </div>
-            <div>
-              <label for="entry-month" class="block text-xs font-semibold text-slate-700 mb-1">Month *</label>
-              <select id="entry-month" required class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white">
-                <option value="2026-01">January 2026</option>
-                <option value="2026-02">February 2026</option>
-                <option value="2026-03">March 2026</option>
-                <option value="2026-04">April 2026</option>
-                <option value="2026-05">May 2026</option>
-                <option value="2026-06">June 2026</option>
-                <option value="2026-07">July 2026</option>
-                <option value="2026-08">August 2026</option>
-                <option value="2026-09">September 2026</option>
-                <option value="2026-10">October 2026</option>
-                <option value="2026-11">November 2026</option>
-                <option value="2026-12">December 2026</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Property Selection -->
-          <div>
-            <label for="entry-property" class="block text-xs font-semibold text-slate-700 mb-1">Select Property *</label>
-            <select id="entry-property" required class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white">
-              <!-- Dynamically populated -->
-            </select>
-          </div>
-
-          <!-- Dynamic Info: Connected Tenant (Shown for Rent Income) -->
-          <div id="entry-tenant-info-box" class="bg-indigo-50/70 max-md:block border border-indigo-100 rounded-xl p-3 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-              <div id="entry-tenant-avatar" class="w-10 h-10 max-md:min-w-[32px] rounded-full bg-indigo-200 overflow-hidden flex items-center justify-center font-bold text-indigo-700 text-sm">
-                👤
-              </div>
-              <div>
-                <p class="text-xs text-indigo-600 font-medium">Active Tenant</p>
-                <p id="entry-tenant-name" class="text-sm font-bold text-slate-800">Tenant Details</p>
-              </div>
-            </div>
-            <div class="text-right max-md:text-left max-md:ml-[45px] ">
-              <span class="text-xs text-slate-500">Fixed Rent</span>
-              <p id="entry-suggested-rent" class="text-sm font-bold text-emerald-700">₹0</p>
-            </div>
-          </div>
-
-          <!-- Expense Category (Shown when Expense is selected) -->
-          <div id="entry-expense-cat-container" class="hidden">
-            <label for="entry-expense-category" class="block text-xs font-semibold text-slate-700 mb-1">Expense Category *</label>
-            <select id="entry-expense-category" class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white">
-              <option value="Maintenance">Maintenance Fee</option>
-              <option value="Repairs">Repairs & Renovation</option>
-              <option value="Property Tax">Property Tax</option>
-              <option value="Utilities">Electricity / Water Bill</option>
-              <option value="Brokerage">Brokerage / Commission</option>
-              <option value="Other">Other Miscellaneous</option>
-              <option value="__CUSTOM__">+ Enter Custom Expense...</option>
-            </select>
-            <input type="text" id="entry-expense-custom" placeholder="Enter expense name (e.g., Painting, Plumbing)..." class="w-full text-sm px-3 py-2 rounded-xl border border-indigo-300 bg-indigo-50/50 mt-2 hidden font-medium">
-          </div>
-
-          <!-- Amount Field -->
-          <div>
-            <label for="entry-amount" class="block text-xs font-semibold text-slate-700 mb-1">Amount (₹) *</label>
-            <div class="relative">
-              <span class="absolute left-3 top-2.5 text-slate-400 font-bold">₹</span>
-              <input type="number" id="entry-amount" required placeholder="0" min="1" step="1" class="w-full text-base font-bold pl-8 pr-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white">
-            </div>
-          </div>
-
-          <!-- Live Split Preview Box (Shown ONLY for Partnership Properties) -->
-          <div id="entry-split-container" class="bg-slate-50 border border-slate-200 rounded-xl p-3 hidden">
-            <p class="text-xs font-semibold text-slate-600 mb-1.5 flex items-center justify-between">
-              <span>Auto Partnership Split:</span>
-              <span class="text-indigo-600 font-bold" id="entry-split-ratio-tag">50% / 50%</span>
-            </p>
-            <div id="entry-live-split-preview" class="grid grid-cols-2 gap-2 text-xs">
-              <div class="bg-white p-2 rounded-lg border border-slate-200">
-                <span class="text-slate-500 block" id="entry-p1-label">Partner 1:</span>
-                <span class="font-bold text-slate-800 text-sm" id="entry-p1-amount">₹0</span>
-              </div>
-              <div class="bg-white p-2 rounded-lg border border-slate-200">
-                <span class="text-slate-500 block" id="entry-p2-label">Partner 2:</span>
-                <span class="font-bold text-slate-800 text-sm" id="entry-p2-amount">₹0</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Payment Mode & Notes -->
-          <div class="grid grid-cols-2 gap-3 max-md:grid-cols-1">
-            <div>
-              <label for="entry-payment-mode" class="block text-xs font-semibold text-slate-700 mb-1">Payment Mode</label>
-              <select id="entry-payment-mode" class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-300 bg-white">
-                <option value="UPI / GPay / Paytm">UPI / GPay / Paytm</option>
-                <option value="Cash">Cash</option>
-                <option value="Bank Transfer (NEFT/IMPS)">Bank Transfer (NEFT/IMPS)</option>
-                <option value="Cheque">Cheque</option>
-              </select>
-            </div>
-            <div>
-              <label for="entry-remarks" class="block text-xs font-semibold text-slate-700 mb-1">Remarks / Reference</label>
-              <input type="text" id="entry-remarks" placeholder="e.g., Google Pay ref 8492" class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-300 bg-white">
-            </div>
-          </div>
-
-          <!-- Submit Button -->
-          <button type="submit" id="btn-save-transaction" class="w-full py-3.5 px-4 rounded-xl font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] transition shadow-md shadow-indigo-600/20 text-sm flex items-center justify-center gap-2">
-            <span>💾</span> Save Entry
-          </button>
-        </form>
-      </div>
-    </section>
-
-    <!-- TAB 3: PROPERTIES -->
-    <section id="tab-properties" class="hidden space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <h2 class="text-base font-bold text-slate-800">Properties List</h2>
-          <p class="text-xs text-slate-500">All properties & partnership details</p>
-        </div>
-        <button id="btn-open-add-property" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 transition">
-          <span>+ Add Property</span>
-        </button>
-      </div>
-
-      <div id="properties-card-list" class="space-y-3">
-        <!-- Rendered dynamically -->
-      </div>
-    </section>
-
-    <!-- TAB 4: TENANTS -->
-    <section id="tab-tenants" class="hidden space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <h2 class="text-base font-bold text-slate-800">Tenants Directory</h2>
-          <p class="text-xs text-slate-500">Photo, mobile, address, and rent details</p>
-        </div>
-        <button id="btn-open-add-tenant" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 transition">
-          <span>+ Add Tenant</span>
-        </button>
-      </div>
-
-      <!-- Tenants Filter & Search -->
-      <div class="relative">
-        <input type="text" id="tenant-search-input" placeholder="Search tenant by name or mobile..." class="w-full text-sm pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 bg-white shadow-sm focus:ring-2 focus:ring-indigo-500">
-        <span class="absolute left-3 top-2.5 text-slate-400">🔍</span>
-      </div>
-
-      <div id="tenants-card-list" class="space-y-3">
-        <!-- Rendered dynamically -->
-      </div>
-    </section>
-
-    <!-- TAB: PARTNERS & OWNER (Partners & Owner Management v5.0) -->
-    <section id="tab-partners" class="hidden space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <h2 class="text-base font-bold text-slate-800">Partners & Owner Management</h2>
-          <p class="text-xs text-slate-500">Owner profile and partner profit breakdown</p>
-        </div>
-        <button id="btn-open-add-partner" type="button" onclick="openAddPartner()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 transition cursor-pointer">
-          <span>+ Add Partner</span>
-        </button>
-      </div>
-
-      <!-- 100% Self-Owned Properties Owner Card (v5.0) -->
-      <div id="owner-profile-container">
-        <!-- Rendered dynamically in renderPartners() -->
-      </div>
-
-      <!-- Partners Section Header -->
-      <div class="pt-1">
-        <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-          <span>🤝</span> Other Partners Directory
-        </h3>
-      </div>
-
-      <!-- Partners Cards Container -->
-      <div id="partners-card-list" class="space-y-3">
-        <!-- Rendered dynamically -->
-      </div>
-    </section>
-
-    <!-- TAB 5: ANNUAL SUMMARY & REPORTS -->
-    <section id="tab-reports" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
-        <div class="flex items-center justify-between mb-3 max-md:block">
-          <div>
-            <h2 class="text-base font-bold text-slate-800">Annual Summary & Reports</h2>
-            <p class="text-xs text-slate-500">Annual Summary & Profit Analysis</p>
-          </div>
-          <div class="flex items-center space-x-2 max-md:mt-[10px]">
-            <!-- Partner Filter Dropdown (v4.0) -->
-            <select id="report-partner-select" class="max-md:max-w-[155px] text-xs font-bold bg-indigo-50 border border-indigo-200 rounded-lg px-2.5 py-1.5 text-indigo-800">
-              <option value="ALL">All Partners & Owner</option>
-            </select>
-            <select id="report-year-select" class="text-xs font-bold bg-slate-100 border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-700">
-              <option value="2026" selected>Year 2026</option>
-              <option value="2025">Year 2025</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Annual Totals Cards -->
-        <div class="grid grid-cols-3 gap-2 mb-4">
-          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
-            <span class="text-[11px] text-slate-500 block">Annual Income</span>
-            <span id="rep-annual-income" class="text-sm sm:text-base font-bold text-emerald-600">₹0</span>
-          </div>
-          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
-            <span class="text-[11px] text-slate-500 block">Annual Expense</span>
-            <span id="rep-annual-expense" class="text-sm sm:text-base font-bold text-rose-600">₹0</span>
-          </div>
-          <div class="bg-indigo-50 rounded-xl p-3 border border-indigo-200">
-            <span class="text-[11px] text-indigo-700 block font-semibold">Annual Net Profit</span>
-            <span id="rep-annual-net" class="text-sm sm:text-base font-bold text-indigo-800">₹0</span>
-          </div>
-        </div>
-
-        <!-- Annual Partner Split Distribution -->
-        <div class="bg-indigo-900 text-white rounded-xl p-3 mb-4 shadow-sm">
-          <p class="text-xs text-indigo-200 font-semibold mb-2">🤝 Annual Profit Distribution:</p>
-          <div id="rep-partners-annual-split" class="grid grid-cols-2 gap-2 text-xs">
-            <!-- Populated dynamically -->
-          </div>
-        </div>
-
-        <!-- Bar Chart Container (Fixed height for Chart.js) -->
-        <div class="mb-4">
-          <div class="flex items-center justify-between mb-2">
-            <h3 class="text-xs font-bold text-slate-700">Monthly Income vs Expense</h3>
-            <span class="text-[11px] text-slate-400">Chart.js Analysis</span>
-          </div>
-          <div class="relative h-64 bg-slate-50 p-2 rounded-xl border border-slate-200">
-            <canvas id="annual-summary-chart"></canvas>
-          </div>
-        </div>
-
-        <!-- Month by Month Table -->
-        <div class="overflow-x-auto max-md:w-full">
-          <table class="w-full min-w-[600px]  text-xs text-left">
-            <thead class="bg-slate-100 text-slate-600 font-bold border-b border-slate-200">
-              <tr>
-                <th class="py-2 px-2.5">Month</th>
-                <th class="py-2 px-2.5 text-right">Income (₹)</th>
-                <th class="py-2 px-2.5 text-right">Expense (₹)</th>
-                <th class="py-2 px-2.5 text-right">Net Profit (₹)</th>
-              </tr>
-            </thead>
-            <tbody id="rep-monthly-table-body" class="divide-y divide-slate-100 font-medium">
-              <!-- Populated dynamically -->
-            </tbody>
-          </table>
-        </div>
-
-        <!-- Export CSV Button -->
-        <div class="mt-4 pt-3 border-t border-slate-100 flex justify-end">
-          <button id="btn-export-csv" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition active:scale-95 shadow-sm">
-            <span>📥</span> Download CSV Report
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 6: GITHUB AUTO-SAVE & BACKUP MANAGEMENT -->
-    <section id="tab-settings" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-5">
-        <div class="flex items-start justify-between">
-          <div>
-            <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
-              <span>🐙</span> GitHub `data.json` Auto-Save
-            </h2>
-            <p class="text-xs text-slate-500">Every save directly updates `data.json` in your GitHub repository (no localStorage needed)</p>
-          </div>
-          <span id="github-status-badge" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200 whitespace-nowrap">
-            Not Connected
-          </span>
-        </div>
-
-        <!-- GitHub Configuration Form -->
-        <form id="form-github-config" onsubmit="saveAndTestGitHubConfig(event)" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
-          <div class="grid grid-cols-2 gap-3 max-md:grid-cols-1">
-            <div>
-              <label for="gh-owner" class="block text-xs font-semibold text-slate-700 mb-1">GitHub Username *</label>
-              <input type="text" id="gh-owner" required value="hemal43" placeholder="e.g. hemal43" class="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white font-mono">
-            </div>
-            <div>
-              <label for="gh-repo" class="block text-xs font-semibold text-slate-700 mb-1">Repository Name *</label>
-              <input type="text" id="gh-repo" required placeholder="e.g. Rent-Manager" class="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white font-mono">
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3 max-md:grid-cols-1">
-            <div>
-              <label for="gh-branch" class="block text-xs font-semibold text-slate-700 mb-1">Branch *</label>
-              <input type="text" id="gh-branch" required value="main" placeholder="main" class="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white font-mono">
-            </div>
-            <div>
-              <label for="gh-path" class="block text-xs font-semibold text-slate-700 mb-1">JSON File Path *</label>
-              <input type="text" id="gh-path" required value="data.json" placeholder="data.json" class="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white font-mono">
-            </div>
-          </div>
-
-          <div>
-            <label for="gh-token" class="block text-xs font-semibold text-slate-700 mb-1">GitHub Personal Access Token (PAT) *</label>
-            <input type="password" id="gh-token" required placeholder="ghp_xxxxxxxxxxxx or github_pat_xxxx" class="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white font-mono">
-            <p class="text-[10px] text-slate-500 mt-1">Stored only in this browser to authorize direct commits to `data.json`.</p>
-          </div>
-
-          <div class="flex gap-2 pt-1 max-md:flex-col max-md:gap-2">
-            <button type="submit" class="flex-1 py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition active:scale-95 shadow-sm cursor-pointer">
-              🔗 Save & Connect GitHub
-            </button>
-            <button type="button" onclick="syncNowToGitHub()" class="py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition active:scale-95 shadow-sm cursor-pointer">
-              🔄 Push Now
-            </button>
-          </div>
-        </form>
-
-        <!-- Quick Guide to Generate GitHub Token -->
-        <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3.5 text-xs text-indigo-900 space-y-1.5">
-          <p class="font-bold">📝 How to get a GitHub Token (30 Seconds):</p>
-          <ol class="list-decimal list-inside space-y-1 text-[11px] text-indigo-800">
-            <li>Open GitHub &gt; <strong>Settings &gt; Developer settings &gt; Personal access tokens &gt; Tokens (classic)</strong>.</li>
-            <li>Click <strong>Generate new token (classic)</strong>, select the <strong>repo</strong> checkbox, and generate.</li>
-            <li>Paste the token above and click <strong>Save & Connect GitHub</strong>.</li>
-            <li>Every new entry, edit, or delete will now update <strong>data.json</strong> directly on GitHub—Private Window and all devices will stay in sync!</li>
-          </ol>
-        </div>
-
-        <!-- Live Data Summary Stats -->
-        <div class="grid grid-cols-4 gap-2 text-center text-xs">
-          <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-            <span class="text-[10px] text-slate-500 block">Property</span>
-            <span id="stat-props-count" class="font-extrabold text-slate-800 text-sm">4</span>
-          </div>
-          <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-            <span class="text-[10px] text-slate-500 block">Tenant</span>
-            <span id="stat-tenants-count" class="font-extrabold text-slate-800 text-sm">3</span>
-          </div>
-          <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-            <span class="text-[10px] text-slate-500 block">Entries</span>
-            <span id="stat-txs-count" class="font-extrabold text-slate-800 text-sm">7</span>
-          </div>
-          <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-            <span class="text-[10px] text-slate-500 block">Partners</span>
-            <span id="stat-partners-count" class="font-extrabold text-slate-800 text-sm">2</span>
-          </div>
-        </div>
-
-        <!-- File Operations -->
-        <div class="space-y-3 pt-2 border-t border-slate-100">
-          <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Backup & Export Operations:</h3>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <button id="btn-backup-json" type="button" onclick="downloadDataJsonFile()" class="py-3 px-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition active:scale-95 cursor-pointer">
-              <span>⬇️</span> Download `data.json`
-            </button>
-            <label for="input-restore-json" class="py-3 px-4 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-xl text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition active:scale-95 text-center">
-              <span>⬆️</span> Restore Data from JSON File
-              <input type="file" id="input-restore-json" accept=".json" class="hidden">
-            </label>
-          </div>
-          <button id="btn-copy-json" type="button" onclick="copyJsonToClipboard()" class="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition active:scale-95 cursor-pointer">
-            <span>📋</span> Copy JSON Data (Clipboard)
-          </button>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-            <button id="btn-print-full-summary" type="button" class="py-3 px-4 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition active:scale-95">
-              <span>🖨️</span> Print Full Report / PDF
-            </button>
-            <button id="btn-export-csv-settings" type="button" class="py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition active:scale-95">
-              <span>📥</span> Download Excel / CSV
-            </button>
-          </div>
-        </div>
-
-        <!-- Reset to Clean State -->
-        <div class="pt-4 border-t border-slate-100 flex items-center justify-between max-md:flex-col max-md:gap-2">
-          <div>
-            <p class="text-xs font-bold text-slate-800">Reset to Default Data</p>
-            <p class="text-[11px] text-slate-500">Reload original baseline records into the portal</p>
-          </div>
-          <button id="btn-reset-sample-data" class="text-xs bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-lg font-bold transition">
-            Reset Data
-          </button>
-        </div>
-      </div>
-    </section>
 
   </main>
-
-  <!-- Bottom sticky bar removed; all items moved to Hamburger Drawer Menu -->
 
   <!-- ==================== MODALS ==================== -->
 
@@ -977,6 +557,10 @@
             <span class="text-slate-500">Payment Mode:</span>
             <span id="receipt-mode" class="font-semibold text-slate-700">-</span>
           </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">Security Deposit:</span>
+            <span id="receipt-deposit" class="font-semibold text-slate-800">₹0</span>
+          </div>
           <div class="flex justify-between pt-2 border-t border-indigo-100 text-sm">
             <span class="font-bold text-slate-700">Total Paid Amount:</span>
             <span id="receipt-amount" class="font-extrabold text-emerald-600">₹0</span>
@@ -1006,6 +590,6 @@
   </div>
 
   <!-- APPLICATION LOGIC -->
-  <script src="app.js?v=10.0"></script>
+  <script src="app.js?v=12.0"></script>
 </body>
 </html>

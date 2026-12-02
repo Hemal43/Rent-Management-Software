@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Rent Manager - Partners & Owner</title>
+  <!-- Google Fonts: Roboto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#4f46e5',
+              600: '#4338ca',
+              700: '#3730a3',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="h-full flex flex-col text-slate-800 bg-slate-100">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col space-y-2 pointer-events-none"></div>
+
+  <!-- Top Header with Hamburger Menu Button (v25.0) -->
+  <header class="bg-indigo-700 text-white shadow-md sticky top-0 z-30 flex-none">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <button id="btn-open-drawer" type="button" onclick="openDrawerMenu()" aria-label="Open Menu" class="w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center backdrop-blur text-white transition active:scale-95 shadow-sm cursor-pointer">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+        <div>
+          <h1 class="text-lg font-bold tracking-tight flex items-center gap-1.5">
+            Rent Manager
+          
+          </h1>
+          <p class="text-xs text-indigo-200">Rent & Property Management System</p>
+        </div>
+      </div>
+      <!-- Right header area clean (Removed Home button as requested) -->
+      <div></div>
+    </div>
+  </header>
+
+  <!-- Slide-Out Hamburger Navigation Drawer (Multi-Page Links) -->
+  <div id="drawer-backdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 hidden flex">
+    <aside id="drawer-panel" class="bg-white w-72 max-w-[82vw] h-full shadow-2xl flex flex-col justify-between overflow-y-auto">
+      <div>
+        <!-- Drawer Header -->
+        <div class="bg-gradient-to-br from-indigo-700 via-indigo-600 to-indigo-800 p-5 text-white flex items-center justify-between">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center text-xl font-bold shadow-inner">
+              🏢
+            </div>
+            <div>
+              <h2 class="font-bold text-base leading-tight">Rent Manager</h2>
+              <p class="text-[11px] text-indigo-200">Menu & Settings</p>
+            </div>
+          </div>
+          <button id="btn-close-drawer" type="button" onclick="closeDrawerMenu()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold text-base transition">
+            ✕
+          </button>
+        </div>
+
+        <!-- Drawer Menu Links (Each link loads its own page!) -->
+        <nav class="p-3 space-y-1.5">
+          <p class="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Navigation</p>
+          <a href="index.html" class="w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
+            <span class="text-lg">🏠</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="entries.html" class="w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
+            <span class="text-lg">📋</span>
+            <span>All Entries</span>
+          </a>
+          <a href="entry.html" class="w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
+            <span class="text-lg">➕</span>
+            <span>Add Entry</span>
+          </a>
+          <a href="properties.html" class="w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
+            <span class="text-lg">🏢</span>
+            <span>Property (Properties)</span>
+          </a>
+          <a href="tenants.html" class="w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
+            <span class="text-lg">👥</span>
+            <span>Tenant (Tenants)</span>
+          </a>
+          <a href="partners.html" class="w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-bold transition bg-indigo-50 text-indigo-700">
+            <span class="text-lg">🤝</span>
+            <span>Partners & Owner</span>
+          </a>
+          <a href="reports.html" class="w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
+            <span class="text-lg">📊</span>
+            <span>Annual Reports</span>
+          </a>
+
+          <div class="pt-2 mt-2 border-t border-slate-100">
+            <p class="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Data & File Settings</p>
+            <a id="btn-header-sync" href="settings.html" class="w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
+              <span class="text-lg">📦</span>
+              <span>GitHub Sync & Backup</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Quick JSON Download Footer inside Drawer -->
+      <div class="p-4 border-t border-slate-100 bg-slate-50 space-y-2">
+        <button type="button" onclick="downloadDataJsonFile()" class="w-full py-2.5 px-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition cursor-pointer">
+          <span>⬇️</span> Save `data.json`
+        </button>
+        <p class="text-[10px] text-center text-slate-400">Click outside to close menu</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Main Scrollable App Container -->
+  <main class="flex-1 overflow-y-auto pb-8 max-w-3xl w-full mx-auto p-4 space-y-4">
+
+    <!-- TAB: PARTNERS & OWNER (Partners & Owner Management v5.0) -->
+    <section id="tab-partners" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-bold text-slate-800">Partners & Owner Management</h2>
+          <p class="text-xs text-slate-500">Owner profile and partner profit breakdown</p>
+        </div>
+        <button id="btn-open-add-partner" type="button" onclick="openAddPartner()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 transition cursor-pointer">
+          <span>+ Add Partner</span>
+        </button>
+      </div>
+
+      <!-- 100% Self-Owned Properties Owner Card (v5.0) -->
+      <div id="owner-profile-container">
+        <!-- Rendered dynamically in renderPartners() -->
+      </div>
+
+      <!-- Partners Section Header -->
+      <div class="pt-1">
+        <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+          <span>🤝</span> Other Partners Directory
+        </h3>
+      </div>
+
+      <!-- Partners Cards Container -->
+      <div id="partners-card-list" class="space-y-3">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Modal: Edit Owner Profile -->
+  <div id="modal-owner" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+        <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+          <span>👑</span> Primary Owner Profile
+        </h3>
+        <button id="btn-close-owner-modal" class="text-slate-400 hover:text-slate-600 text-lg font-bold p-1">✕</button>
+      </div>
+      <form id="form-owner" class="space-y-3">
+        <div>
+          <label for="owner-name-input" class="block text-xs font-semibold text-slate-700 mb-1">Owner Name *</label>
+          <input type="text" id="owner-name-input" required placeholder="e.g., Jagdishbhai Dudhat" class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-medium">
+        </div>
+        <div>
+          <label for="owner-mobile-input" class="block text-xs font-semibold text-slate-700 mb-1">Mobile Number *</label>
+          <input type="tel" id="owner-mobile-input" required placeholder="9825123456" class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-medium">
+        </div>
+        <div class="bg-indigo-50/70 p-3 rounded-xl border border-indigo-100 text-xs text-indigo-900 leading-relaxed">
+          💡 All 100% self-owned property income, expenses, and partnership shares are automatically calculated under this owner profile.
+        </div>
+        <button type="submit" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm transition shadow-md shadow-indigo-600/20">
+          Save Owner Profile
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Partner -->
+  <div id="modal-partner" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+        <h3 id="modal-partner-title" class="text-base font-bold text-slate-800">Add New Partner</h3>
+        <button id="btn-close-partner-modal" type="button" onclick="document.getElementById('modal-partner').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 text-lg font-bold p-1">✕</button>
+      </div>
+      <form id="form-partner" onsubmit="handlePartnerFormSubmit(event)" class="space-y-3">
+        <input type="hidden" id="partner-edit-id" value="">
+        <div>
+          <label for="partner-name" class="block text-xs font-semibold text-slate-700 mb-1">Partner Name *</label>
+          <input type="text" id="partner-name" required placeholder="e.g., Vinubhai Dudhat" class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-300 bg-white">
+        </div>
+        <div>
+          <label for="partner-mobile" class="block text-xs font-semibold text-slate-700 mb-1">Mobile Number *</label>
+          <input type="tel" id="partner-mobile" required placeholder="9898234567" class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-300 bg-white">
+        </div>
+        <button type="submit" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm transition shadow-md shadow-indigo-600/20">
+          Save Partner
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Property -->
+  <div id="modal-property" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+        <h3 id="modal-property-title" class="text-base font-bold text-slate-800">Add New Property</h3>
+        <button id="btn-close-property-modal" class="text-slate-400 hover:text-slate-600 text-lg font-bold p-1">✕</button>
+      </div>
+      <form id="form-property" class="space-y-3">
+        <input type="hidden" id="prop-edit-id" value="">
+        <div>
+          <label for="prop-name" class="block text-xs font-semibold text-slate-700 mb-1">Property Name *</label>
+          <input type="text" id="prop-name" required placeholder="e.g., B18, Divya Shakti Society" class="w-full text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white">
+        </div>
+        <div>
+          <label for="prop-type" class="block text-xs font-semibold text-slate-700 mb-1">Property Type</label>
+          <select id="prop-type" class="w-full text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white">
+            <option value="Flat / Apartment">Flat / Apartment</option>
+            <option value="Shop / Commercial">Shop / Commercial</option>
+            <option value="House / Tenement">House / Tenement</option>
+            <option value="Office">Office</option>
+          </select>
+        </div>
+        <div>
+          <label for="prop-address" class="block text-xs font-semibold text-slate-700 mb-1">Address *</label>
+          <textarea id="prop-address" required rows="2" placeholder="Enter complete property address..." class="w-full text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white"></textarea>
+        </div>
+
+        <!-- Optional Partnership Checkbox & Section -->
+        <div class="bg-indigo-50/60 p-3.5 rounded-xl border border-indigo-100 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label for="prop-has-partnership" class="flex items-center space-x-2.5 cursor-pointer select-none">
+              <input type="checkbox" id="prop-has-partnership" class="w-4 h-4 text-indigo-600 rounded border-slate-300 focus:ring-indigo-500 cursor-pointer">
+              <span class="text-xs font-bold text-indigo-950">Is this a Partnership Property?</span>
+            </label>
+            <span id="prop-partnership-status-badge" class="text-[10px] font-semibold text-slate-500 bg-white/80 px-2 py-0.5 rounded-md border border-slate-200">Self-Owned (100%)</span>
+          </div>
+
+          <!-- Dynamic Partnership Ratio Fields with Partner Dropdowns (v4.0) -->
+          <div id="prop-partnership-fields-container" class="hidden pt-2 border-t border-indigo-100/80 space-y-2">
+            <div class="flex items-center justify-between">
+              <p class="text-[11px] text-indigo-700 font-semibold">Partnership Split Ratio:</p>
+              <button type="button" onclick="openAddPartner()" class="text-[10px] text-indigo-600 font-bold hover:underline">+ Add Partner</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="prop-p1-select" class="block text-[11px] text-slate-600 mb-0.5">Select Partner 1</label>
+                <select id="prop-p1-select" class="w-full text-xs px-2 py-1.5 rounded-lg border border-slate-300 bg-white font-medium">
+                  <!-- Populated dynamically from appData.partners -->
+                </select>
+                <div class="mt-1 flex items-center">
+                  <input type="number" id="prop-p1-share" value="50" min="0" max="100" class="w-16 text-xs px-2 py-1 rounded border border-slate-300 font-bold text-indigo-600">
+                  <span class="text-xs ml-1 font-bold text-slate-500">%</span>
+                </div>
+              </div>
+              <div>
+                <label for="prop-p2-select" class="block text-[11px] text-slate-600 mb-0.5">Select Partner 2</label>
+                <select id="prop-p2-select" class="w-full text-xs px-2 py-1.5 rounded-lg border border-slate-300 bg-white font-medium">
+                  <!-- Populated dynamically from appData.partners -->
+                </select>
+                <div class="mt-1 flex items-center">
+                  <input type="number" id="prop-p2-share" value="50" min="0" max="100" class="w-16 text-xs px-2 py-1 rounded border border-slate-300 font-bold text-indigo-600">
+                  <span class="text-xs ml-1 font-bold text-slate-500">%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button type="submit" class="flex-1 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm transition shadow-sm">
+            Save Property
+          </button>
+          <button type="button" id="btn-modal-delete-property" class="hidden px-4 py-3 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-bold rounded-xl text-sm transition">
+            🗑️ Delete
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Tenant -->
+  <div id="modal-tenant" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+        <h3 id="modal-tenant-title" class="text-base font-bold text-slate-800">Add New Tenant</h3>
+        <button id="btn-close-tenant-modal" class="text-slate-400 hover:text-slate-600 text-lg font-bold p-1">✕</button>
+      </div>
+
+      <form id="form-tenant" class="space-y-3">
+        <input type="hidden" id="tenant-edit-id" value="">
+
+        <!-- Photo Section: Upload / Camera / Avatar Preview -->
+        <div class="flex items-center space-x-4 bg-slate-50 p-3 rounded-xl border border-slate-200">
+          <div class="relative group">
+            <div id="tenant-photo-preview" class="w-16 h-16 rounded-full bg-indigo-100 border-2 border-indigo-500 overflow-hidden flex items-center justify-center text-2xl font-bold text-indigo-600 shadow-inner">
+              👤
+            </div>
+            <input type="hidden" id="tenant-photo-data" value="">
+          </div>
+          <div class="flex-1">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tenant Photo</label>
+            <input type="file" id="tenant-photo-input" accept="image/*" class="text-xs text-slate-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 cursor-pointer">
+            <p class="text-[10px] text-slate-400 mt-1">Select photo from gallery or camera</p>
+          </div>
+        </div>
+
+        <div>
+          <label for="tenant-name" class="block text-xs font-semibold text-slate-700 mb-1">Tenant Full Name *</label>
+          <input type="text" id="tenant-name" required placeholder="e.g., Pareshbhai Rakholiya" class="w-full text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white">
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="tenant-mobile" class="block text-xs font-semibold text-slate-700 mb-1">Mobile Number *</label>
+            <input type="tel" id="tenant-mobile" required placeholder="9876543210" class="w-full text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white">
+          </div>
+          <div>
+            <label for="tenant-property-id" class="block text-xs font-semibold text-slate-700 mb-1">Assign Property *</label>
+            <select id="tenant-property-id" required class="w-full text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="tenant-address" class="block text-xs font-semibold text-slate-700 mb-1">Permanent Address *</label>
+          <textarea id="tenant-address" required rows="2" placeholder="Enter permanent address..." class="w-full text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white"></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="tenant-rent" class="block text-xs font-semibold text-slate-700 mb-1">Monthly Rent (₹) *</label>
+            <input type="number" id="tenant-rent" required min="0" placeholder="15000" class="w-full text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold">
+          </div>
+          <div>
+            <label for="tenant-deposit" class="block text-xs font-semibold text-slate-700 mb-1">Security Deposit (₹)</label>
+            <input type="number" id="tenant-deposit" min="0" placeholder="30000" class="w-full text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="tenant-start-date" class="block text-xs font-semibold text-slate-700 mb-1">Lease Start Date</label>
+            <input type="date" id="tenant-start-date" class="w-full text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white">
+          </div>
+          <div>
+            <label for="tenant-id-proof" class="block text-xs font-semibold text-slate-700 mb-1">Aadhaar / ID Number</label>
+            <input type="text" id="tenant-id-proof" placeholder="XXXX-XXXX-XXXX" class="w-full text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white">
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm transition">
+          Save Tenant
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: View Tenant Full Profile Card -->
+  <div id="modal-view-tenant" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+        <h3 class="text-base font-bold text-slate-800">Tenant Profile Card</h3>
+        <button id="btn-close-view-tenant" class="text-slate-400 hover:text-slate-600 text-lg font-bold p-1">✕</button>
+      </div>
+
+      <div class="text-center space-y-2">
+        <div id="view-tenant-avatar" class="w-24 h-24 rounded-full mx-auto bg-indigo-100 border-4 border-indigo-500 overflow-hidden flex items-center justify-center text-4xl shadow-md">
+          👤
+        </div>
+        <div>
+          <h4 id="view-tenant-name" class="text-lg font-bold text-slate-900">Tenant Name</h4>
+          <p id="view-tenant-property" class="text-xs text-indigo-600 font-semibold">Property Name</p>
+        </div>
+      </div>
+
+      <div class="space-y-2.5 text-xs bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+        <div class="flex justify-between items-center py-1 border-b border-slate-200/60">
+          <span class="text-slate-500">Mobile Number:</span>
+          <span id="view-tenant-mobile" class="font-bold text-slate-800">9876543210</span>
+        </div>
+        <div class="flex justify-between items-center py-1 border-b border-slate-200/60">
+          <span class="text-slate-500">Monthly Rent:</span>
+          <span id="view-tenant-rent" class="font-bold text-emerald-600">₹15,000</span>
+        </div>
+        <div class="flex justify-between items-center py-1 border-b border-slate-200/60">
+          <span class="text-slate-500">Security Deposit:</span>
+          <span id="view-tenant-deposit" class="font-bold text-slate-800">₹30,000</span>
+        </div>
+        <div class="flex justify-between items-center py-1 border-b border-slate-200/60">
+          <span class="text-slate-500">Start Date:</span>
+          <span id="view-tenant-start-date" class="font-bold text-slate-800">01/01/2026</span>
+        </div>
+        <div class="flex justify-between items-center py-1 border-b border-slate-200/60">
+          <span class="text-slate-500">ID Proof:</span>
+          <span id="view-tenant-id-proof" class="font-bold text-slate-800">-</span>
+        </div>
+        <div class="pt-1">
+          <span class="text-slate-500 block mb-0.5">Permanent Address:</span>
+          <p id="view-tenant-address" class="text-slate-700 font-medium leading-relaxed bg-white p-2 rounded border border-slate-200">-</p>
+        </div>
+      </div>
+
+      <!-- Call & WhatsApp Action Buttons -->
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <a id="btn-view-call" href="#" class="py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition">
+          <span>📞</span> Call Now
+        </a>
+        <a id="btn-view-whatsapp" href="#" target="_blank" class="py-2.5 bg-green-600 hover:bg-green-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition">
+          <span>💬</span> WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirm Delete Property -->
+  <div id="modal-confirm-delete-property" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4 text-center">
+      <div class="w-14 h-14 mx-auto rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-2xl font-bold">
+        🗑️
+      </div>
+      <div>
+        <h3 class="text-base font-bold text-slate-900">Delete Property?</h3>
+        <p id="confirm-delete-prop-desc" class="text-xs text-slate-500 mt-1 leading-relaxed">
+          Are you sure you want to delete this property?
+        </p>
+        <p id="confirm-delete-prop-warning" class="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-2 mt-2 hidden">
+          ⚠️ Any tenant assigned to this property will also be removed.
+        </p>
+      </div>
+      <input type="hidden" id="delete-target-prop-id" value="">
+      <div class="grid grid-cols-2 gap-2 pt-2">
+        <button type="button" id="btn-cancel-delete-prop" class="py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition">
+          Cancel
+        </button>
+        <button type="button" id="btn-confirm-delete-prop" class="py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold transition shadow-sm">
+          Yes, Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Rent Receipt -->
+  <div id="modal-receipt" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+        <h3 class="text-base font-bold text-slate-800 flex items-center gap-1.5">
+          <span>🧾</span> Rent Payment Receipt
+        </h3>
+        <button id="btn-close-receipt" class="text-slate-400 hover:text-slate-600 text-lg font-bold p-1">✕</button>
+      </div>
+
+      <div id="receipt-print-area" class="border-2 border-dashed border-indigo-200 rounded-xl p-4 bg-indigo-50/30 space-y-3 text-xs">
+        <div class="text-center border-b border-indigo-100 pb-2">
+          <p class="text-sm font-bold text-indigo-800">🏢 Rent Manager - Official Receipt</p>
+          <p id="receipt-id-date" class="text-[11px] text-slate-500 mt-0.5">Receipt No: #TX-101 | Date: 02/11/2026</p>
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex justify-between">
+            <span class="text-slate-500">Property:</span>
+            <span id="receipt-prop" class="font-bold text-slate-800">-</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">Tenant Name:</span>
+            <span id="receipt-tenant" class="font-bold text-slate-800">-</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">Rent Month:</span>
+            <span id="receipt-month" class="font-bold text-indigo-700">-</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">Payment Mode:</span>
+            <span id="receipt-mode" class="font-semibold text-slate-700">-</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">Security Deposit:</span>
+            <span id="receipt-deposit" class="font-semibold text-slate-800">₹0</span>
+          </div>
+          <div class="flex justify-between pt-2 border-t border-indigo-100 text-sm">
+            <span class="font-bold text-slate-700">Total Paid Amount:</span>
+            <span id="receipt-amount" class="font-extrabold text-emerald-600">₹0</span>
+          </div>
+          <div class="flex justify-between text-[11px] text-slate-500 pt-1">
+            <span id="receipt-split-info">Partnership Split: -</span>
+          </div>
+        </div>
+      </div>
+
+      <input type="hidden" id="current-receipt-tx-id" value="">
+      <div class="space-y-2 pt-1">
+        <!-- Primary Button: Generate & Share/Download High-Res Image Receipt for WhatsApp -->
+        <button id="btn-share-receipt-image" type="button" onclick="shareOrDownloadReceiptImage()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20 transition active:scale-95 cursor-pointer">
+          <span>🖼️</span> Download Receipt Image / Share on WhatsApp
+        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-print-receipt" type="button" onclick="printSingleReceiptPDF()" class="py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer">
+            <span>📄</span> Save PDF / Print
+          </button>
+          <a id="btn-whatsapp-receipt" href="#" target="_blank" class="py-2.5 bg-green-600 hover:bg-green-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95">
+            <span>💬</span> WhatsApp Message
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION LOGIC -->
+  <script src="app.js?v=12.0"></script>
+</body>
+</html>

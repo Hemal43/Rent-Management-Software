@@ -9,14 +9,14 @@
       "properties": [
             {
                   "id": "prop-1794154551493",
-                  "name": "B18, Divya Shakti Society",
+                  "name": "B18, Divya Shakti Society, Ground Floor",
                   "type": "House / Tenement",
                   "address": "B18, Divya Shakti Society, Surat",
-                  "isPartnership": false,
+                  "isPartnership": true,
                   "p1Name": "Jagdishbhai Dudhat",
                   "p1Share": 100,
-                  "p2Name": "",
-                  "p2Share": 0
+                  "p2Name": "Vinubhai Dudhat",
+                  "p2Share": 50
             },
             {
                   "id": "prop-1794154582424",
@@ -88,13 +88,39 @@
                   "startDate": "2026-08-01",
                   "idProof": "",
                   "photo": ""
+            },
+            {
+                  "id": "ten-1796109523048",
+                  "propertyId": "prop-1794154796711",
+                  "name": "Bavaji",
+                  "mobile": "8000896306",
+                  "address": "Surat",
+                  "rent": 4000,
+                  "deposit": 10000,
+                  "startDate": "2026-08-01",
+                  "idProof": "",
+                  "photo": ""
             }
       ],
       "transactions": [
             {
-                  "id": "tx-1794193617001",
-                  "date": "2026-11-09",
+                  "id": "tx-1796110019555",
+                  "date": "2026-11-06",
                   "month": "2026-11",
+                  "type": "expense",
+                  "propertyId": "prop-1794154582424",
+                  "tenantId": null,
+                  "category": "Repairs",
+                  "amount": 5000,
+                  "p1Share": 2500,
+                  "p2Share": 2500,
+                  "paymentMode": "Cash",
+                  "remarks": ""
+            },
+            {
+                  "id": "tx-1796109700009",
+                  "date": "2026-09-18",
+                  "month": "2026-09",
                   "type": "expense",
                   "propertyId": "prop-1794154582424",
                   "tenantId": null,
@@ -102,7 +128,91 @@
                   "amount": 9660,
                   "p1Share": 4830,
                   "p2Share": 4830,
-                  "paymentMode": "UPI / GPay / Paytm",
+                  "paymentMode": "Cash",
+                  "remarks": ""
+            },
+            {
+                  "id": "tx-1796109614952",
+                  "date": "2026-11-10",
+                  "month": "2026-10",
+                  "type": "income",
+                  "propertyId": "prop-1794154796711",
+                  "tenantId": "ten-1796109523048",
+                  "category": "Rent",
+                  "amount": 4000,
+                  "p1Share": 2000,
+                  "p2Share": 2000,
+                  "paymentMode": "Cash",
+                  "remarks": ""
+            },
+            {
+                  "id": "tx-1796109598968",
+                  "date": "2026-10-10",
+                  "month": "2026-09",
+                  "type": "income",
+                  "propertyId": "prop-1794154796711",
+                  "tenantId": "ten-1796109523048",
+                  "category": "Rent",
+                  "amount": 4000,
+                  "p1Share": 2000,
+                  "p2Share": 2000,
+                  "paymentMode": "Cash",
+                  "remarks": ""
+            },
+            {
+                  "id": "tx-1796109574856",
+                  "date": "2026-09-10",
+                  "month": "2026-08",
+                  "type": "income",
+                  "propertyId": "prop-1794154796711",
+                  "tenantId": "ten-1796109523048",
+                  "category": "Rent",
+                  "amount": 4000,
+                  "p1Share": 2000,
+                  "p2Share": 2000,
+                  "paymentMode": "Cash",
+                  "remarks": ""
+            },
+            {
+                  "id": "tx-1796109406375",
+                  "date": "2026-11-10",
+                  "month": "2026-10",
+                  "type": "income",
+                  "propertyId": "prop-1794154743020",
+                  "tenantId": "ten-1794155388780",
+                  "category": "Rent",
+                  "amount": 7000,
+                  "p1Share": 3500,
+                  "p2Share": 3500,
+                  "paymentMode": "Cash",
+                  "remarks": ""
+            },
+            {
+                  "id": "tx-1796109386231",
+                  "date": "2026-10-10",
+                  "month": "2026-09",
+                  "type": "income",
+                  "propertyId": "prop-1794154743020",
+                  "tenantId": "ten-1794155388780",
+                  "category": "Rent",
+                  "amount": 7000,
+                  "p1Share": 3500,
+                  "p2Share": 3500,
+                  "paymentMode": "Cash",
+                  "remarks": ""
+            },
+            {
+                  "id": "tx-1796109342311",
+                  "date": "2026-09-10",
+                  "month": "2026-08",
+                  "type": "income",
+                  "propertyId": "prop-1794154743020",
+                  "tenantId": "ten-1794155388780",
+                  "category": "Rent",
+                  "amount": 7000,
+                  "p1Share": 3500,
+                  "p2Share": 3500,
+                  "paymentMode": "Cash",
                   "remarks": ""
             },
             {
@@ -215,15 +325,12 @@
     let chartInstance = null;
 
     const GH_CONFIG_KEY = 'rent_manager_gh_config_v1';
+    const DEFAULT_GH_TOKEN = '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';
+    const DEFAULT_GH_REPO = 'Rent-Management-Software';
 
     function getGitHubConfig() {
-      try {
-        const raw = localStorage.getItem(GH_CONFIG_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {}
-      // Auto-detect owner and repo if hosted on github.io
       let autoOwner = 'hemal43';
-      let autoRepo = '';
+      let autoRepo = DEFAULT_GH_REPO;
       try {
         if (window.location.hostname.endsWith('github.io')) {
           autoOwner = window.location.hostname.split('.')[0] || 'hemal43';
@@ -231,7 +338,22 @@
           if (parts.length > 0) autoRepo = parts[0];
         }
       } catch (e) {}
-      return { owner: autoOwner, repo: autoRepo, branch: 'main', path: 'data.json', token: '' };
+
+      try {
+        const raw = localStorage.getItem(GH_CONFIG_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            owner: parsed.owner || autoOwner,
+            repo: parsed.repo || autoRepo,
+            branch: parsed.branch || 'main',
+            path: parsed.path || 'data.json',
+            token: (parsed.token && parsed.token.trim()) ? parsed.token.trim() : DEFAULT_GH_TOKEN
+          };
+        }
+      } catch (e) {}
+
+      return { owner: autoOwner, repo: autoRepo, branch: 'main', path: 'data.json', token: DEFAULT_GH_TOKEN };
     }
 
     function updateGitHubBadge(connected) {
@@ -323,8 +445,19 @@
 
       syncPartnersWithProperties();
       populatePartnerDropdowns();
-      setupEntryFormDefaults();
-      renderDashboard();
+      if (document.getElementById('entry-property')) setupEntryFormDefaults();
+      if (document.getElementById('dash-recent-list')) renderDashboard();
+      if (document.getElementById('all-entries-list')) renderAllEntries();
+      if (document.getElementById('properties-card-list')) renderProperties();
+      if (document.getElementById('tenants-card-list')) renderTenants();
+      if (document.getElementById('partners-card-list')) renderPartners();
+      if (document.getElementById('annual-summary-chart')) renderReports();
+      if (document.getElementById('stat-props-count')) {
+        document.getElementById('stat-props-count').textContent = appData.properties.length;
+        document.getElementById('stat-tenants-count').textContent = appData.tenants.length;
+        document.getElementById('stat-txs-count').textContent = appData.transactions.length;
+        document.getElementById('stat-partners-count').textContent = (appData.partners || []).length;
+      }
     }
 
     let ghSaveQueue = Promise.resolve();
@@ -395,7 +528,7 @@
 
     // Save handler: Directly pushes to GitHub data.json (no localStorage for data)
     function saveData() {
-      pushToGitHubDataJson(false);
+      return pushToGitHubDataJson(false);
     }
 
     window.saveAndTestGitHubConfig = async function(e) {
@@ -404,7 +537,7 @@
       const repo = document.getElementById('gh-repo').value.trim();
       const branch = document.getElementById('gh-branch').value.trim() || 'main';
       const path = document.getElementById('gh-path').value.trim() || 'data.json';
-      const token = document.getElementById('gh-token').value.trim();
+      const token = document.getElementById('gh-token').value.trim() || DEFAULT_GH_TOKEN;
 
       const cfg = { owner, repo, branch, path, token };
       try {
@@ -613,7 +746,7 @@
     function handlePropertyChangeInEntry() {
       const propId = document.getElementById('entry-property').value;
       const prop = appData.properties.find(p => p.id === propId);
-      const tenant = appData.tenants.find(t => t.propertyId === propId);
+      const tenant = appData.tenants.find(t => t.propertyId === propId && t.isActive !== false);
       const isIncome = document.getElementById('entry-type').value === 'income';
 
       const tenantBox = document.getElementById('entry-tenant-info-box');
@@ -868,6 +1001,7 @@
       }
 
       const list = document.getElementById('partners-card-list');
+      if (!list) return;
       if (!Array.isArray(appData.partners)) appData.partners = [];
 
       if (appData.partners.length === 0) {
@@ -1068,7 +1202,9 @@
     };
     // RENDER: Dashboard (All-Time Total & Partner-Wise Total Breakdown - v6.0)
     function renderDashboard() {
-      document.getElementById('dash-current-month-display').textContent = `All-Time Summary (${appData.transactions.length} Entries)`;
+      const dashDisplay = document.getElementById('dash-current-month-display');
+      if (!dashDisplay) return;
+      dashDisplay.textContent = `All-Time Summary (${appData.transactions.length} Entries)`;
 
       // Calculate ALL-TIME totals across all transactions
       let income = 0;
@@ -1090,7 +1226,7 @@
 
       // Occupancy badge
       const totalProps = appData.properties.length;
-      const occupiedProps = new Set(appData.tenants.map(t => t.propertyId)).size;
+      const occupiedProps = new Set(appData.tenants.filter(t => t.isActive !== false).map(t => t.propertyId)).size;
       document.getElementById('dash-occupancy-badge').textContent = `${occupiedProps}/${totalProps} Rented`;
 
       // Compute ALL-TIME Owner Breakdown (100% Self-Owned + Partnership Share - v7.0)
@@ -1117,9 +1253,10 @@
         `).join('');
       }
 
-      // All Transactions list on Home Page
+      // Recent Entries on Home Page (Newest added at top, rest below - NOT sorted by date)
       const recentList = document.getElementById('dash-recent-list');
-      const sortedTxs = [...appData.transactions].sort((a, b) => b.date.localeCompare(a.date));
+      if (!recentList) return;
+      const sortedTxs = appData.transactions.slice(0, 10);
 
       if (sortedTxs.length === 0) {
         recentList.innerHTML = `<p class="text-xs text-slate-400 py-4 text-center">No entries recorded yet</p>`;
@@ -1157,6 +1294,89 @@
     }
 
 
+
+    // RENDER: All Entries Page (entries.html - Newest added on top)
+    function renderAllEntries() {
+      const list = document.getElementById('all-entries-list');
+      if (!list) return;
+
+      const propFilter = document.getElementById('all-entries-prop-filter');
+      if (propFilter && propFilter.options.length <= 1) {
+        propFilter.innerHTML = '<option value="ALL">All Properties</option>' +
+          appData.properties.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+      }
+
+      const searchQ = (document.getElementById('all-entries-search')?.value || '').toLowerCase().trim();
+      const selectedProp = (propFilter && propFilter.value) ? propFilter.value : 'ALL';
+      const typeFilterEl = document.getElementById('all-entries-type-filter');
+      const selectedType = (typeFilterEl && typeFilterEl.value) ? typeFilterEl.value : 'ALL';
+
+      // Keep exact array order: newest added is at index 0 (top), older below
+      const filtered = appData.transactions.filter(t => {
+        if (selectedProp !== 'ALL' && t.propertyId !== selectedProp) return false;
+        if (selectedType !== 'ALL' && t.type !== selectedType) return false;
+        if (searchQ) {
+          const prop = appData.properties.find(p => p.id === t.propertyId);
+          const propName = prop ? prop.name.toLowerCase() : '';
+          const cat = (t.category || '').toLowerCase();
+          const rem = (t.remarks || '').toLowerCase();
+          const amt = String(t.amount || '');
+          if (!propName.includes(searchQ) && !cat.includes(searchQ) && !rem.includes(searchQ) && !t.date.includes(searchQ) && !amt.includes(searchQ)) {
+            return false;
+          }
+        }
+        return true;
+      });
+
+      let totInc = 0;
+      let totExp = 0;
+      filtered.forEach(t => {
+        if (t.type === 'income') totInc += (t.amount || 0);
+        else totExp += (t.amount || 0);
+      });
+
+      const countEl = document.getElementById('all-entries-count');
+      const incEl = document.getElementById('all-entries-income');
+      const expEl = document.getElementById('all-entries-expense');
+      if (countEl) countEl.textContent = filtered.length;
+      if (incEl) incEl.textContent = fmt(totInc);
+      if (expEl) expEl.textContent = fmt(totExp);
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<p class="text-xs text-slate-400 py-6 text-center">No matching entries found.</p>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(t => {
+        const prop = appData.properties.find(p => p.id === t.propertyId);
+        const propName = prop ? prop.name : 'Property';
+        const isInc = t.type === 'income';
+        return `
+          <div class="py-2.5 flex max-md:block items-center justify-between text-xs">
+            <div class="flex items-center space-x-2.5">
+              <div class="w-8 h-8 max-md:min-w-[32px] rounded-full ${isInc ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'} flex items-center justify-center font-bold text-sm">
+                ${isInc ? '₹' : '🧾'}
+              </div>
+              <div>
+                <p class="font-bold text-slate-800">${isInc ? 'Rent Received' : (t.category || 'Expense')} <span class="text-[11px] max-md:block font-normal text-slate-500">(${propName})</span></p>
+                <p class="text-[11px] text-slate-400">${t.date} • ${t.month} • ${t.paymentMode}${t.remarks ? ' • ' + t.remarks : ''}</p>
+              </div>
+            </div>
+            <div class="text-right max-md:justify-between max-md:ml-[40px] max-md:text-left flex items-center space-x-2">
+              <div>
+                <p class="font-bold text-sm ${isInc ? 'text-emerald-600' : 'text-rose-600'}">
+                  ${isInc ? '+' : '-'}${fmt(t.amount)}
+                </p>
+                <p class="text-[10px] text-slate-400">P1: ${fmt(t.p1Share)} | P2: ${fmt(t.p2Share)}</p>
+              </div>
+              ${isInc ? `<button onclick="openReceiptModal('${t.id}')" title="View Receipt" class="p-1.5 max-md:!ml-auto bg-indigo-50 text-indigo-600 hover:bg-indigo-100 rounded-lg text-xs font-bold transition">🧾</button>` : ''}
+              <button onclick="deleteTransaction('${t.id}')" title="Delete" class="p-1.5 bg-rose-50 text-rose-600 hover:bg-rose-100 rounded-lg text-xs font-bold transition">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     // Populate Partner Dropdowns across the App (Property Modal & Report Filter)
     function populatePartnerDropdowns() {
       syncPartnersWithProperties();
@@ -1190,15 +1410,16 @@
     // RENDER: Properties List
     function renderProperties() {
       const list = document.getElementById('properties-card-list');
+      if (!list) return;
       list.innerHTML = appData.properties.map(p => {
-        const tenant = appData.tenants.find(t => t.propertyId === p.id);
+        const tenant = appData.tenants.find(t => t.propertyId === p.id && t.isActive !== false);
         return `
           <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
             <div class="flex items-start justify-between max-md:block">
               <div>
                 <div class="flex items-center gap-2 max-md:block">
                   <h3 class="font-bold text-slate-800 text-sm">${p.name}</h3>
-                  <span class="text-[10px] font-semibold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full">${p.type}</span>
+                  
                 </div>
                 <p class="text-xs text-slate-500 mt-1">${p.address}</p>
               </div>
@@ -1250,78 +1471,160 @@
       }).join('');
     }
 
-    // RENDER: Tenants Directory
+    // Deactivate Tenant (Vacates assigned property & moves tenant to deactivated list)
+    window.deactivateTenant = function(tenId) {
+      const idx = appData.tenants.findIndex(t => t.id === tenId);
+      if (idx === -1) return;
+      appData.tenants[idx].isActive = false;
+      appData.tenants[idx].deactivatedDate = new Date().toISOString().slice(0, 10);
+      saveData();
+      renderTenants(document.getElementById('tenant-search-input')?.value || '');
+      if (document.getElementById('properties-card-list')) renderProperties();
+      if (document.getElementById('dash-recent-list')) renderDashboard();
+      showToast('Tenant deactivated! Assigned property is now Vacant.', 'success');
+    };
+
+    // Reactivate Tenant
+    window.reactivateTenant = function(tenId) {
+      const idx = appData.tenants.findIndex(t => t.id === tenId);
+      if (idx === -1) return;
+      appData.tenants[idx].isActive = true;
+      delete appData.tenants[idx].deactivatedDate;
+      saveData();
+      renderTenants(document.getElementById('tenant-search-input')?.value || '');
+      if (document.getElementById('properties-card-list')) renderProperties();
+      if (document.getElementById('dash-recent-list')) renderDashboard();
+      showToast('Tenant reactivated and assigned to property!', 'success');
+    };
+
+    // RENDER: Tenants Directory (Active List + Separate Deactivated List)
     function renderTenants(filterQuery = '') {
       const list = document.getElementById('tenants-card-list');
+      if (!list) return;
       const q = filterQuery.toLowerCase().trim();
 
-      const filtered = appData.tenants.filter(t => {
+      const matchesQuery = (t) => {
         if (!q) return true;
         const p = appData.properties.find(prop => prop.id === t.propertyId);
-        return t.name.toLowerCase().includes(q) || 
-               t.mobile.includes(q) || 
+        return t.name.toLowerCase().includes(q) ||
+               t.mobile.includes(q) ||
                (p && p.name.toLowerCase().includes(q));
-      });
+      };
 
-      if (filtered.length === 0) {
-        list.innerHTML = `<div class="bg-white p-6 rounded-2xl text-center text-xs text-slate-400">No tenants found.</div>`;
-        return;
+      const activeTenants = appData.tenants.filter(t => t.isActive !== false && matchesQuery(t));
+      const deactivatedTenants = appData.tenants.filter(t => t.isActive === false && matchesQuery(t));
+
+      if (activeTenants.length === 0) {
+        list.innerHTML = `<div class="bg-white p-6 rounded-2xl text-center text-xs text-slate-400">No active tenants found.</div>`;
+      } else {
+        list.innerHTML = activeTenants.map(t => {
+          const prop = appData.properties.find(p => p.id === t.propertyId);
+          const propName = prop ? prop.name : 'Other Property';
+          return `
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+              <div class="flex items-start justify-between max-md:block">
+                <div class="flex items-center space-x-3 max-md:mb-[12px]">
+                  <div class="w-14 h-14 rounded-full bg-indigo-100 border-2 border-indigo-500 overflow-hidden flex items-center justify-center font-bold text-indigo-700 text-xl shadow-sm">
+                    ${t.photo ? `<img src="${t.photo}" class="w-full h-full object-cover">` : '👤'}
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-slate-800 text-sm flex items-center gap-1.5">
+                      ${t.name}
+                    </h3>
+                    <p class="text-xs text-indigo-600 font-semibold flex items-center gap-1 mt-0.5">
+                      <span>🏢</span> ${propName}
+                    </p>
+                    <p class="text-xs text-slate-500 flex items-center gap-1 mt-0.5">
+                      <span>📞</span> ${t.mobile}
+                    </p>
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+                  ${fmt(t.rent)}/mo
+                </span>
+              </div>
+
+              <!-- Address Strip -->
+              <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 text-xs">
+                <span class="text-slate-400 text-[10px] block">Permanent Address:</span>
+                <p class="text-slate-700 font-medium leading-relaxed">${t.address}</p>
+              </div>
+
+              <!-- Action buttons -->
+              <div class="grid grid-cols-6 gap-1.5 pt-2 border-t border-slate-100 text-[11px] max-md:grid-cols-3">
+                <button onclick="viewTenantModal('${t.id}')" class="py-1.5 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 font-semibold rounded-lg text-center transition">
+                  Card
+                </button>
+                <a href="tel:${t.mobile}" class="py-1.5 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold rounded-lg text-center transition">
+                  📞 Call
+                </a>
+                <a href="https://wa.me/91${t.mobile}?text=${encodeURIComponent('Hello ' + t.name + ', reminder to pay your monthly rent of ' + fmt(t.rent) + ' for ' + propName + '. Thank you!')}" target="_blank" class="py-1.5 bg-amber-50 text-amber-800 hover:bg-amber-100 font-semibold rounded-lg text-center transition">
+                  🔔 Remind
+                </a>
+                <button onclick="editTenantModal('${t.id}')" class="py-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200 font-semibold rounded-lg text-center transition">
+                  Edit
+                </button>
+                <button onclick="deactivateTenant('${t.id}')" title="Deactivate & Vacate Property" class="py-1.5 bg-orange-50 text-orange-700 hover:bg-orange-100 font-semibold rounded-lg text-center transition">
+                  ⏸️ Deactivate
+                </button>
+                <button onclick="deleteTenant('${t.id}')" class="py-1.5 bg-rose-50 text-rose-600 hover:bg-rose-100 font-semibold rounded-lg text-center transition">
+                  🗑️
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
       }
 
-      list.innerHTML = filtered.map(t => {
-        const prop = appData.properties.find(p => p.id === t.propertyId);
-        const propName = prop ? prop.name : 'Other Property';
-        return `
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
-            <div class="flex items-start justify-between max-md:block">
-              <div class="flex items-center space-x-3 max-md:mb-[12px]">
-                <div class="w-14 h-14 rounded-full bg-indigo-100 border-2 border-indigo-500 overflow-hidden flex items-center justify-center font-bold text-indigo-700 text-xl shadow-sm">
-                  ${t.photo ? `<img src="${t.photo}" class="w-full h-full object-cover">` : '👤'}
+      // Render Deactivated Tenants List separately
+      const deactSection = document.getElementById('deactivated-tenants-section');
+      const deactList = document.getElementById('deactivated-tenants-list');
+      const deactCount = document.getElementById('deactivated-tenants-count');
+      if (deactSection && deactList) {
+        if (deactivatedTenants.length === 0) {
+          deactSection.classList.add('hidden');
+        } else {
+          deactSection.classList.remove('hidden');
+          if (deactCount) deactCount.textContent = deactivatedTenants.length;
+          deactList.innerHTML = deactivatedTenants.map(t => {
+            const prop = appData.properties.find(p => p.id === t.propertyId);
+            const propName = prop ? prop.name : 'Other Property';
+            return `
+              <div class="bg-slate-50/90 rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2.5 opacity-90">
+                <div class="flex items-start justify-between max-md:block">
+                  <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 rounded-full bg-slate-200 border-2 border-slate-400 overflow-hidden flex items-center justify-center font-bold text-slate-600 text-lg">
+                      ${t.photo ? `<img src="${t.photo}" class="w-full h-full object-cover grayscale">` : '👤'}
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <h4 class="font-bold text-slate-700 text-sm">${t.name}</h4>
+                        <span class="text-[10px] font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full">Deactivated</span>
+                      </div>
+                      <p class="text-xs text-slate-500 mt-0.5">🏢 Past Property: ${propName}</p>
+                      <p class="text-xs text-slate-500 mt-0.5">📞 ${t.mobile}${t.deactivatedDate ? ' • Vacated: ' + t.deactivatedDate : ''}</p>
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <h3 class="font-bold text-slate-800 text-sm flex items-center gap-1.5">
-                    ${t.name}
-                  </h3>
-                  <p class="text-xs text-indigo-600 font-semibold flex items-center gap-1 mt-0.5">
-                    <span>🏢</span> ${propName}
-                  </p>
-                  <p class="text-xs text-slate-500 flex items-center gap-1 mt-0.5">
-                    <span>📞</span> ${t.mobile}
-                  </p>
+                <div class="grid grid-cols-4 gap-1.5 pt-2 border-t border-slate-200 text-[11px]">
+                  <button onclick="viewTenantModal('${t.id}')" class="py-1.5 bg-white text-indigo-700 border border-slate-200 hover:bg-indigo-50 font-semibold rounded-lg text-center transition">
+                    Card
+                  </button>
+                  <button onclick="reactivateTenant('${t.id}')" class="py-1.5 bg-emerald-600 text-white hover:bg-emerald-700 font-semibold rounded-lg text-center transition">
+                    ✅ Reactivate
+                  </button>
+                  <button onclick="editTenantModal('${t.id}')" class="py-1.5 bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 font-semibold rounded-lg text-center transition">
+                    Edit
+                  </button>
+                  <button onclick="deleteTenant('${t.id}')" class="py-1.5 bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100 font-semibold rounded-lg text-center transition">
+                    🗑️ Delete
+                  </button>
                 </div>
               </div>
-              <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
-                ${fmt(t.rent)}/mo
-              </span>
-            </div>
-
-            <!-- Address Strip -->
-            <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 text-xs">
-              <span class="text-slate-400 text-[10px] block">Permanent Address:</span>
-              <p class="text-slate-700 font-medium leading-relaxed">${t.address}</p>
-            </div>
-
-            <!-- Action buttons -->
-            <div class="grid grid-cols-5 gap-1.5 pt-2 border-t border-slate-100 text-[11px]">
-              <button onclick="viewTenantModal('${t.id}')" class="py-1.5 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 font-semibold rounded-lg text-center transition">
-                Card
-              </button>
-              <a href="tel:${t.mobile}" class="py-1.5 max-md:flex max-md:flex-col bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold rounded-lg text-center transition">
-                <span>📞</span> Call
-              </a>
-              <a href="https://wa.me/91${t.mobile}?text=${encodeURIComponent('Hello ' + t.name + ', reminder to pay your monthly rent of ' + fmt(t.rent) + ' for ' + propName + '. Thank you!')}" target="_blank" class="py-1.5 max-md:flex max-md:flex-col bg-amber-50 text-amber-800 hover:bg-amber-100 font-semibold rounded-lg text-center transition">
-                <span>🔔</span> Remind
-              </a>
-              <button onclick="editTenantModal('${t.id}')" class="py-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200 font-semibold rounded-lg text-center transition">
-                Edit
-              </button>
-              <button onclick="deleteTenant('${t.id}')" class="py-1.5 bg-rose-50 text-rose-600 hover:bg-rose-100 font-semibold rounded-lg text-center transition">
-                🗑️
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
+            `;
+          }).join('');
+        }
+      }
     }
 
     // View Tenant Profile Modal
@@ -1473,6 +1776,7 @@
 
     // RENDER: Reports & Annual Summary Chart with Partner Filter (v4.0)
     function renderReports() {
+      if (!document.getElementById('annual-summary-chart')) return;
       populatePartnerDropdowns();
       const selectedYear = document.getElementById('report-year-select').value;
       const partnerSelect = document.getElementById('report-partner-select');
@@ -1794,6 +2098,9 @@
       document.getElementById('receipt-month').textContent = tx.month;
       document.getElementById('receipt-mode').textContent = tx.paymentMode;
       document.getElementById('receipt-amount').textContent = fmt(tx.amount);
+      const depositAmt = tenant ? (tenant.deposit || 0) : 0;
+      const recDepEl = document.getElementById('receipt-deposit');
+      if (recDepEl) recDepEl.textContent = fmt(depositAmt);
 
       if (prop && prop.isPartnership && prop.p1Name !== prop.p2Name) {
         document.getElementById('receipt-split-info').textContent = `Partnership: ${prop.p1Name} (${fmt(tx.p1Share)}) | ${prop.p2Name} (${fmt(tx.p2Share)})`;
@@ -1802,7 +2109,7 @@
         document.getElementById('receipt-split-info').textContent = `Owner: ${ownerName} (100% Self-Owned)`;
       }
 
-      const waMsg = `🧾 *Rent Payment Receipt*%0A-------------------------%0A*Receipt No:* ${tx.id.toUpperCase()}%0A*Date:* ${tx.date}%0A*Property:* ${propName}%0A*Tenant:* ${tenantName}%0A*Month:* ${tx.month}%0A*Amount Paid:* ${fmt(tx.amount)}%0A*Mode:* ${tx.paymentMode}%0A-------------------------%0AThank you! Your rent payment has been received.`;
+      const waMsg = `🧾 *Rent Payment Receipt*%0A-------------------------%0A*Receipt No:* ${tx.id.toUpperCase()}%0A*Date:* ${tx.date}%0A*Property:* ${propName}%0A*Tenant:* ${tenantName}%0A*Month:* ${tx.month}%0A*Amount Paid:* ${fmt(tx.amount)}%0A*Mode:* ${tx.paymentMode}%0A*Security Deposit:* ${fmt(depositAmt)}%0A-------------------------%0AThank you! Your rent payment has been received.`;
       document.getElementById('btn-whatsapp-receipt').href = `https://wa.me/${mobile ? '91' + mobile : ''}?text=${waMsg}`;
 
       document.getElementById('modal-receipt').classList.remove('hidden');
@@ -1823,19 +2130,19 @@
       // Create high-DPI canvas (800 x 980)
       const canvas = document.createElement('canvas');
       canvas.width = 800;
-      canvas.height = 980;
+      canvas.height = 1040;
       const ctx = canvas.getContext('2d');
 
       // Background
       ctx.fillStyle = '#f8fafc';
-      ctx.fillRect(0, 0, 800, 980);
+      ctx.fillRect(0, 0, 800, 1040);
 
       // Card Container
       ctx.fillStyle = '#ffffff';
       ctx.strokeStyle = '#c7d2fe';
       ctx.lineWidth = 4;
       ctx.beginPath();
-      ctx.roundRect(40, 40, 720, 900, 24);
+      ctx.roundRect(40, 40, 720, 960, 24);
       ctx.fill();
       ctx.stroke();
 
@@ -1881,6 +2188,7 @@
         ['Tenant Name:', tenantName],
         ['Rent Month:', tx.month],
         ['Payment Mode:', tx.paymentMode || 'UPI / Cash'],
+        ['Security Deposit:', fmt(tenant ? (tenant.deposit || 0) : 0)],
         ['Owner / Manager:', ownerName],
         ['Status:', '✓ PAID']
       ];
@@ -1913,11 +2221,11 @@
       ctx.textAlign = 'center';
       ctx.fillStyle = '#4338ca';
       ctx.font = 'bold 22px Roboto, sans-serif';
-      ctx.fillText('Thank you! Your rent payment has been received.', 400, 875);
+      ctx.fillText('Thank you! Your rent payment has been received.', 400, 935);
 
       ctx.fillStyle = '#94a3b8';
       ctx.font = '16px Roboto, sans-serif';
-      ctx.fillText('Generated via Rent Manager System', 400, 910);
+      ctx.fillText('Generated via Rent Manager System', 400, 970);
 
       // Convert Canvas to Blob for Web Share API or Direct PNG Download
       canvas.toBlob(async (blob) => {
@@ -2012,6 +2320,7 @@
               <div class="row"><span class="lbl">Tenant Name:</span><span class="val">${tenantName}</span></div>
               <div class="row"><span class="lbl">Rent Month:</span><span class="val">${tx.month}</span></div>
               <div class="row"><span class="lbl">Payment Mode:</span><span class="val">${tx.paymentMode || 'UPI'}</span></div>
+              <div class="row"><span class="lbl">Security Deposit:</span><span class="val">${fmt(tenant ? (tenant.deposit || 0) : 0)}</span></div>
               <div class="row"><span class="lbl">Owner:</span><span class="val">${ownerName}</span></div>
               <div class="row"><span class="lbl">Status:</span><span class="val" style="color:#059669;">✓ PAID</span></div>
             </div>
@@ -2033,7 +2342,8 @@
     window.deleteTransaction = function(txId) {
       appData.transactions = appData.transactions.filter(t => t.id !== txId);
       saveData();
-      renderDashboard();
+      if (document.getElementById('dash-recent-list')) renderDashboard();
+      if (document.getElementById('all-entries-list')) renderAllEntries();
       showToast('Entry deleted successfully!', 'success');
     };
 
@@ -2082,62 +2392,46 @@
     // ==================== EVENT LISTENERS ====================
     function initRentManagerApp() {
       loadData();
-      populatePartnerDropdowns();
-      setupEntryFormDefaults();
-      renderDashboard();
 
-      // Navigation tab clicks
-      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          switchTab(btn.getAttribute('data-target'));
-        });
-      });
+      // All Entries Page Filter Listeners (entries.html)
+      const allSearch = document.getElementById('all-entries-search');
+      const allProp = document.getElementById('all-entries-prop-filter');
+      const allType = document.getElementById('all-entries-type-filter');
+      if (allSearch) allSearch.addEventListener('input', renderAllEntries);
+      if (allProp) allProp.addEventListener('change', renderAllEntries);
+      if (allType) allType.addEventListener('change', renderAllEntries);
 
-      // Header Google Sheets Sync button
-      document.getElementById('btn-header-sync').addEventListener('click', () => {
-        switchTab('tab-settings');
-      });
-
-      // Quick action buttons on dashboard
-      document.getElementById('quick-act-rent').addEventListener('click', () => {
-        switchTab('tab-entry');
-        document.getElementById('toggle-type-income').click();
-      });
-      document.getElementById('quick-act-expense').addEventListener('click', () => {
-        switchTab('tab-entry');
-        document.getElementById('toggle-type-expense').click();
-      });
-      document.getElementById('quick-act-property').addEventListener('click', () => {
-        switchTab('tab-properties');
-      });
-      document.getElementById('quick-act-tenant').addEventListener('click', () => {
-        switchTab('tab-tenants');
-      });
-      document.getElementById('btn-see-all-entries').addEventListener('click', () => {
-        switchTab('tab-reports');
-      });
-
-      // Toggle Income / Expense in Entry Form
+      // Toggle Income / Expense in Entry Form (entry.html)
       const btnIncome = document.getElementById('toggle-type-income');
       const btnExpense = document.getElementById('toggle-type-expense');
       const hiddenType = document.getElementById('entry-type');
       const expCatContainer = document.getElementById('entry-expense-cat-container');
 
-      btnIncome.addEventListener('click', () => {
-        hiddenType.value = 'income';
-        btnIncome.className = 'py-2.5 text-xs sm:text-sm font-bold rounded-lg text-white bg-emerald-600 shadow-sm transition';
-        btnExpense.className = 'py-2.5 text-xs sm:text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition';
-        expCatContainer.classList.add('hidden');
-        handlePropertyChangeInEntry();
-      });
+      if (btnIncome && btnExpense && hiddenType && expCatContainer) {
+        btnIncome.addEventListener('click', () => {
+          hiddenType.value = 'income';
+          btnIncome.className = 'py-2.5 text-xs sm:text-sm font-bold rounded-lg text-white bg-emerald-600 shadow-sm transition';
+          btnExpense.className = 'py-2.5 text-xs sm:text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition';
+          expCatContainer.classList.add('hidden');
+          handlePropertyChangeInEntry();
+        });
 
-      btnExpense.addEventListener('click', () => {
-        hiddenType.value = 'expense';
-        btnExpense.className = 'py-2.5 text-xs sm:text-sm font-bold rounded-lg text-white bg-rose-600 shadow-sm transition';
-        btnIncome.className = 'py-2.5 text-xs sm:text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition';
-        expCatContainer.classList.remove('hidden');
-        handlePropertyChangeInEntry();
-      });
+        btnExpense.addEventListener('click', () => {
+          hiddenType.value = 'expense';
+          btnExpense.className = 'py-2.5 text-xs sm:text-sm font-bold rounded-lg text-white bg-rose-600 shadow-sm transition';
+          btnIncome.className = 'py-2.5 text-xs sm:text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition';
+          expCatContainer.classList.remove('hidden');
+          handlePropertyChangeInEntry();
+        });
+
+        // Support ?type=expense or ?type=income from URL query string
+        try {
+          const urlParams = new URLSearchParams(window.location.search);
+          if (urlParams.get('type') === 'expense') {
+            btnExpense.click();
+          }
+        } catch (e) {}
+      }
 
       // Expense Category Change listener for custom input
       const expCategorySelect = document.getElementById('entry-expense-category');
@@ -2154,210 +2448,230 @@
         });
       }
 
-      // Property selection change
-      document.getElementById('entry-property').addEventListener('change', handlePropertyChangeInEntry);
+      // Property selection & Amount input change (entry.html)
+      const entryPropEl = document.getElementById('entry-property');
+      if (entryPropEl) entryPropEl.addEventListener('change', handlePropertyChangeInEntry);
+      const entryAmtEl = document.getElementById('entry-amount');
+      if (entryAmtEl) entryAmtEl.addEventListener('input', updateLiveSplitPreview);
 
-      // Amount input change
-      document.getElementById('entry-amount').addEventListener('input', updateLiveSplitPreview);
+      // Save Transaction Form (entry.html)
+      const formTx = document.getElementById('form-transaction');
+      if (formTx) {
+        formTx.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const type = hiddenType.value;
+          const date = document.getElementById('entry-date').value;
+          const month = document.getElementById('entry-month').value;
+          const propertyId = document.getElementById('entry-property').value;
+          const amount = parseFloat(document.getElementById('entry-amount').value) || 0;
+          const paymentMode = document.getElementById('entry-payment-mode').value;
+          const remarks = document.getElementById('entry-remarks').value;
 
-      // Save Transaction Form
-      document.getElementById('form-transaction').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const type = hiddenType.value;
-        const date = document.getElementById('entry-date').value;
-        const month = document.getElementById('entry-month').value;
-        const propertyId = document.getElementById('entry-property').value;
-        const amount = parseFloat(document.getElementById('entry-amount').value) || 0;
-        const paymentMode = document.getElementById('entry-payment-mode').value;
-        const remarks = document.getElementById('entry-remarks').value;
+          const prop = appData.properties.find(p => p.id === propertyId);
+          const tenant = appData.tenants.find(t => t.propertyId === propertyId && t.isActive !== false);
 
-        const prop = appData.properties.find(p => p.id === propertyId);
-        const tenant = appData.tenants.find(t => t.propertyId === propertyId);
+          let p1Share = amount;
+          let p2Share = 0;
+          if (prop && prop.isPartnership) {
+            p1Share = Math.round((amount * (prop.p1Share || 50)) / 100);
+            p2Share = amount - p1Share;
+          }
 
-        let p1Share = amount;
-        let p2Share = 0;
-        if (prop && prop.isPartnership) {
-          p1Share = Math.round((amount * (prop.p1Share || 50)) / 100);
-          p2Share = amount - p1Share;
-        }
+          const newTx = {
+            id: 'tx-' + Date.now(),
+            date,
+            month,
+            type,
+            propertyId,
+            tenantId: type === 'income' && tenant ? tenant.id : null,
+            category: type === 'income' ? 'Rent' : (document.getElementById('entry-expense-category').value === '__CUSTOM__' ? (document.getElementById('entry-expense-custom').value.trim() || 'Other') : document.getElementById('entry-expense-category').value),
+            amount,
+            p1Share,
+            p2Share,
+            paymentMode,
+            remarks
+          };
 
-        const newTx = {
-          id: 'tx-' + Date.now(),
-          date,
-          month,
-          type,
-          propertyId,
-          tenantId: type === 'income' && tenant ? tenant.id : null,
-          category: type === 'income' ? 'Rent' : (document.getElementById('entry-expense-category').value === '__CUSTOM__' ? (document.getElementById('entry-expense-custom').value.trim() || 'Other') : document.getElementById('entry-expense-category').value),
-          amount,
-          p1Share,
-          p2Share,
-          paymentMode,
-          remarks
-        };
-
-        appData.transactions.unshift(newTx);
-        saveData();
-        
-
-        showToast(`${type === 'income' ? 'Rent' : 'Expense'} entry saved successfully!`, 'success');
-
-        // Reset and back to Dashboard
-        document.getElementById('entry-amount').value = '';
-        document.getElementById('entry-remarks').value = '';
-        switchTab('tab-dashboard');
-      });
+          appData.transactions.unshift(newTx);
+          showToast(`${type === 'income' ? 'Rent' : 'Expense'} entry saved! Updating...`, 'success');
+          await saveData();
+          window.location.href = 'index.html';
+        });
+      }
 
       // Tenant Photo Upload (FileReader to Base64)
       const photoInput = document.getElementById('tenant-photo-input');
-      photoInput.addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (file) {
-          const reader = new FileReader();
-          reader.onload = (event) => {
-            const b64 = event.target.result;
-            document.getElementById('tenant-photo-data').value = b64;
-            document.getElementById('tenant-photo-preview').innerHTML = `<img src="${b64}" class="w-full h-full object-cover">`;
-          };
-          reader.readAsDataURL(file);
-        }
-      });
+      if (photoInput) {
+        photoInput.addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = (event) => {
+              const b64 = event.target.result;
+              document.getElementById('tenant-photo-data').value = b64;
+              document.getElementById('tenant-photo-preview').innerHTML = `<img src="${b64}" class="w-full h-full object-cover">`;
+            };
+            reader.readAsDataURL(file);
+          }
+        });
+      }
 
       // Tenant Search
-      document.getElementById('tenant-search-input').addEventListener('input', (e) => {
-        renderTenants(e.target.value);
-      });
+      const tenantSearch = document.getElementById('tenant-search-input');
+      if (tenantSearch) {
+        tenantSearch.addEventListener('input', (e) => {
+          renderTenants(e.target.value);
+        });
+      }
 
       // Modals Open/Close
-      document.getElementById('btn-open-add-property').addEventListener('click', () => {
-        document.getElementById('modal-property-title').textContent = 'Add New Property';
-        document.getElementById('prop-edit-id').value = '';
-        document.getElementById('form-property').reset();
+      const btnAddProp = document.getElementById('btn-open-add-property');
+      if (btnAddProp) {
+        btnAddProp.addEventListener('click', () => {
+          document.getElementById('modal-property-title').textContent = 'Add New Property';
+          document.getElementById('prop-edit-id').value = '';
+          document.getElementById('form-property').reset();
 
-        populatePartnerDropdowns();
-        // Default: Partnership is NOT checked (optional)
-        const partCheckbox = document.getElementById('prop-has-partnership');
-        const partContainer = document.getElementById('prop-partnership-fields-container');
-        const partBadge = document.getElementById('prop-partnership-status-badge');
-        partCheckbox.checked = false;
-        partContainer.classList.add('hidden');
-        partBadge.textContent = 'Self-Owned (100%)';
-        partBadge.className = 'text-[10px] font-semibold text-slate-500 bg-white/80 px-2 py-0.5 rounded-md border border-slate-200';
+          populatePartnerDropdowns();
+          const partCheckbox = document.getElementById('prop-has-partnership');
+          const partContainer = document.getElementById('prop-partnership-fields-container');
+          const partBadge = document.getElementById('prop-partnership-status-badge');
+          partCheckbox.checked = false;
+          partContainer.classList.add('hidden');
+          partBadge.textContent = 'Self-Owned (100%)';
+          partBadge.className = 'text-[10px] font-semibold text-slate-500 bg-white/80 px-2 py-0.5 rounded-md border border-slate-200';
 
-        const p1Sel = document.getElementById('prop-p1-select');
-        const p2Sel = document.getElementById('prop-p2-select');
-        if (p1Sel && appData.partners[0]) p1Sel.value = appData.partners[0].name;
-        if (p2Sel && appData.partners[1]) p2Sel.value = appData.partners[1].name;
-        document.getElementById('prop-p1-share').value = 50;
-        document.getElementById('prop-p2-share').value = 50;
-
-        const modalDelBtn = document.getElementById('btn-modal-delete-property');
-        if (modalDelBtn) modalDelBtn.classList.add('hidden');
-        document.getElementById('modal-property').classList.remove('hidden');
-      });
-      document.getElementById('btn-close-property-modal').addEventListener('click', () => {
-        document.getElementById('modal-property').classList.add('hidden');
-      });
-
-      document.getElementById('btn-open-add-tenant').addEventListener('click', openAddTenant);
-      document.getElementById('btn-close-tenant-modal').addEventListener('click', () => {
-        document.getElementById('modal-tenant').classList.add('hidden');
-      });
-
-      document.getElementById('btn-close-view-tenant').addEventListener('click', () => {
-        document.getElementById('modal-view-tenant').classList.add('hidden');
-      });
-
-      // Save Property Form
-      document.getElementById('form-property').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const editId = document.getElementById('prop-edit-id').value;
-        const name = document.getElementById('prop-name').value;
-        const type = document.getElementById('prop-type').value;
-        const address = document.getElementById('prop-address').value;
-
-        // Partnership Checkbox evaluation
-        const isPartnership = document.getElementById('prop-has-partnership').checked;
-        let p1Name = 'Jagdishbhai Dudhat';
-        let p1Share = 100;
-        let p2Name = '';
-        let p2Share = 0;
-
-        if (isPartnership) {
           const p1Sel = document.getElementById('prop-p1-select');
           const p2Sel = document.getElementById('prop-p2-select');
-          p1Name = (p1Sel ? p1Sel.value : '') || 'Partner 1';
-          p1Share = parseFloat(document.getElementById('prop-p1-share').value) || 50;
-          p2Name = (p2Sel ? p2Sel.value : '') || 'Partner 2';
-          p2Share = parseFloat(document.getElementById('prop-p2-share').value) || 50;
-        }
+          if (p1Sel && appData.partners[0]) p1Sel.value = appData.partners[0].name;
+          if (p2Sel && appData.partners[1]) p2Sel.value = appData.partners[1].name;
+          document.getElementById('prop-p1-share').value = 50;
+          document.getElementById('prop-p2-share').value = 50;
 
-        if (editId) {
-          const idx = appData.properties.findIndex(p => p.id === editId);
-          if (idx !== -1) {
-            appData.properties[idx] = { ...appData.properties[idx], name, type, address, isPartnership, p1Name, p1Share, p2Name, p2Share };
+          const modalDelBtn = document.getElementById('btn-modal-delete-property');
+          if (modalDelBtn) modalDelBtn.classList.add('hidden');
+          document.getElementById('modal-property').classList.remove('hidden');
+        });
+      }
+
+      const btnCloseProp = document.getElementById('btn-close-property-modal');
+      if (btnCloseProp) {
+        btnCloseProp.addEventListener('click', () => {
+          document.getElementById('modal-property').classList.add('hidden');
+        });
+      }
+
+      const btnAddTen = document.getElementById('btn-open-add-tenant');
+      if (btnAddTen) btnAddTen.addEventListener('click', openAddTenant);
+
+      const btnCloseTen = document.getElementById('btn-close-tenant-modal');
+      if (btnCloseTen) {
+        btnCloseTen.addEventListener('click', () => {
+          document.getElementById('modal-tenant').classList.add('hidden');
+        });
+      }
+
+      const btnCloseViewTen = document.getElementById('btn-close-view-tenant');
+      if (btnCloseViewTen) {
+        btnCloseViewTen.addEventListener('click', () => {
+          document.getElementById('modal-view-tenant').classList.add('hidden');
+        });
+      }
+
+      // Save Property Form
+      const formProp = document.getElementById('form-property');
+      if (formProp) {
+        formProp.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const editId = document.getElementById('prop-edit-id').value;
+          const name = document.getElementById('prop-name').value;
+          const type = document.getElementById('prop-type').value;
+          const address = document.getElementById('prop-address').value;
+
+          const isPartnership = document.getElementById('prop-has-partnership').checked;
+          let p1Name = 'Jagdishbhai Dudhat';
+          let p1Share = 100;
+          let p2Name = '';
+          let p2Share = 0;
+
+          if (isPartnership) {
+            const p1Sel = document.getElementById('prop-p1-select');
+            const p2Sel = document.getElementById('prop-p2-select');
+            p1Name = (p1Sel ? p1Sel.value : '') || 'Partner 1';
+            p1Share = parseFloat(document.getElementById('prop-p1-share').value) || 50;
+            p2Name = (p2Sel ? p2Sel.value : '') || 'Partner 2';
+            p2Share = parseFloat(document.getElementById('prop-p2-share').value) || 50;
           }
-          showToast('Property updated successfully!', 'success');
-        } else {
-          const newProp = {
-            id: 'prop-' + Date.now(),
-            name, type, address, isPartnership, p1Name, p1Share, p2Name, p2Share
-          };
-          appData.properties.push(newProp);
-          showToast('New property added successfully!', 'success');
-        }
 
-        saveData();
-        populatePropertyDropdowns();
-        renderProperties();
-        document.getElementById('modal-property').classList.add('hidden');
-      });
+          if (editId) {
+            const idx = appData.properties.findIndex(p => p.id === editId);
+            if (idx !== -1) {
+              appData.properties[idx] = { ...appData.properties[idx], name, type, address, isPartnership, p1Name, p1Share, p2Name, p2Share };
+            }
+            showToast('Property updated successfully!', 'success');
+          } else {
+            const newProp = {
+              id: 'prop-' + Date.now(),
+              name, type, address, isPartnership, p1Name, p1Share, p2Name, p2Share
+            };
+            appData.properties.push(newProp);
+            showToast('New property added successfully!', 'success');
+          }
+
+          saveData();
+          populatePropertyDropdowns();
+          renderProperties();
+          document.getElementById('modal-property').classList.add('hidden');
+        });
+      }
 
       // Save Tenant Form
-      document.getElementById('form-tenant').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const editId = document.getElementById('tenant-edit-id').value;
-        const name = document.getElementById('tenant-name').value;
-        const mobile = document.getElementById('tenant-mobile').value;
-        const propertyId = document.getElementById('tenant-property-id').value;
-        const address = document.getElementById('tenant-address').value;
-        const rent = parseFloat(document.getElementById('tenant-rent').value) || 0;
-        const deposit = parseFloat(document.getElementById('tenant-deposit').value) || 0;
-        const startDate = document.getElementById('tenant-start-date').value;
-        const idProof = document.getElementById('tenant-id-proof').value;
-        const photo = document.getElementById('tenant-photo-data').value;
+      const formTen = document.getElementById('form-tenant');
+      if (formTen) {
+        formTen.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const editId = document.getElementById('tenant-edit-id').value;
+          const name = document.getElementById('tenant-name').value;
+          const mobile = document.getElementById('tenant-mobile').value;
+          const propertyId = document.getElementById('tenant-property-id').value;
+          const address = document.getElementById('tenant-address').value;
+          const rent = parseFloat(document.getElementById('tenant-rent').value) || 0;
+          const deposit = parseFloat(document.getElementById('tenant-deposit').value) || 0;
+          const startDate = document.getElementById('tenant-start-date').value;
+          const idProof = document.getElementById('tenant-id-proof').value;
+          const photo = document.getElementById('tenant-photo-data').value;
 
-        if (editId) {
-          const idx = appData.tenants.findIndex(t => t.id === editId);
-          if (idx !== -1) {
-            appData.tenants[idx] = { ...appData.tenants[idx], name, mobile, propertyId, address, rent, deposit, startDate, idProof, photo };
+          if (editId) {
+            const idx = appData.tenants.findIndex(t => t.id === editId);
+            if (idx !== -1) {
+              appData.tenants[idx] = { ...appData.tenants[idx], name, mobile, propertyId, address, rent, deposit, startDate, idProof, photo };
+            }
+            showToast('Tenant updated successfully!', 'success');
+          } else {
+            const newTenant = {
+              id: 'ten-' + Date.now(),
+              propertyId, name, mobile, address, rent, deposit, startDate, idProof, photo
+            };
+            appData.tenants.push(newTenant);
+            showToast('New tenant added successfully!', 'success');
           }
-          showToast('Tenant updated successfully!', 'success');
-        } else {
-          const newTenant = {
-            id: 'ten-' + Date.now(),
-            propertyId, name, mobile, address, rent, deposit, startDate, idProof, photo
-          };
-          appData.tenants.push(newTenant);
-          showToast('New tenant added successfully!', 'success');
-        }
 
-        saveData();
-        renderTenants();
-        document.getElementById('modal-tenant').classList.add('hidden');
-      });
-
-      // Report Partner & Year Select Change (v4.0)
-      const repPartnerSelect = document.getElementById('report-partner-select');
-      if (repPartnerSelect) {
-        repPartnerSelect.addEventListener('change', renderReports);
+          saveData();
+          renderTenants();
+          document.getElementById('modal-tenant').classList.add('hidden');
+        });
       }
-      document.getElementById('report-year-select').addEventListener('change', renderReports);
 
-      // Export CSV Button
-      document.getElementById('btn-export-csv').addEventListener('click', exportToCSV);
+      // Report Partner & Year Select Change
+      const repPartnerSelect = document.getElementById('report-partner-select');
+      if (repPartnerSelect) repPartnerSelect.addEventListener('change', renderReports);
+      const repYearSelect = document.getElementById('report-year-select');
+      if (repYearSelect) repYearSelect.addEventListener('change', renderReports);
 
-      // Save Partner Form Submit Listener (v15.0)
+      const btnExportCsv = document.getElementById('btn-export-csv');
+      if (btnExportCsv) btnExportCsv.addEventListener('click', exportToCSV);
+
+      // Save Partner Form Submit Listener
       const formPartner = document.getElementById('form-partner');
       if (formPartner) {
         formPartner.addEventListener('submit', (e) => {
@@ -2395,12 +2709,11 @@
           renderPartners();
           renderDashboard();
           renderReports();
-          updateSettingsStats();
           document.getElementById('modal-partner').classList.add('hidden');
         });
       }
 
-      // Save Owner Form Submit Listener (v15.0)
+      // Save Owner Form Submit Listener
       const formOwner = document.getElementById('form-owner');
       if (formOwner) {
         formOwner.addEventListener('submit', (e) => {
@@ -2421,35 +2734,21 @@
         });
       }
 
-      // Update JSON Stats in Settings Tab (v15.0)
-      function updateSettingsStats() {
-        const pCount = document.getElementById('stat-props-count');
-        const tCount = document.getElementById('stat-tenants-count');
-        const txCount = document.getElementById('stat-txs-count');
-        const partCount = document.getElementById('stat-partners-count');
-        if (pCount) pCount.textContent = appData.properties.length;
-        if (tCount) tCount.textContent = appData.tenants.length;
-        if (txCount) txCount.textContent = appData.transactions.length;
-        if (partCount) partCount.textContent = (appData.partners || []).length;
-      }
-      updateSettingsStats();
-
-      // Print Full Report Button
+      // Print Full Report & Export CSV on Settings Page
       const btnPrintFull = document.getElementById('btn-print-full-summary');
       if (btnPrintFull) btnPrintFull.addEventListener('click', printFullReport);
-
       const btnExportCsvSettings = document.getElementById('btn-export-csv-settings');
       if (btnExportCsvSettings) btnExportCsvSettings.addEventListener('click', exportToCSV);
 
-      // Receipt Modal Close & Print
-      document.getElementById('btn-close-receipt').addEventListener('click', () => {
-        document.getElementById('modal-receipt').classList.add('hidden');
-      });
+      // Receipt Modal Close
+      const btnCloseReceipt = document.getElementById('btn-close-receipt');
+      if (btnCloseReceipt) {
+        btnCloseReceipt.addEventListener('click', () => {
+          document.getElementById('modal-receipt').classList.add('hidden');
+        });
+      }
 
-
-
-
-      // Close Drawer or ANY Popup Modal when clicking outside (on the dark backdrop) or pressing Escape (v25.0)
+      // Close Drawer or ANY Popup Modal when clicking outside or pressing Escape
       const allOverlayIds = [
         'drawer-backdrop',
         'modal-owner',
@@ -2465,7 +2764,6 @@
         const overlayEl = document.getElementById(overlayId);
         if (overlayEl) {
           overlayEl.addEventListener('click', (e) => {
-            // Close ONLY if the user clicked directly on the outer backdrop (not inside the modal box)
             if (e.target === overlayEl) {
               overlayEl.classList.add('hidden');
             }
@@ -2473,7 +2771,6 @@
         }
       });
 
-      // Also close any open modal or drawer on pressing Escape key
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           allOverlayIds.forEach(overlayId => {
@@ -2485,38 +2782,92 @@
         }
       });
 
-      // JSON Restore Upload (v2.0)
-      document.getElementById('input-restore-json').addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          try {
-            const imported = JSON.parse(ev.target.result);
-            if (imported && Array.isArray(imported.properties) && Array.isArray(imported.transactions)) {
-              appData = imported;
-              saveData();
-              setupEntryFormDefaults();
-              renderDashboard();
-              showToast('Backup data restored successfully!', 'success');
-            } else {
-              showToast('Invalid backup file!', 'error');
-            }
-          } catch (err) {
-            showToast('Error reading file!', 'error');
+      // Confirm Delete Property Modal Listeners
+      const btnCancelDelProp = document.getElementById('btn-cancel-delete-prop');
+      if (btnCancelDelProp) {
+        btnCancelDelProp.addEventListener('click', () => {
+          document.getElementById('modal-confirm-delete-property').classList.add('hidden');
+        });
+      }
+      const btnConfirmDelProp = document.getElementById('btn-confirm-delete-prop');
+      if (btnConfirmDelProp) {
+        btnConfirmDelProp.addEventListener('click', () => {
+          const propId = document.getElementById('delete-target-prop-id').value;
+          if (propId) executePropertyDeletion(propId);
+          document.getElementById('modal-confirm-delete-property').classList.add('hidden');
+        });
+      }
+      const btnModalDelProp = document.getElementById('btn-modal-delete-property');
+      if (btnModalDelProp) {
+        btnModalDelProp.addEventListener('click', () => {
+          const propId = document.getElementById('prop-edit-id').value;
+          if (propId) {
+            document.getElementById('modal-property').classList.add('hidden');
+            deleteProperty(propId);
           }
-        };
-        reader.readAsText(file);
-      });
+        });
+      }
+
+      // Partnership Checkbox Toggle in Property Modal
+      const partCheckbox = document.getElementById('prop-has-partnership');
+      if (partCheckbox) {
+        partCheckbox.addEventListener('change', (e) => {
+          const partContainer = document.getElementById('prop-partnership-fields-container');
+          const partBadge = document.getElementById('prop-partnership-status-badge');
+          if (e.target.checked) {
+            partContainer.classList.remove('hidden');
+            partBadge.textContent = 'Partnership';
+            partBadge.className = 'text-[10px] font-semibold text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded-md border border-indigo-200';
+          } else {
+            partContainer.classList.add('hidden');
+            partBadge.textContent = 'Self-Owned (100%)';
+            partBadge.className = 'text-[10px] font-semibold text-slate-500 bg-white/80 px-2 py-0.5 rounded-md border border-slate-200';
+          }
+        });
+      }
+
+      // Owner Modal Close
+      const btnCloseOwner = document.getElementById('btn-close-owner-modal');
+      if (btnCloseOwner) {
+        btnCloseOwner.addEventListener('click', () => {
+          document.getElementById('modal-owner').classList.add('hidden');
+        });
+      }
+
+      // JSON Restore Upload
+      const inputRestore = document.getElementById('input-restore-json');
+      if (inputRestore) {
+        inputRestore.addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              const imported = JSON.parse(ev.target.result);
+              if (imported && Array.isArray(imported.properties) && Array.isArray(imported.transactions)) {
+                appData = imported;
+                saveData();
+                showToast('Backup data restored successfully!', 'success');
+              } else {
+                showToast('Invalid backup file!', 'error');
+              }
+            } catch (err) {
+              showToast('Error reading file!', 'error');
+            }
+          };
+          reader.readAsText(file);
+        });
+      }
 
       // Reset Sample Data
-      document.getElementById('btn-reset-sample-data').addEventListener('click', () => {
-        appData = JSON.parse(JSON.stringify(defaultData));
-        saveData();
-        setupEntryFormDefaults();
-        renderDashboard();
-        showToast('Data reset to defaults!', 'success');
-      });
+      const btnReset = document.getElementById('btn-reset-sample-data');
+      if (btnReset) {
+        btnReset.addEventListener('click', () => {
+          appData = JSON.parse(JSON.stringify(defaultData));
+          saveData();
+          showToast('Data reset to defaults!', 'success');
+        });
+      }
     }
 
 if (document.readyState === 'loading') {
