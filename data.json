@@ -98,6 +98,20 @@
   ],
   "transactions": [
     {
+      "id": "tx-1796793695130",
+      "date": "2026-12-07",
+      "month": "2026-11",
+      "type": "expense",
+      "propertyId": "prop-1794154582424",
+      "tenantId": null,
+      "category": "Repairs",
+      "amount": 1600,
+      "p1Share": 800,
+      "p2Share": 800,
+      "paymentMode": "Cash",
+      "remarks": ""
+    },
+    {
       "id": "tx-1796793406682",
       "date": "2026-12-07",
       "month": "2026-09",
