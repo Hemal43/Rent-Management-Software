@@ -98,6 +98,20 @@
   ],
   "transactions": [
     {
+      "id": "tx-1796793231738",
+      "date": "2026-12-09",
+      "month": "2026-12",
+      "type": "income",
+      "propertyId": "prop-1794154796711",
+      "tenantId": "ten-1796109523048",
+      "category": "Rent",
+      "amount": 4000,
+      "p1Share": 2000,
+      "p2Share": 2000,
+      "paymentMode": "Cash",
+      "remarks": ""
+    },
+    {
       "id": "tx-1796793198275",
       "date": "2026-12-07",
       "month": "2026-11",
