@@ -168,20 +168,6 @@
       "remarks": ""
     },
     {
-      "id": "tx-1796110019555",
-      "date": "2026-11-06",
-      "month": "2026-11",
-      "type": "expense",
-      "propertyId": "prop-1794154582424",
-      "tenantId": null,
-      "category": "Repairs",
-      "amount": 5000,
-      "p1Share": 2500,
-      "p2Share": 2500,
-      "paymentMode": "Cash",
-      "remarks": ""
-    },
-    {
       "id": "tx-1796109700009",
       "date": "2026-09-18",
       "month": "2026-09",
