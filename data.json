@@ -98,6 +98,20 @@
   ],
   "transactions": [
     {
+      "id": "tx-1796793198275",
+      "date": "2026-12-07",
+      "month": "2026-11",
+      "type": "income",
+      "propertyId": "prop-1794154582424",
+      "tenantId": "ten-1794155166215",
+      "category": "Rent",
+      "amount": 5000,
+      "p1Share": 2500,
+      "p2Share": 2500,
+      "paymentMode": "UPI / GPay / Paytm",
+      "remarks": ""
+    },
+    {
       "id": "tx-1796793116930",
       "date": "2026-12-08",
       "month": "2026-11",
